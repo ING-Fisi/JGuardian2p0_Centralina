@@ -100,8 +100,9 @@ typedef struct
     close(rq.fd);
 }
 
- void gpio_read(const char *dev_name, int offset)
+ int gpio_read(const char *dev_name, int offset)
 {
+     int value = -1;
     struct gpiohandle_request rq;
     struct gpiohandle_data data;
     int fd, ret;
@@ -109,7 +110,7 @@ typedef struct
     if (fd < 0)
     {
         printf("Unabled to open %%s: %%s", dev_name, strerror(errno));
-        return;
+        return -1;
     }
     rq.lineoffsets[0] = offset;
     rq.flags = GPIOHANDLE_REQUEST_INPUT;
@@ -119,18 +120,22 @@ typedef struct
     if (ret == -1)
     {
         printf("Unable to get line handle from ioctl : %%s", strerror(errno));
-        return;
+        return -1;
     }
     ret = ioctl(rq.fd, GPIOHANDLE_GET_LINE_VALUES_IOCTL, &data);
     if (ret == -1)
     {
         printf("Unable to get line value using ioctl : %%s", strerror(errno));
+        return -1;
     }
     else
     {
-        printf("Value of GPIO at offset %%d (INPUT mode) on chip %%s: %%d\n", offset, dev_name, data.values[0]);
+        //printf("Value of GPIO at offset %%d (INPUT mode) on chip %%s: %%d\n", offset, dev_name, data.values[0]);
+        value = data.values[0];
     }
     close(rq.fd);
+
+    return value;
 
 }
 

@@ -8,8 +8,7 @@ CONFIG += c++17
 
 //**************************************
 
-DEFINES += DEV4
-#OBISP
+
 
 ///***********************************
 
@@ -21,6 +20,7 @@ SOURCES += \
 
 HEADERS += \
     Analog.h \
+    CppTimer.h \
     JGuardian.h \
     Logger.h \
     command.h \
