@@ -56,9 +56,6 @@ bool vpn_state = false;
 std::string vpn_ip_tunnel;
 int grab_network_interface(void);
 
-
-
-
 //********************************************************************************//
 std::vector<std::string> split(const std::string& s, char seperator)
 {
@@ -102,10 +99,7 @@ std::string response_string_modbus_MP1;
 std::string response_string_rele_MP1;
 
 std::string response_string_JOKEY;
-
 std::string response_string_SPRINKLER;
-
-
 
 
 CURL* curl_EP1_GET_MODBUS;
@@ -349,8 +343,8 @@ bool button_validate_state = false;
 #define SENSORE_PRESSIONE_B_16BAR 59478
 
 
-int sensore_pressione_a = 0;
-int sensore_pressione_b = 0;
+int sensore_pressione = 0;
+int sensore_livello = 0;
 //***********************************************************************//
 
 
@@ -888,6 +882,9 @@ int main(int argc, char* argv[])
     pLogger = Logger::getInstance();
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 1);
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+
     gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 0);
     gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 0);
     gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
@@ -1486,25 +1483,27 @@ int main(int argc, char* argv[])
                    );
 
 
-            int ad_value6_ch0=0;
-            int ad_value13_ch0=0;
+            //int ad_value6_ch0=0;
+            //int ad_value13_ch0=0;
             int ad_value2_ch1=0;
             int ad_value6_ch1=0;
 
-            read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
-            read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
+            //read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
+            //read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
             read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
             read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
 
 
-            sensore_pressione_b = (1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
 
-            sensore_pressione_a = ( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
+            sensore_livello = ad_value2_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
+
+            sensore_pressione = ad_value6_ch1; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
+
 
             //*********************************************************************************************//
 
 
-            printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value13_ch0,ad_value2_ch1,sensore_pressione_a,sensore_pressione_b);
+            printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value6_ch1,ad_value2_ch1,sensore_pressione,sensore_livello);
 
             //        std::ostringstream ss;
             //        ss << "\t" << "MOTO_POMPA MODBUS" << response_string_modbus_MP;
@@ -1686,8 +1685,8 @@ int main(int argc, char* argv[])
             {{"m", RELE_START_SP4_STATO}, {"v", line_rele_start_sp4_status}},
 
 
-            {{"m", LIVELLO_PRESSIONE1}, {"v", sensore_pressione_a}},
-            {{"m", LIVELLO_PRESSIONE2}, {"v", sensore_pressione_b}},
+            {{"m", LIVELLO_PRESSIONE}, {"v", sensore_pressione}},
+            {{"m", LIVELLO_LIVELLO}, {"v", sensore_livello}},
 
 
             {{"m", VPN_STATE}, {"v", vpn_state}},
