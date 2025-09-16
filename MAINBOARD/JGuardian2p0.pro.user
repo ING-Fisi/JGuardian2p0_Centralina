@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 6.0.2, 2025-07-10T14:21:22. -->
+<!-- Written by QtCreator 6.0.2, 2025-09-16T11:40:56. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -263,11 +263,11 @@
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedLocalTimes">
        <value type="QDateTime">2025-04-15T13:21:00.470</value>
-       <value type="QDateTime">2025-07-10T14:17:22.398</value>
+       <value type="QDateTime">2025-08-04T15:14:32.798</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedRemoteTimes">
        <value type="QDateTime">2025-04-15T13:21:11.000</value>
-       <value type="QDateTime">2025-07-10T14:17:58.000</value>
+       <value type="QDateTime">2025-08-04T15:14:45.000</value>
       </valuelist>
      </valuemap>
      <value type="int" key="ProjectExplorer.BuildStepList.StepsCount">3</value>
