@@ -870,6 +870,30 @@ class usertimer : public CppTimer {
     }
 };
 
+
+
+//*************************** READ CONFIG FILE ******************************//
+
+int read_config_file(void)
+{
+    const auto path = "config.toml";
+
+    toml::table tbl;
+    try
+    {
+        tbl = toml::parse_file(path);
+
+    }
+    catch (const toml::parse_error& err)
+    {
+        std::cerr << err << "\n";
+        return 1;
+    }
+
+    std::cout << tbl << "\n";
+    return 0;
+}
+
 //************************** MAIN ********************************//
 
 
