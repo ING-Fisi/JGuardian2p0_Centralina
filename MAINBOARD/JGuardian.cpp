@@ -34,6 +34,14 @@ typedef struct JGuardian_param
 
 JGuardian_param JGuardian_param_istance;
 
+
+//******************************************************************//
+
+bool elettropompa_is_present = false;
+bool motopompa_is_present = false;
+bool jokey_is_present = false;
+bool sprinkler_is_present = false;
+
 //*****************************************************************************//
 MQTTAsync client;
 MQTTAsync_connectOptions conn_opts;
@@ -152,11 +160,12 @@ CURL* curl_SPRINKLER4_SET_START_OFF;
 
 bool send_curl_request(machine_type mt,CURL* curl_req)
 {
+
     switch(mt)
     {
 
     case ELETTROPOMPA1_MB:
-        if (curl_req) {
+        if ((curl_req)&&(elettropompa_is_present)) {
             response_string_modbus_EP1.clear();
             CURLcode res = curl_easy_perform(curl_req);
             /* Check for errors */
@@ -174,7 +183,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 
 
     case ELETTROPOMPA1_RELE:
-        if (curl_req) {
+        if ((curl_req)&&(elettropompa_is_present)) {
             response_string_rele_EP1.clear();
             CURLcode res = curl_easy_perform(curl_req);
             /* Check for errors */
@@ -191,7 +200,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
         break;
 
     case MOTOPOMPA1_MB:
-        if (curl_req) {
+        if ((curl_req)&&(motopompa_is_present)) {
             response_string_modbus_MP1.clear();
             CURLcode res = curl_easy_perform(curl_req);
             /* Check for errors */
@@ -209,7 +218,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 
 
     case MOTOPOMPA1_RELE:
-        if (curl_req) {
+        if ((curl_req)&&(motopompa_is_present)) {
             response_string_rele_MP1.clear();
             CURLcode res = curl_easy_perform(curl_req);
             /* Check for errors */
@@ -227,7 +236,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 
     case JOKEY:
 
-        if (curl_req) {
+        if ((curl_req)&&(jokey_is_present)){
             response_string_JOKEY.clear();
             CURLcode res = curl_easy_perform(curl_req);
             /* Check for errors */
@@ -246,7 +255,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 
     case SPRINKLER:
 
-        if (curl_req) {
+        if ((curl_req)&&(sprinkler_is_present)) {
             response_string_SPRINKLER.clear();
             CURLcode res = curl_easy_perform(curl_req);
             /* Check for errors */
@@ -874,9 +883,10 @@ class usertimer : public CppTimer {
 
 //*************************** READ CONFIG FILE ******************************//
 
+
 int read_config_file(void)
 {
-    const auto path = "config.toml";
+    const auto path = "/home/fisitron/JGuardian2p0/bin/config.toml";
 
     toml::table tbl;
     try
@@ -891,6 +901,35 @@ int read_config_file(void)
     }
 
     std::cout << tbl << "\n";
+
+
+//    title = "asti_1_config"
+
+//    [ELETTROPOMPA]
+//    numero = 1
+
+//    [MOTOPOMPA]
+//    numero = 1
+
+//    [JOKEY]
+//    numero = 1
+
+//    [SPRINKLER] =
+//    numero = 0
+
+     elettropompa_is_present = tbl["ELETTROPOMPA"]["is_present"].value<bool>().value();
+     motopompa_is_present = tbl["MOTOPOMPA"]["is_present"].value<bool>().value();
+     jokey_is_present = tbl["JOKEY"]["is_present"].value<bool>().value();
+     sprinkler_is_present = tbl["SPRINKLER"]["is_present"].value<bool>().value();
+
+
+    std::cout << "ELETTROPOMPA n: " << elettropompa_is_present << "\n";
+    std::cout << "MOTOPOMPA n: " << motopompa_is_present << "\n";
+    std::cout << "JOKEY n: " << jokey_is_present << "\n";
+    std::cout << "SPRINKLER n: " << sprinkler_is_present << "\n";
+
+
+
     return 0;
 }
 
@@ -899,6 +938,8 @@ int read_config_file(void)
 
 int main(int argc, char* argv[])
 {
+
+    read_config_file();
 
     printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
 
@@ -1297,6 +1338,8 @@ int main(int argc, char* argv[])
 
 
     //********************** RESET RELE ***************************//
+
+
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
     send_curl_request(JOKEY,curl_JOKEY_RESET_GPIO);
@@ -1310,8 +1353,6 @@ int main(int argc, char* argv[])
     char message_to_send[4000];// = (char*)malloc(sizeof(char) * payload_size);
 
     //	//****************************************************************//
-
-
 
     std::cout << "START CONTROL LOOP" << std::endl;
 
