@@ -313,11 +313,11 @@ bool button_validate_state = false;
 #define RELE2_ALIM_NVR "/dev/gpiochip8"
 #define RELE2_ALIM_NVR_OFFSET 7
 
-#define RELE3_LUCE_ROSSA  "/dev/gpiochip7"
-#define RELE3_LUCE_ROSSA_OFFSET 11
+#define RELE3_LUCE_ROSSA  "/dev/gpiochip2"
+#define RELE3_LUCE_ROSSA_OFFSET 7
 
-#define RELE4_LUCE_VERDE "/dev/gpiochip2"
-#define RELE4_LUCE_VERDE_OFFSET 7
+#define RELE4_LUCE_VERDE "/dev/gpiochip7"
+#define RELE4_LUCE_VERDE_OFFSET 11
 
 
 
@@ -1483,27 +1483,30 @@ int main(int argc, char* argv[])
                    );
 
 
-            //int ad_value6_ch0=0;
-            //int ad_value13_ch0=0;
-            int ad_value2_ch1=0;
-            int ad_value6_ch1=0;
+            int ad_value6_ch0=0;
+            int ad_value13_ch0=0;
+            //int ad_value2_ch1=0;
+            //int ad_value6_ch1=0;
 
-            //read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
-            //read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
-            read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
-            read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
+            read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
+            read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
+            //read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
+            //read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
 
 
 
-            sensore_livello = ad_value2_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
+            sensore_livello = ad_value6_ch0;//ad_value2_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
 
-            sensore_pressione = ad_value6_ch1; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
+            sensore_pressione = ad_value13_ch0;//ad_value6_ch1; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
 
 
             //*********************************************************************************************//
 
 
-            printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value6_ch1,ad_value2_ch1,sensore_pressione,sensore_livello);
+            printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value13_ch0,ad_value6_ch0,sensore_pressione,sensore_livello);
+
+            //printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value6_ch0,ad_value13_ch0,ad_value2_ch1,ad_value6_ch1);
+
 
             //        std::ostringstream ss;
             //        ss << "\t" << "MOTO_POMPA MODBUS" << response_string_modbus_MP;
