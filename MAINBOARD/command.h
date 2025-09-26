@@ -44,7 +44,7 @@
 
 #define DEVICE "decbell_1"
 
-#define ADDRESS_RT  "mqtt://mqtt.datasmart.cloud:1883"
+#define ADDRESS_RT  "mqtt://mqtt.geiantincendio.it:1883"
 #define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-decbell_1"
 #define TOPIC_RT    "/application/jguardian/devices/Device-decbell_1/events"
 #define TOPIC_SUB   "/application/jguardian/devices/Device-decbell_1/commands/#"
