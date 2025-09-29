@@ -336,8 +336,12 @@ bool button_validate_state = false;
 #define USER_LED "/dev/gpiochip7"
 #define USER_LED_OFFSET 7
 
-#define USER_PUSH_BUTTON "/dev/gpiochip0"
-#define OFFSET_USER_PUSH_BUTTON 8
+#define USER_PUSH_BUTTON_CH1 "/dev/gpiochip0"
+#define OFFSET_USER_PUSH_BUTTON_CH1 8
+
+
+#define USER_PUSH_BUTTON_CH2 "/dev/gpiochip3"
+#define OFFSET_USER_PUSH_BUTTON_CH2 7
 
 
 //*************************** ADC *********************************//
@@ -859,7 +863,7 @@ bool mqtt_connection(void)
 class usertimer : public CppTimer {
 
     void timerEvent() {
-        int value = gpio_read(USER_PUSH_BUTTON, OFFSET_USER_PUSH_BUTTON);
+        int value = gpio_read(USER_PUSH_BUTTON_CH2, OFFSET_USER_PUSH_BUTTON_CH2);
         if(value == 1)
         {
             //printf("Button not pressed! \r\n");
@@ -947,12 +951,20 @@ int main(int argc, char* argv[])
     pLogger = Logger::getInstance();
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 1);
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-
     gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 0);
     gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 0);
     gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 1);
+    gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET,1);
+    gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 1);
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 1);
+
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 0);
+    gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 0);
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
     gpio_write(USER_LED, USER_LED_OFFSET, 0);
 
