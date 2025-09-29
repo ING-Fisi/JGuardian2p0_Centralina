@@ -1,9 +1,12 @@
-title = "asti_1_config"
+title = "decpad_1_config"
 
 [ELETTROPOMPA]
+is_present = false
+
+[MOTOPOMPA1]
 is_present = true
 
-[MOTOPOMPA]
+[MOTOPOMPA2]
 is_present = true
 
 [JOKEY]
@@ -11,3 +14,4 @@ is_present = true
 
 [SPRINKLER]
 is_present = false
+
