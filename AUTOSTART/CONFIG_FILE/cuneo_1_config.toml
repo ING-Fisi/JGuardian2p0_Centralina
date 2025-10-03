@@ -1,0 +1,15 @@
+title = "cuneo_1_config"
+
+[ELETTROPOMPA]
+is_present = true
+
+[MOTOPOMPA]
+is_present = true
+
+[JOKEY]
+is_present = true
+
+[SPRINKLER]
+is_present = false
+
+

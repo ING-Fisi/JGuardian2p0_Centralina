@@ -322,11 +322,11 @@ bool button_validate_state = false;
 #define RELE2_ALIM_NVR "/dev/gpiochip8"
 #define RELE2_ALIM_NVR_OFFSET 7
 
-#define RELE3_LUCE_ROSSA  "/dev/gpiochip7"
-#define RELE3_LUCE_ROSSA_OFFSET 11
+#define RELE3_LUCE_VERDE  "/dev/gpiochip2"
+#define RELE3_LUCE_VERDE_OFFSET 7
 
-#define RELE4_LUCE_VERDE "/dev/gpiochip2"
-#define RELE4_LUCE_VERDE_OFFSET 7
+#define RELE4_LUCE_ROSSO "/dev/gpiochip7"
+#define RELE4_LUCE_ROSSO_OFFSET 11
 
 
 
@@ -338,7 +338,6 @@ bool button_validate_state = false;
 
 #define USER_PUSH_BUTTON_CH1 "/dev/gpiochip0"
 #define OFFSET_USER_PUSH_BUTTON_CH1 8
-
 
 #define USER_PUSH_BUTTON_CH2 "/dev/gpiochip3"
 #define OFFSET_USER_PUSH_BUTTON_CH2 7
@@ -463,7 +462,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO ATTIVAZIONE LUCE ROSSA\r\n");
 
-        gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 1);
+        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 1);
 
         line_rele_luce_rossa = true;
     }
@@ -472,7 +471,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO DISATTIVAZIONE LUCE ROSSA\r\n");
 
-        gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 0);
+        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
 
         line_rele_luce_rossa = false;
     }
@@ -484,7 +483,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO ATTIVAZIONE LUCE VERDE\r\n");
 
-        gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 1);
+        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 1);
 
         line_rele_luce_verde = true;
     }
@@ -493,7 +492,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO DISATTIVAZIONE LUCE VERDE\r\n");
 
-        gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 0);
+        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
 
         line_rele_luce_verde = false;
     }
@@ -863,7 +862,7 @@ bool mqtt_connection(void)
 class usertimer : public CppTimer {
 
     void timerEvent() {
-        int value = gpio_read(USER_PUSH_BUTTON_CH2, OFFSET_USER_PUSH_BUTTON_CH2);
+        int value = gpio_read(USER_PUSH_BUTTON_CH1, OFFSET_USER_PUSH_BUTTON_CH1);
         if(value == 1)
         {
             //printf("Button not pressed! \r\n");
@@ -890,7 +889,14 @@ class usertimer : public CppTimer {
 
 int read_config_file(void)
 {
-    const auto path = "/home/fisitron/JGuardian2p0/bin/config.toml";
+
+#ifdef CUNEO_1
+    const auto path = "/home/fisitron/JGuardian2p0/bin/cuneo_1_config.toml";
+#endif
+
+#ifdef CUNEO_2
+    const auto path = "/home/fisitron/JGuardian2p0/bin/cuneo_2_config.toml";
+#endif
 
     toml::table tbl;
     try
@@ -907,24 +913,24 @@ int read_config_file(void)
     std::cout << tbl << "\n";
 
 
-//    title = "asti_1_config"
+    //    title = "asti_1_config"
 
-//    [ELETTROPOMPA]
-//    numero = 1
+    //    [ELETTROPOMPA]
+    //    numero = 1
 
-//    [MOTOPOMPA]
-//    numero = 1
+    //    [MOTOPOMPA]
+    //    numero = 1
 
-//    [JOKEY]
-//    numero = 1
+    //    [JOKEY]
+    //    numero = 1
 
-//    [SPRINKLER] =
-//    numero = 0
+    //    [SPRINKLER] =
+    //    numero = 0
 
-     elettropompa_is_present = tbl["ELETTROPOMPA"]["is_present"].value<bool>().value();
-     motopompa_is_present = tbl["MOTOPOMPA"]["is_present"].value<bool>().value();
-     jokey_is_present = tbl["JOKEY"]["is_present"].value<bool>().value();
-     sprinkler_is_present = tbl["SPRINKLER"]["is_present"].value<bool>().value();
+    elettropompa_is_present = tbl["ELETTROPOMPA"]["is_present"].value<bool>().value();
+    motopompa_is_present = tbl["MOTOPOMPA"]["is_present"].value<bool>().value();
+    jokey_is_present = tbl["JOKEY"]["is_present"].value<bool>().value();
+    sprinkler_is_present = tbl["SPRINKLER"]["is_present"].value<bool>().value();
 
 
     std::cout << "ELETTROPOMPA n: " << elettropompa_is_present << "\n";
@@ -947,22 +953,11 @@ int main(int argc, char* argv[])
 
     printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
 
-
     pLogger = Logger::getInstance();
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-    gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 0);
-    gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 0);
-    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
-
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 1);
-    gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET,1);
-    gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 1);
-    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 1);
-
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-    gpio_write(RELE3_LUCE_ROSSA, RELE3_LUCE_ROSSA_OFFSET, 0);
-    gpio_write(RELE4_LUCE_VERDE, RELE4_LUCE_VERDE_OFFSET, 0);
+    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
+    gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
     gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
 
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
@@ -1560,27 +1555,41 @@ int main(int argc, char* argv[])
                    );
 
 
-            //int ad_value6_ch0=0;
-            //int ad_value13_ch0=0;
-            int ad_value2_ch1=0;
-            int ad_value6_ch1=0;
+            //            //int ad_value6_ch0=0;
+            //            //int ad_value13_ch0=0;
+            //            int ad_value2_ch1=0;
+            //            int ad_value6_ch1=0;
 
-            //read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
-            //read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
-            read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
-            read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
+            //            //read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
+            //            //read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
+            //            read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
+            //            read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
 
 
 
-            sensore_livello = ad_value2_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
+            //            sensore_livello = ad_value2_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
 
-            sensore_pressione = ad_value6_ch1; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
+            //            sensore_pressione = ad_value6_ch1; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
+
+            int ad_value_ch1=0;
+            int ad_value_ch2=0;
+            int ad_value_ch3=0;
+            int ad_value_ch4=0;
+
+            read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value_ch4);
+            read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value_ch3);
+            read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value_ch2);
+            read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value_ch1);
+
+
+            sensore_livello = ad_value_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
+            sensore_pressione = ad_value_ch2; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
 
 
             //*********************************************************************************************//
 
 
-            printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value6_ch1,ad_value2_ch1,sensore_pressione,sensore_livello);
+            printf("\r\n ANALOG CHANNEL SP[%d]SL[%d]\r\n",sensore_pressione,sensore_livello);
 
             //        std::ostringstream ss;
             //        ss << "\t" << "MOTO_POMPA MODBUS" << response_string_modbus_MP;
@@ -1609,7 +1618,7 @@ int main(int argc, char* argv[])
             payload_msg["m"] = {
 
 
-            //************** MOTOPOMPA1 ***************//
+                    //************** MOTOPOMPA1 ***************//
             {{"m", "_1_1_0"}, {"v", motopompa1_reg1[0]}},
             {{"m", "_1_1_1"}, {"v", motopompa1_reg1[1]}},
             {{"m", "_1_1_2"}, {"v", motopompa1_reg1[2]}},

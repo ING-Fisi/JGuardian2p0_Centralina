@@ -14,7 +14,7 @@ EQ            = =
 
 CC            = arm-ostl-linux-gnueabi-gcc -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mcpu=cortex-a7
 CXX           = arm-ostl-linux-gnueabi-g++ -mthumb -mfpu=neon-vfpv4 -mfloat-abi=hard -mcpu=cortex-a7
-DEFINES       = -DLINUX -DASTI_1 -DQT_QML_DEBUG
+DEFINES       = -DLINUX -DCUNEO_2 -DQT_QML_DEBUG
 CFLAGS        = -pipe --sysroot=/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi -g -Wall -Wextra -fPIC $(DEFINES)
 CXXFLAGS      = -pipe --sysroot=/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi -g -std=gnu++1z -Wall -Wextra -fPIC $(DEFINES)
 INCPATH       = -I../MAINBOARD -I. -I../LIB/paho.mqtt.c/src -I../LIB/jwt-cpp/src/include -I../LIB/tomlplusplus/include -I/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi/usr/lib/mkspecs/linux-oe-g++

@@ -1,0 +1,13 @@
+title = "asti_2_config"
+
+[ELETTROPOMPA]
+is_present = false
+
+[MOTOPOMPA]
+is_present = false
+
+[JOKEY]
+is_present = false
+
+[SPRINKLER]
+is_present = true
