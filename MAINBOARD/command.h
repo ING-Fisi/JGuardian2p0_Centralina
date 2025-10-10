@@ -14,19 +14,16 @@
 
 //*******************************************************************************************//
 
-#define CURL_GETURI_MODBUS_EP1 "http://10.100.0.77/get_modbus"
-#define CURL_GETURI_RELE_EP1 "http://10.100.0.77/get_rele_status"
-#define CURL_SETURI_EP1 "http://10.100.0.77/set_rele"
-
 #define CURL_GETURI_MODBUS_MP1 "http://10.100.0.66/get_modbus"
 #define CURL_GETURI_RELE_MP1 "http://10.100.0.66/get_rele_status"
 #define CURL_SETURI_MP1 "http://10.100.0.66/set_rele"
 
+#define CURL_GETURI_MODBUS_MP2 "http://10.100.0.67/get_modbus"
+#define CURL_GETURI_RELE_MP2 "http://10.100.0.67/get_rele_status"
+#define CURL_SETURI_MP2 "http://10.100.0.67/set_rele"
+
 #define CURL_GETURI_RELE_JK "http://10.100.0.88/get_rele_status"
 #define CURL_SETURI_JK "http://10.100.0.88/set_rele"
-
-#define CURL_GETURI_RELE_SP "http://10.100.0.91/get_rele_status"
-#define CURL_SETURI_SP "http://10.100.0.91/set_rele"
 
 
 #define RESET_GPIO "RELE[0][0]"
@@ -78,13 +75,13 @@
 #define REMOTE_EVAUX_MP1_ON "{\"c\":\"2\",\"m\":\"decpad_1_evaux_mp1\",\"v\":\"1\"}"
 #define REMOTE_EVAUX_MP1_OFF "{\"c\":\"2\",\"m\":\"decpad_1_evaux_mp1\",\"v\":\"0\"}"
 
-#define REMOTE_START_MP2 "{\"c\":\"2\",\"m\":\"decpad_1_start_mp1\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP2_ON "{\"c\":\"2\",\"m\":\"decpad_1_inib_mp1\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP2_OFF "{\"c\":\"2\",\"m\":\"decpad_1_inib_mp1\",\"v\":\"0\"}"
-#define REMOTE_STOP_MP2 "{\"c\":\"2\",\"m\":\"decpad_1_stop_mp1\",\"v\":\"1\"}"
-#define REMOTE_RESET_MP2 "{\"c\":\"2\",\"m\":\"decpad_1_reset_mp1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP2_ON "{\"c\":\"2\",\"m\":\"decpad_1_evaux_mp1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP2_OFF "{\"c\":\"2\",\"m\":\"decpad_1_evaux_mp1\",\"v\":\"0\"}"
+#define REMOTE_START_MP2 "{\"c\":\"2\",\"m\":\"decpad_1_start_mp2\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP2_ON "{\"c\":\"2\",\"m\":\"decpad_1_inib_mp2\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP2_OFF "{\"c\":\"2\",\"m\":\"decpad_1_inib_mp2\",\"v\":\"0\"}"
+#define REMOTE_STOP_MP2 "{\"c\":\"2\",\"m\":\"decpad_1_stop_mp2\",\"v\":\"1\"}"
+#define REMOTE_RESET_MP2 "{\"c\":\"2\",\"m\":\"decpad_1_reset_mp2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP2_ON "{\"c\":\"2\",\"m\":\"decpad_1_evaux_mp2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP2_OFF "{\"c\":\"2\",\"m\":\"decpad_1_evaux_mp2\",\"v\":\"0\"}"
 
 #define REMOTE_START_JK "{\"c\":\"2\",\"m\":\"decpad_1_start_jk\",\"v\":\"1\"}"
 #define REMOTE_STOP_JK "{\"c\":\"2\",\"m\":\"decpad_1_start_jk\",\"v\":\"0\"}"
@@ -106,11 +103,11 @@
 #define RELE_RESET_MP1_STATO "decpad_1_reset_mp1"
 #define RELE_EVAUX_MP1_STATO "decpad_1_evaux_mp1"
 
-#define RELE_START_MP2_STATO "decpad_1_start_mp1"
-#define RELE_STOP_MP2_STATO "decpad_1_stop_mp1"
-#define RELE_INIB_MP2_STATO "decpad_1_inib_mp1"
-#define RELE_RESET_MP2_STATO "decpad_1_reset_mp1"
-#define RELE_EVAUX_MP2_STATO "decpad_1_evaux_mp1"
+#define RELE_START_MP2_STATO "decpad_1_start_mp2"
+#define RELE_STOP_MP2_STATO "decpad_1_stop_mp2"
+#define RELE_INIB_MP2_STATO "decpad_1_inib_mp2"
+#define RELE_RESET_MP2_STATO "decpad_1_reset_mp2"
+#define RELE_EVAUX_MP2_STATO "decpad_1_evaux_mp2"
 
 #define RELE_START_JK_STATO "decpad_1_start_jk"
 #define RELE_INIB_JK_STATO "decpad_1_inib_jk"

@@ -985,7 +985,7 @@ int main(int argc, char* argv[])
 
     curl_MP2_GET_MODBUS = curl_easy_init();
     if (curl_MP2_GET_MODBUS) {
-        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_URL, CURL_GETURI_MODBUS_MP1);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_URL, CURL_GETURI_MODBUS_MP2);
         curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_NOPROGRESS, 1L);
         curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_MAXREDIRS, 50L);
         curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_TCP_KEEPALIVE, 1L);
@@ -993,15 +993,15 @@ int main(int argc, char* argv[])
 
 
         curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_WRITEFUNCTION, writeFunction);
-        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_WRITEDATA, &response_string_modbus_MP1);
-        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_HEADERDATA, &header_string_modbus_MP1);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_WRITEDATA, &response_string_modbus_MP2);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_HEADERDATA, &header_string_modbus_MP2);
     }
 
     std::string header_string_MP2;
 
     curl_MP2_GET_RELE_STATUS = curl_easy_init();
     if (curl_MP2_GET_RELE_STATUS) {
-        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_MP1);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_MP2);
         curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
         curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
         curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
@@ -1009,73 +1009,73 @@ int main(int argc, char* argv[])
 
 
         curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
-        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_rele_MP1);
-        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_MP1);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_rele_MP2);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_MP2);
     }
 
     curl_MP2_RESET_GPIO = curl_easy_init();
     if (curl_MP2_RESET_GPIO) {
-        curl_easy_setopt(curl_MP2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
     }
 
     curl_MP2_SET_START_ON = curl_easy_init();
     if (curl_MP2_SET_START_ON) {
-        curl_easy_setopt(curl_MP2_SET_START_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_START_ON, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
     }
 
     curl_MP2_SET_START_OFF = curl_easy_init();
     if (curl_MP2_SET_START_OFF) {
-        curl_easy_setopt(curl_MP2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
     }
 
     curl_MP2_SET_INIBIZIONE_ON = curl_easy_init();
     if (curl_MP2_SET_INIBIZIONE_ON) {
-        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
     }
 
     curl_MP2_SET_INIBIZIONE_OFF = curl_easy_init();
     if (curl_MP2_SET_INIBIZIONE_OFF) {
-        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
     }
 
     curl_MP2_SET_STOP_ON = curl_easy_init();
     if (curl_MP2_SET_STOP_ON) {
-        curl_easy_setopt(curl_MP2_SET_STOP_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_STOP_ON, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_STOP_ON, CURLOPT_POSTFIELDS, SET_RELE3_ON);
     }
 
     curl_MP2_SET_STOP_OFF = curl_easy_init();
     if (curl_MP2_SET_STOP_OFF) {
-        curl_easy_setopt(curl_MP2_SET_STOP_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_STOP_OFF, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_STOP_OFF, CURLOPT_POSTFIELDS, SET_RELE3_OFF);
     }
 
     curl_MP2_SET_RESET_ON = curl_easy_init();
     if (curl_MP2_SET_RESET_ON) {
-        curl_easy_setopt(curl_MP2_SET_RESET_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_RESET_ON, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_RESET_ON, CURLOPT_POSTFIELDS, SET_RELE4_ON);
     }
 
     curl_MP2_SET_RESET_OFF = curl_easy_init();
     if (curl_MP2_SET_RESET_OFF) {
-        curl_easy_setopt(curl_MP2_SET_RESET_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_RESET_OFF, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_RESET_OFF, CURLOPT_POSTFIELDS, SET_RELE4_OFF);
     }
 
     curl_MP2_SET_EVAUX_ON = curl_easy_init();
     if (curl_MP2_SET_EVAUX_ON) {
-        curl_easy_setopt(curl_MP2_SET_EVAUX_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_EVAUX_ON, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_EVAUX_ON, CURLOPT_POSTFIELDS, SET_RELE5_ON);
     }
 
     curl_MP2_SET_EVAUX_OFF = curl_easy_init();
     if (curl_MP2_SET_EVAUX_OFF) {
-        curl_easy_setopt(curl_MP2_SET_EVAUX_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP2_SET_EVAUX_OFF, CURLOPT_URL, CURL_SETURI_MP2);
         curl_easy_setopt(curl_MP2_SET_EVAUX_OFF, CURLOPT_POSTFIELDS, SET_RELE5_OFF);
     }
 
