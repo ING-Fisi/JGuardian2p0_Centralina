@@ -102,15 +102,22 @@
 #define RELE_INIB_MP1_STATO "decpad_1_inib_mp1"
 #define RELE_RESET_MP1_STATO "decpad_1_reset_mp1"
 #define RELE_EVAUX_MP1_STATO "decpad_1_evaux_mp1"
+#define RELE_EVAUX_MP1_STATO "decpad_1_evaux_mp1"
+#define STATUS_MP1_STATO "decpad_1_status_mp1"
+
 
 #define RELE_START_MP2_STATO "decpad_1_start_mp2"
 #define RELE_STOP_MP2_STATO "decpad_1_stop_mp2"
 #define RELE_INIB_MP2_STATO "decpad_1_inib_mp2"
 #define RELE_RESET_MP2_STATO "decpad_1_reset_mp2"
 #define RELE_EVAUX_MP2_STATO "decpad_1_evaux_mp2"
+#define STATUS_MP2_STATO "decpad_1_status_mp2"
+
 
 #define RELE_START_JK_STATO "decpad_1_start_jk"
 #define RELE_INIB_JK_STATO "decpad_1_inib_jk"
+#define STATUS_JK_STATO "decpad_1_status_jk"
+
 
 #define LIVELLO_PRESSIONE "decpad_1_pressione"
 #define LIVELLO_LIVELLO "decpad_1_livello"
