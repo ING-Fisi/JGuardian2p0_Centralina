@@ -48,7 +48,7 @@
 #define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-decpad_1"
 #define TOPIC_RT    "/application/jguardian/devices/Device-decpad_1/events"
 #define TOPIC_SUB   "/application/jguardian/devices/Device-decpad_1/commands/#"
-#define QOS         1
+#define QOS         2
 #define TIMEOUT    200000L
 
 #define REMOTE_START "{\"c\":\"start\"}"

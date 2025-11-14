@@ -381,7 +381,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
         //********************** RESET RELE ***************************//
         send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-        send_curl_request(MOTOPOMPA2_RELE,curl_MP1_RESET_GPIO);
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_RESET_GPIO);
 
         send_curl_request(JOKEY,curl_JOKEY_RESET_GPIO);
         //**************************************************************//
@@ -450,7 +450,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO ATTIVAZIONE LUCE ROSSA\r\n");
 
-        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 1);
+        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 1);
 
         line_rele_luce_rossa = true;
     }
@@ -459,7 +459,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO DISATTIVAZIONE LUCE ROSSA\r\n");
 
-        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
+        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
 
         line_rele_luce_rossa = false;
     }
@@ -471,7 +471,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO ATTIVAZIONE LUCE VERDE\r\n");
 
-        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 1);
+        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 1);
 
         line_rele_luce_verde = true;
     }
@@ -480,7 +480,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO DISATTIVAZIONE LUCE VERDE\r\n");
 
-        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
+        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
 
         line_rele_luce_verde = false;
     }
@@ -549,58 +549,58 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     //*********************************MOTOPOMPA 2***************************************************//
     if(strcmp(messagePayload,REMOTE_START_MP2) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_START_ON\r\n");
+        printf("COMANDO curl_MP2_SET_START_ON\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_START_ON);
 
         sleep(TIMER_CMD);
 
-        printf("COMANDO curl_MP1_SET_START_OFF\r\n");
+        printf("COMANDO curl_MP2_SET_START_OFF\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_START_OFF);
     }
 
     if(strcmp(messagePayload,REMOTE_INIB_MP2_ON) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_INIBIZIONE_ON\r\n");
+        printf("COMANDO curl_MP2_SET_INIBIZIONE_ON\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_INIBIZIONE_ON);
     }
 
     else if(strcmp(messagePayload,REMOTE_INIB_MP2_OFF) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_INIBIZIONE_OFF\r\n");
+        printf("COMANDO curl_MP2_SET_INIBIZIONE_OFF\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_INIBIZIONE_OFF);
     }
 
     if(strcmp(messagePayload,REMOTE_STOP_MP2) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_STOP_ON\r\n");
+        printf("COMANDO curl_MP2_SET_STOP_ON\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_STOP_ON);
 
         sleep(8);
 
-        printf("COMANDO curl_MP1_SET_STOP_OFF\r\n");
+        printf("COMANDO curl_MP2_SET_STOP_OFF\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_STOP_OFF);
     }
 
     if(strcmp(messagePayload,REMOTE_RESET_MP2) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_RESET_ON\r\n");
+        printf("COMANDO curl_MP2_SET_RESET_ON\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_RESET_ON);
 
         sleep(TIMER_CMD);
 
-        printf("COMANDO curl_MP1_SET_RESET_OFF\r\n");
+        printf("COMANDO curl_MP2_SET_RESET_OFF\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_RESET_OFF);
     }
 
     if(strcmp(messagePayload,REMOTE_EVAUX_MP2_ON) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_EVAUX_ON\r\n");
+        printf("COMANDO curl_MP2_SET_EVAUX_ON\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_EVAUX_ON);
     }
 
     else if(strcmp(messagePayload,REMOTE_EVAUX_MP2_OFF) == 0 )
     {
-        printf("COMANDO curl_MP1_SET_EVAUX_OFF\r\n");
+        printf("COMANDO curl_MP2_SET_EVAUX_OFF\r\n");
         send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_EVAUX_OFF);
     }
 
@@ -1288,7 +1288,7 @@ int main(int argc, char* argv[])
             int motopompa2_reg14_1 = {0};
             int motopompa2_reg14_2 = {0};
 
-            std::vector<std::string> array_mp2 = split(response_string_modbus_MP1,';');
+            std::vector<std::string> array_mp2 = split(response_string_modbus_MP2,';');
 
 
             if(array_mp2.size() > 1)

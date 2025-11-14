@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 6.0.2, 2025-10-18T09:45:53. -->
+<!-- Written by QtCreator 6.0.2, 2025-11-06T13:09:17. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -71,8 +71,8 @@
    <value type="int" key="AutoTest.RunAfterBuild">0</value>
    <value type="bool" key="AutoTest.UseGlobal">true</value>
    <valuelist type="QVariantList" key="ClangCodeModel.CustomCommandLineKey"/>
-   <value type="bool" key="ClangCodeModel.UseGlobalConfig">false</value>
-   <value type="QString" key="ClangCodeModel.WarningConfigId">{92a528c6-1ae7-43e3-827a-69b64c0f9511}</value>
+   <value type="bool" key="ClangCodeModel.UseGlobalConfig">true</value>
+   <value type="QString" key="ClangCodeModel.WarningConfigId">Builtin.BuildSystem</value>
    <valuemap type="QVariantMap" key="ClangTools">
     <value type="bool" key="ClangTools.AnalyzeOpenFiles">true</value>
     <value type="bool" key="ClangTools.BuildBeforeAnalysis">true</value>
@@ -246,40 +246,28 @@
       <value type="bool" key="ProjectExplorer.BuildStep.Enabled">true</value>
       <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">RemoteLinux.DirectUploadStep</value>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedFiles">
-       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
-       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
-       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
        <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0/build-JGuardian2p0-STM32MP1-Debug/JGuardian2p0</value>
+       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
       </valuelist>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedHosts">
        <value type="QString">10.100.0.200</value>
-       <value type="QString">10.9.9.3</value>
-       <value type="QString">10.8.0.6</value>
        <value type="QString">10.100.0.200</value>
       </valuelist>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedRemotePaths">
-       <value type="QString">/home/fisitron/JGuardian2p0/bin</value>
-       <value type="QString">/home/fisitron/JGuardian2p0/bin</value>
        <value type="QString">/home/fisitron/JGuardian2p0/bin</value>
        <value type="QString">/home/fisitron/JGuardian2p0/bin</value>
       </valuelist>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedSysroots">
        <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
        <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
-       <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
-       <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedLocalTimes">
-       <value type="QDateTime">2025-10-15T08:31:07.587</value>
-       <value type="QDateTime">2025-09-16T14:53:01.521</value>
-       <value type="QDateTime">2025-10-15T08:31:07.587</value>
        <value type="QDateTime">2025-04-15T13:21:00.470</value>
+       <value type="QDateTime">2025-11-06T12:46:54.936</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedRemoteTimes">
-       <value type="QDateTime">2025-10-15T17:05:21.000</value>
-       <value type="QDateTime">2025-09-16T14:54:19.000</value>
-       <value type="QDateTime">2025-10-15T08:42:29.000</value>
        <value type="QDateTime">2025-04-15T13:21:11.000</value>
+       <value type="QDateTime">2025-11-06T12:47:12.000</value>
       </valuelist>
      </valuemap>
      <value type="int" key="ProjectExplorer.BuildStepList.StepsCount">3</value>
