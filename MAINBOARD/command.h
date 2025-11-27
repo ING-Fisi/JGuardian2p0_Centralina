@@ -204,6 +204,10 @@
 #define STATUS_SP_STATO "obichieti_1_status_sp"
 
 
+#define LAST_COMMAND_RECEIVED "obichieti_1_last_command_recv"
+
+
+
 
 #define LIVELLO_PRESSIONE "obichieti_1_pressione"
 #define LIVELLO_LIVELLO "obichieti_1_livello"

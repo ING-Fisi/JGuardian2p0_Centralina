@@ -56,6 +56,8 @@ bool vpn_state = false;
 std::string vpn_ip_tunnel;
 int grab_network_interface(void);
 
+std::string last_command_recv;
+
 //********************************************************************************//
 std::vector<std::string> split(const std::string& s, char seperator)
 {
@@ -486,7 +488,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
                 ss << endl;
                 ss << "\t" << "curl_easy_perform() JOKEY2 failed " << curl_easy_strerror(res)<< endl;
                 pLogger->error(ss);
-                line_jk1_status = false;
+                line_jk2_status = false;
 
             }
             return true;
@@ -585,6 +587,9 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
     messagePayload[message->payloadlen] = '\0';
 
+    last_command_recv.clear();
+    last_command_recv.append(messagePayload);
+
 
     //  START SETTIMANNALE ////
     if(strcmp(messagePayload,REMOTE_START) == 0 )
@@ -605,10 +610,10 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
         //********************** RESET RELE ***************************//
         send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA2_RELE,curl_EP1_RESET_GPIO);
+        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
 
         send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-        send_curl_request(MOTOPOMPA2_RELE,curl_MP1_RESET_GPIO);
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_RESET_GPIO);
 
 
         send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
@@ -1161,6 +1166,8 @@ bool mqtt_connection(void)
 
     struct timeval tp;
     gettimeofday(&tp, NULL);
+
+    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
 
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
     json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600}};
@@ -1752,7 +1759,7 @@ int main(int argc, char* argv[])
 
     curl_JOKEY2_GET_RELE_STATUS = curl_easy_init();
     if (curl_JOKEY2_GET_RELE_STATUS) {
-        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK1);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK2);
         curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
         curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
         curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
@@ -1766,31 +1773,31 @@ int main(int argc, char* argv[])
 
     curl_JOKEY2_RESET_GPIO = curl_easy_init();
     if (curl_JOKEY2_RESET_GPIO) {
-        curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
     }
 
     curl_JOKEY2_SET_START_ON = curl_easy_init();
     if (curl_JOKEY2_SET_START_ON) {
-        curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
     }
 
     curl_JOKEY2_SET_START_OFF = curl_easy_init();
     if (curl_JOKEY2_SET_START_OFF) {
-        curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
     }
 
     curl_JOKEY2_SET_INIBIZIONE_ON = curl_easy_init();
     if (curl_JOKEY2_SET_INIBIZIONE_ON) {
-        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
     }
 
     curl_JOKEY2_SET_INIBIZIONE_OFF = curl_easy_init();
     if (curl_JOKEY2_SET_INIBIZIONE_OFF) {
-        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
     }
 
@@ -1984,6 +1991,9 @@ int main(int argc, char* argv[])
             }
 
             std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
+            printf("%s\r\n",response_string_rele_EP1.c_str());
+
+
 
             if(array_ep1_rele.size() == 6)
             {
@@ -2035,6 +2045,7 @@ int main(int argc, char* argv[])
             }
 
             std::vector<std::string> array_ep2_rele = split(response_string_rele_EP2,',');
+            printf("%s\r\n",response_string_rele_EP2.c_str());
 
             if(array_ep2_rele.size() == 6)
             {
@@ -2071,6 +2082,7 @@ int main(int argc, char* argv[])
             int motopompa1_reg14_2 = {0};
 
             std::vector<std::string> array_mp1 = split(response_string_modbus_MP1,';');
+            printf("%s\r\n",response_string_modbus_MP1.c_str());
 
 
             if(array_mp1.size() > 1)
@@ -2114,6 +2126,8 @@ int main(int argc, char* argv[])
 
 
             std::vector<std::string> array_mp1_rele = split(response_string_rele_MP1,',');
+            printf("%s\r\n",response_string_rele_MP1.c_str());
+
 
             if(array_mp1_rele.size() == 6)
             {
@@ -2191,6 +2205,7 @@ int main(int argc, char* argv[])
 
 
             std::vector<std::string> array_mp2_rele = split(response_string_rele_MP2,',');
+            printf("%s\r\n",response_string_rele_MP2.c_str());
 
             if(array_mp2_rele.size() == 6)
             {
@@ -2207,6 +2222,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
+             printf("%s\r\n",response_string_JOKEY1.c_str());
 
             if(array_jk1_rele.size() == 6)
             {
@@ -2220,6 +2236,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_jk2_rele = split(response_string_JOKEY2,',');
+            printf("%s\r\n",response_string_JOKEY2.c_str());
 
             if(array_jk2_rele.size() == 6)
             {
@@ -2234,6 +2251,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_sp_rele = split(response_string_SPRINKLER,',');
+            printf("%s\r\n",response_string_SPRINKLER.c_str());
 
             if(array_sp_rele.size() == 6)
             {
@@ -2644,6 +2662,8 @@ int main(int argc, char* argv[])
             {{"m", RELE_START_SP4_STATO}, {"v", line_rele_start_sp4_status}},
             {{"m", STATUS_SP_STATO}, {"v", line_sp_status}},
 
+
+            {{"m", LAST_COMMAND_RECEIVED}, {"v", last_command_recv}},
 
 
 
