@@ -56,6 +56,9 @@ bool vpn_state = false;
 std::string vpn_ip_tunnel;
 int grab_network_interface(void);
 
+
+std::string last_command_recv;
+
 //********************************************************************************//
 std::vector<std::string> split(const std::string& s, char seperator)
 {
@@ -206,222 +209,6 @@ CURL* curl_SPRINKLER3_SET_START_OFF;
 CURL* curl_SPRINKLER4_SET_START_ON;
 CURL* curl_SPRINKLER4_SET_START_OFF;
 
-
-
-
-
-bool send_curl_request(machine_type mt,CURL* curl_req)
-{
-
-    switch(mt)
-    {
-
-    case ELETTROPOMPA1_MB:
-        if (curl_req) {
-            response_string_modbus_EP1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case ELETTROPOMPA1_RELE:
-        if (curl_req) {
-            response_string_rele_EP1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case ELETTROPOMPA2_MB:
-        if (curl_req) {
-            response_string_modbus_EP2.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case ELETTROPOMPA2_RELE:
-        if (curl_req) {
-            response_string_rele_EP2.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case ELETTROPOMPA3_MB:
-        if (curl_req) {
-            response_string_modbus_EP3.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA3 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA3 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case ELETTROPOMPA3_RELE:
-        if (curl_req) {
-            response_string_rele_EP3.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA3 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA3 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-
-
-
-
-
-    case MOTOPOMPA1_MB:
-        if (curl_req) {
-            response_string_modbus_MP1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() MOTOPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() MOTOPOMPA1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-
-    case MOTOPOMPA1_RELE:
-        if (curl_req) {
-            response_string_rele_MP1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() MOTOPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() MOTOPOMPA1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-
-
-
-
-    case JOKEY1:
-
-        if (curl_req){
-            response_string_JOKEY1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() JOKEY1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() JOKEY1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case JOKEY2:
-
-        if (curl_req){
-            response_string_JOKEY2.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() JOKEY2 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() JOKEY2 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-
-    case SPRINKLER:
-
-        if (curl_req) {
-            response_string_SPRINKLER.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() SPRINKLER failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() SPRINKLER failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    }
-
-    return false;
-}
-
 //***************************RELE *******************************//
 
 struct gpiod_chip *chip;
@@ -473,6 +260,17 @@ bool line_rele_start_sp1_status = false;
 bool line_rele_start_sp2_status = false;
 bool line_rele_start_sp3_status = false;
 bool line_rele_start_sp4_status = false;
+
+
+
+bool line_ep1_status = false;
+bool line_ep2_status = false;
+bool line_ep3_status = false;
+bool line_mp1_status = false;
+bool line_jk1_status = false;
+bool line_jk2_status = false;
+bool line_sp1_status = false;
+
 
 bool line_rele_luce_rossa = false;
 bool line_rele_luce_verde = false;
@@ -529,6 +327,261 @@ int sensore_livello = 0;
 //***********************************************************************//
 
 
+
+
+
+
+
+bool send_curl_request(machine_type mt,CURL* curl_req)
+{
+
+    switch(mt)
+    {
+
+    case ELETTROPOMPA1_MB:
+        if (curl_req) {
+            response_string_modbus_EP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep1_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA1_RELE:
+        if (curl_req) {
+            response_string_rele_EP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep1_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA2_MB:
+        if (curl_req) {
+            response_string_modbus_EP2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep2_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA2_RELE:
+        if (curl_req) {
+            response_string_rele_EP2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep2_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA3_MB:
+        if (curl_req) {
+            response_string_modbus_EP3.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep3_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA3 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA3 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep3_status = false;
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA3_RELE:
+        if (curl_req) {
+            response_string_rele_EP3.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep3_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA3 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA3 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep3_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+
+
+
+
+
+    case MOTOPOMPA1_MB:
+        if (curl_req) {
+            response_string_modbus_MP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_mp1_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() MOTOPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() MOTOPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_mp1_status = false;
+            }
+            return true;
+        }
+        break;
+
+
+    case MOTOPOMPA1_RELE:
+        if (curl_req) {
+            response_string_rele_MP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_mp1_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() MOTOPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() MOTOPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_mp1_status = false;
+            }
+            return true;
+        }
+        break;
+
+
+
+
+
+    case JOKEY1:
+
+        if (curl_req){
+            response_string_JOKEY1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_jk1_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() JOKEY1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() JOKEY1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_jk1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case JOKEY2:
+
+        if (curl_req){
+            response_string_JOKEY2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_jk2_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() JOKEY2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() JOKEY2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_jk2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+
+    case SPRINKLER:
+
+        if (curl_req) {
+            response_string_SPRINKLER.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_sp1_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() SPRINKLER failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() SPRINKLER failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_sp1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    }
+
+    return false;
+}
+
+
 int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_message *message) {
     printf("Message arrived\n");
     //printf("Topic: %s\n", topicName);
@@ -540,6 +593,10 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     // json j = json::parse(messagePayload);
 
     messagePayload[message->payloadlen] = '\0';
+
+
+    last_command_recv.clear();
+    last_command_recv.append(messagePayload);
 
 
     //  START SETTIMANNALE ////
@@ -561,8 +618,8 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
         //********************** RESET RELE ***************************//
         send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA2_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA3_RELE,curl_EP1_RESET_GPIO);
+        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
+        send_curl_request(ELETTROPOMPA3_RELE,curl_EP3_RESET_GPIO);
 
         send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
 
@@ -1710,7 +1767,7 @@ int main(int argc, char* argv[])
 
     curl_JOKEY2_GET_RELE_STATUS = curl_easy_init();
     if (curl_JOKEY2_GET_RELE_STATUS) {
-        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK1);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK2);
         curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
         curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
         curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
@@ -1724,31 +1781,31 @@ int main(int argc, char* argv[])
 
     curl_JOKEY2_RESET_GPIO = curl_easy_init();
     if (curl_JOKEY2_RESET_GPIO) {
-        curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
     }
 
     curl_JOKEY2_SET_START_ON = curl_easy_init();
     if (curl_JOKEY2_SET_START_ON) {
-        curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
     }
 
     curl_JOKEY2_SET_START_OFF = curl_easy_init();
     if (curl_JOKEY2_SET_START_OFF) {
-        curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
     }
 
     curl_JOKEY2_SET_INIBIZIONE_ON = curl_easy_init();
     if (curl_JOKEY2_SET_INIBIZIONE_ON) {
-        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
     }
 
     curl_JOKEY2_SET_INIBIZIONE_OFF = curl_easy_init();
     if (curl_JOKEY2_SET_INIBIZIONE_OFF) {
-        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK2);
         curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
     }
 
@@ -2493,19 +2550,23 @@ int main(int argc, char* argv[])
             {{"m", RELE_STOP_EP1_STATO}, {"v", line_rele_stop_ep1_status}},
             {{"m", RELE_RESET_EP1_STATO}, {"v", line_rele_reset_ep1_status}},
             {{"m", RELE_EVAUX_EP1_STATO}, {"v", line_rele_evaux_ep1_status}},
+            {{"m", STATUS_EP1_STATO}, {"v", line_ep1_status}},
+
 
             {{"m", RELE_START_EP2_STATO}, {"v", line_rele_start_ep2_status}},
             {{"m", RELE_INIB_EP2_STATO}, {"v", line_rele_inib_ep2_status}},
             {{"m", RELE_STOP_EP2_STATO}, {"v", line_rele_stop_ep2_status}},
             {{"m", RELE_RESET_EP2_STATO}, {"v", line_rele_reset_ep2_status}},
             {{"m", RELE_EVAUX_EP2_STATO}, {"v", line_rele_evaux_ep2_status}},
+            {{"m", STATUS_EP2_STATO}, {"v", line_ep2_status}},
+
 
             {{"m", RELE_START_EP3_STATO}, {"v", line_rele_start_ep3_status}},
             {{"m", RELE_INIB_EP3_STATO}, {"v", line_rele_inib_ep3_status}},
             {{"m", RELE_STOP_EP3_STATO}, {"v", line_rele_stop_ep3_status}},
             {{"m", RELE_RESET_EP3_STATO}, {"v", line_rele_reset_ep3_status}},
             {{"m", RELE_EVAUX_EP3_STATO}, {"v", line_rele_evaux_ep3_status}},
-
+            {{"m", STATUS_EP3_STATO}, {"v", line_ep3_status}},
 
 
             {{"m", RELE_START_MP1_STATO}, {"v", line_rele_start_mp1_status}},
@@ -2513,23 +2574,26 @@ int main(int argc, char* argv[])
             {{"m", RELE_STOP_MP1_STATO}, {"v", line_rele_stop_mp1_status}},
             {{"m", RELE_RESET_MP1_STATO}, {"v", line_rele_reset_mp1_status}},
             {{"m", RELE_EVAUX_MP1_STATO}, {"v", line_rele_evaux_mp1_status}},
-
-
-
+            {{"m", STATUS_MP1_STATO}, {"v", line_mp1_status}},
 
 
             {{"m", RELE_START_JK1_STATO}, {"v", line_rele_start_jk1_status}},
             {{"m", RELE_INIB_JK1_STATO}, {"v", line_rele_inib_jk1_status}},
+            {{"m", STATUS_JK1_STATO}, {"v", line_jk1_status}},
+
 
             {{"m", RELE_START_JK2_STATO}, {"v", line_rele_start_jk2_status}},
             {{"m", RELE_INIB_JK2_STATO}, {"v", line_rele_inib_jk2_status}},
+            {{"m", STATUS_JK2_STATO}, {"v", line_jk2_status}},
 
 
             {{"m", RELE_START_SP1_STATO}, {"v", line_rele_start_sp1_status}},
             {{"m", RELE_START_SP2_STATO}, {"v", line_rele_start_sp2_status}},
             {{"m", RELE_START_SP3_STATO}, {"v", line_rele_start_sp3_status}},
             {{"m", RELE_START_SP4_STATO}, {"v", line_rele_start_sp4_status}},
+            {{"m", STATUS_SP1_STATO}, {"v", line_sp1_status}},
 
+            {{"m", LAST_COMMAND_RECEIVED}, {"v", last_command_recv}},
 
             {{"m", LIVELLO_PRESSIONE}, {"v", sensore_pressione}},
             {{"m", LIVELLO_LIVELLO}, {"v", sensore_livello}},
@@ -2538,7 +2602,6 @@ int main(int argc, char* argv[])
             {{"m", VPN_STATE}, {"v", vpn_state}},
 
             {{"m", VPN_IP}, {"v", vpn_ip_tunnel}},
-
 
             {{"m", RELE_LED_ROSSO}, {"v", line_rele_luce_rossa}},
             {{"m", RELE_LED_VERDE}, {"v", line_rele_luce_verde}},

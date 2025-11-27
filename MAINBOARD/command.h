@@ -88,6 +88,7 @@
 
 
 
+
 #define REMOTE_START_EP1 "{\"c\":\"2\",\"m\":\"obilatina_1_start_ep1\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP1_ON "{\"c\":\"2\",\"m\":\"obilatina_1_inib_ep1\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP1_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_inib_ep1\",\"v\":\"0\"}"
@@ -95,6 +96,7 @@
 #define REMOTE_RESET_EP1 "{\"c\":\"2\",\"m\":\"obilatina_1_reset_ep1\",\"v\":\"1\"}"
 #define REMOTE_EVAUX_EP1_ON "{\"c\":\"2\",\"m\":\"obilatina_1_evaux_ep1\",\"v\":\"1\"}"
 #define REMOTE_EVAUX_EP1_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_evaux_ep1\",\"v\":\"0\"}"
+
 
 #define REMOTE_START_EP2 "{\"c\":\"2\",\"m\":\"obilatina_1_start_ep2\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP2_ON "{\"c\":\"2\",\"m\":\"obilatina_1_inib_ep2\",\"v\":\"1\"}"
@@ -104,6 +106,7 @@
 #define REMOTE_EVAUX_EP2_ON "{\"c\":\"2\",\"m\":\"obilatina_1_evaux_ep2\",\"v\":\"1\"}"
 #define REMOTE_EVAUX_EP2_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_evaux_ep2\",\"v\":\"0\"}"
 
+
 #define REMOTE_START_EP3 "{\"c\":\"2\",\"m\":\"obilatina_1_start_ep3\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP3_ON "{\"c\":\"2\",\"m\":\"obilatina_1_inib_ep3\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP3_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_inib_ep3\",\"v\":\"0\"}"
@@ -111,6 +114,7 @@
 #define REMOTE_RESET_EP3 "{\"c\":\"2\",\"m\":\"obilatina_1_reset_ep3\",\"v\":\"1\"}"
 #define REMOTE_EVAUX_EP3_ON "{\"c\":\"2\",\"m\":\"obilatina_1_evaux_ep3\",\"v\":\"1\"}"
 #define REMOTE_EVAUX_EP3_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_evaux_ep3\",\"v\":\"0\"}"
+
 
 
 
@@ -125,16 +129,19 @@
 
 
 
+
 #define REMOTE_START_JK1 "{\"c\":\"2\",\"m\":\"obilatina_1_start_jk1\",\"v\":\"1\"}"
 #define REMOTE_STOP_JK1 "{\"c\":\"2\",\"m\":\"obilatina_1_start_jk1\",\"v\":\"0\"}"
 #define REMOTE_INIB_JK1_ON "{\"c\":\"2\",\"m\":\"obilatina_1_inib_jk1\",\"v\":\"1\"}"
 #define REMOTE_INIB_JK1_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_inib_jk1\",\"v\":\"0\"}"
 
 
+
 #define REMOTE_START_JK2 "{\"c\":\"2\",\"m\":\"obilatina_1_start_jk2\",\"v\":\"1\"}"
 #define REMOTE_STOP_JK2 "{\"c\":\"2\",\"m\":\"obilatina_1_start_jk2\",\"v\":\"0\"}"
 #define REMOTE_INIB_JK2_ON "{\"c\":\"2\",\"m\":\"obilatina_1_inib_jk2\",\"v\":\"1\"}"
 #define REMOTE_INIB_JK2_OFF "{\"c\":\"2\",\"m\":\"obilatina_1_inib_jk2\",\"v\":\"0\"}"
+
 
 
 
@@ -150,6 +157,8 @@
 
 #define REMOTE_START_SP4 "{\"c\":\"2\",\"m\":\"obilatina_1_ev_spk4\",\"v\":\"1\"}"
 #define REMOTE_STOP_SP4 "{\"c\":\"2\",\"m\":\"obilatina_1_ev_spk4\",\"v\":\"0\"}"
+
+
 
 #define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obilatina_1_vpn\",\"v\":\"1\"}"
 #define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obilatina_1_vpn\",\"v\":\"0\"}"
@@ -201,6 +210,17 @@
 #define RELE_START_SP3_STATO "obilatina_1_ev_spk3"
 #define RELE_START_SP4_STATO "obilatina_1_ev_spk4"
 
+
+#define STATUS_EP1_STATO "obilatina_1_status_ep1"
+#define STATUS_EP2_STATO "obilatina_1_status_ep2"
+#define STATUS_EP3_STATO "obilatina_1_status_ep3"
+#define STATUS_MP1_STATO "obilatina_1_status_mp1"
+#define STATUS_JK1_STATO "obilatina_1_status_jk1"
+#define STATUS_JK2_STATO "obilatina_1_status_jk2"
+#define STATUS_SP1_STATO "obilatina_1_status_sp1"
+
+
+#define LAST_COMMAND_RECEIVED "obilatina_1_last_command_recv"
 
 #define LIVELLO_PRESSIONE "obilatina_1_pressione"
 #define LIVELLO_LIVELLO "obilatina_1_livello"
