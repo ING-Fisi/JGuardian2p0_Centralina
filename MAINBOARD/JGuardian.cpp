@@ -1167,13 +1167,19 @@ bool mqtt_connection(void)
     struct timeval tp;
     gettimeofday(&tp, NULL);
 
-    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
 
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
     json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600}};
 
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
+
+
+    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
+
+
+    printf("JWT [%s]\r\n",token_jwt.c_str());
+
 
     //***********************************************************************************//
 
@@ -1184,7 +1190,15 @@ bool mqtt_connection(void)
 
     int rc;
     rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to create connect, return code %d\r\n", rc);
+    }
     rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to setcallback connect, return code %d\r\n", rc);
+    }
 
     conn_opts.keepAliveInterval = 20;
     conn_opts.cleansession = 1;
