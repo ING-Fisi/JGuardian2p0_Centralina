@@ -610,15 +610,8 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
         //********************** RESET RELE ***************************//
         send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
-
         send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_RESET_GPIO);
-
-
         send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-        send_curl_request(JOKEY2,curl_JOKEY2_RESET_GPIO);
-
         send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
         //************************************************************//
 
@@ -1907,19 +1900,9 @@ int main(int argc, char* argv[])
 
 
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-    send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
-
-
     send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-    send_curl_request(MOTOPOMPA2_RELE,curl_MP2_RESET_GPIO);
-
-
     send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-    send_curl_request(JOKEY2,curl_JOKEY2_RESET_GPIO);
-
-
     send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
-
 
     sleep(3);
 
@@ -1945,20 +1928,10 @@ int main(int argc, char* argv[])
             send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
             send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
 
-            send_curl_request(ELETTROPOMPA2_MB,curl_EP2_GET_MODBUS);
-            send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_GET_RELE_STATUS);
-
             send_curl_request(MOTOPOMPA1_MB,curl_MP1_GET_MODBUS);
             send_curl_request(MOTOPOMPA1_RELE,curl_MP1_GET_RELE_STATUS);
 
-            send_curl_request(MOTOPOMPA2_MB,curl_MP2_GET_MODBUS);
-            send_curl_request(MOTOPOMPA2_RELE,curl_MP2_GET_RELE_STATUS);
-
-
             send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
-
-            send_curl_request(JOKEY2,curl_JOKEY2_GET_RELE_STATUS);
-
 
             send_curl_request(SPRINKLER,curl_SPRINKLER_GET_RELE_STATUS);
 
@@ -2005,7 +1978,7 @@ int main(int argc, char* argv[])
             }
 
             std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
-            printf("%s\r\n",response_string_rele_EP1.c_str());
+            //printf("%s\r\n",response_string_rele_EP1.c_str());
 
 
 
@@ -2018,59 +1991,6 @@ int main(int argc, char* argv[])
                 line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
 
             }
-
-            //**************************************************************//
-            //*************************** EP2 *******************************//
-            //**************************************************************//
-            int index_reg2 = 0;
-            uint16_t tab_reg_ep2_16[6] = {0};
-            int elettropompa2_reg0[16] = {0};
-            int elettropompa2_reg1[16] = {0};
-            int elettropompa2_reg2 = 0;
-            int elettropompa2_reg3 = 0;
-            int16_t elettropompa2_reg4 = 0;
-            int16_t elettropompa2_reg5_1 = 0;
-            int16_t elettropompa2_reg5_2 = 0;
-
-            std::vector<std::string> array_ep2 = split(response_string_modbus_EP2,';');
-            if(array_ep1.size() > 1)
-            {
-                for(std::string var : array_ep2)
-                {
-                    if(!var.empty())
-                    {
-                        tab_reg_ep2_16[index_reg2] = std::stoul(var,nullptr,0);
-                        index_reg2++;
-                    }
-                }
-
-                //**************** grub registri EP **********************//
-                for(int ind = 0; ind < 16; ind++)
-                {
-                    elettropompa2_reg0[ind] = (int)(0x01 & (tab_reg_ep2_16[0] >> ind));
-                    elettropompa2_reg1[ind] = (int)(0x01 & (tab_reg_ep2_16[1] >> ind));
-                }
-                elettropompa2_reg2 = tab_reg_ep2_16[2];
-                elettropompa2_reg3 = tab_reg_ep2_16[3];
-                elettropompa2_reg4 = tab_reg_ep2_16[4];
-                elettropompa2_reg5_1 = (int16_t)(tab_reg_ep2_16[5] >> 8);
-                elettropompa2_reg5_2 = (int16_t)tab_reg_ep2_16[5];
-
-            }
-
-            std::vector<std::string> array_ep2_rele = split(response_string_rele_EP2,',');
-            printf("%s\r\n",response_string_rele_EP2.c_str());
-
-            if(array_ep2_rele.size() == 6)
-            {
-                line_rele_start_ep2_status = std::stoul(array_ep2_rele[0],nullptr,0);
-                line_rele_inib_ep2_status = std::stoul(array_ep2_rele[1],nullptr,0);
-                line_rele_stop_ep2_status = std::stoul(array_ep2_rele[2],nullptr,0);
-                line_rele_reset_ep2_status = std::stoul(array_ep2_rele[3],nullptr,0);
-                line_rele_evaux_ep2_status = std::stoul(array_ep2_rele[4],nullptr,0);
-
-            }
-
 
 
             //**************************************************************//
@@ -2096,7 +2016,7 @@ int main(int argc, char* argv[])
             int motopompa1_reg14_2 = {0};
 
             std::vector<std::string> array_mp1 = split(response_string_modbus_MP1,';');
-            printf("%s\r\n",response_string_modbus_MP1.c_str());
+            //printf("%s\r\n",response_string_modbus_MP1.c_str());
 
 
             if(array_mp1.size() > 1)
@@ -2140,7 +2060,7 @@ int main(int argc, char* argv[])
 
 
             std::vector<std::string> array_mp1_rele = split(response_string_rele_MP1,',');
-            printf("%s\r\n",response_string_rele_MP1.c_str());
+            //printf("%s\r\n",response_string_rele_MP1.c_str());
 
 
             if(array_mp1_rele.size() == 6)
@@ -2153,90 +2073,13 @@ int main(int argc, char* argv[])
 
             }
 
-            //**************************************************************//
-            //*************************** MP2 *******************************//
-            //**************************************************************//
-
-            index_reg = 0;
-            uint16_t tab_reg_mp2_16[15] = {0};
-            int motopompa2_reg1[16] = {0};
-            int motopompa2_reg2[16] = {0};
-            int motopompa2_reg3[16] = {0};
-            int motopompa2_reg4 = 0;
-            int motopompa2_reg5 = 0;
-            int motopompa2_reg6 = 0;
-            int motopompa2_reg7 = 0;
-            int motopompa2_reg8 = 0;
-            int motopompa2_reg9 = 0;
-            int motopompa2_reg10 = 0;
-            int motopompa2_reg11 = 0;
-            int motopompa2_reg12 = 0;
-            int motopompa2_reg13 = {0};
-            int motopompa2_reg14_1 = {0};
-            int motopompa2_reg14_2 = {0};
-
-            std::vector<std::string> array_mp2 = split(response_string_modbus_MP2,';');
-
-
-            if(array_mp2.size() > 1)
-            {
-
-                for(std::string var : array_mp2)
-                {
-                    if(!var.empty())
-                    {
-                        tab_reg_mp2_16[index_reg] = std::stoul(var,nullptr,0);
-                        index_reg++;
-                    }
-                }
-
-                //**************** grub registri MP **********************//
-                for(int ind = 0; ind < 16;ind++)
-                {
-                    motopompa2_reg1[ind] = (int)(0x01 & (tab_reg_mp2_16[1] >> ind));
-                    motopompa2_reg2[ind] = (int)(0x01 & (tab_reg_mp2_16[2] >> ind));
-                    motopompa2_reg3[ind] = (int)(0x01 & (tab_reg_mp2_16[3] >> ind));
-                    //motopompa2_reg13[ind] = (int)(0x01 & (tab_reg_mp2_16[13] >> ind));
-                    //motopompa2_reg14[ind] = (int)(0x01 & (tab_reg_mp2_16[14] >> ind));
-                }
-
-                motopompa2_reg4 = tab_reg_mp2_16[4];
-                motopompa2_reg5 = tab_reg_mp2_16[5];
-                motopompa2_reg6 = tab_reg_mp2_16[6];
-                motopompa2_reg7 = tab_reg_mp2_16[7];
-                motopompa2_reg8 = tab_reg_mp2_16[8];
-                motopompa2_reg9 = tab_reg_mp2_16[9];
-                motopompa2_reg10 = tab_reg_mp2_16[10];
-                motopompa2_reg11 = tab_reg_mp2_16[11];
-                motopompa2_reg12 = tab_reg_mp2_16[12];
-
-                motopompa2_reg13 = (uint8_t)(tab_reg_mp2_16[13]);
-
-                motopompa2_reg14_1 = (int16_t)(tab_reg_mp2_16[14] >> 8);
-                motopompa2_reg14_2 = (int16_t)tab_reg_mp2_16[14];
-
-            }
-
-
-            std::vector<std::string> array_mp2_rele = split(response_string_rele_MP2,',');
-            printf("%s\r\n",response_string_rele_MP2.c_str());
-
-            if(array_mp2_rele.size() == 6)
-            {
-                line_rele_start_mp2_status = std::stoul(array_mp2_rele[0],nullptr,0);
-                line_rele_inib_mp2_status = std::stoul(array_mp2_rele[1],nullptr,0);
-                line_rele_stop_mp2_status = std::stoul(array_mp2_rele[2],nullptr,0);
-                line_rele_reset_mp2_status = std::stoul(array_mp2_rele[3],nullptr,0);
-                line_rele_evaux_mp2_status = std::stoul(array_mp2_rele[4],nullptr,0);
-
-            }
 
             //**************************************************************//
             //*************************** JK1 *******************************//
             //**************************************************************//
 
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
-             printf("%s\r\n",response_string_JOKEY1.c_str());
+             //printf("%s\r\n",response_string_JOKEY1.c_str());
 
             if(array_jk1_rele.size() == 6)
             {
@@ -2246,26 +2089,11 @@ int main(int argc, char* argv[])
 
 
             //**************************************************************//
-            //*************************** JK2 *******************************//
-            //**************************************************************//
-
-            std::vector<std::string> array_jk2_rele = split(response_string_JOKEY2,',');
-            printf("%s\r\n",response_string_JOKEY2.c_str());
-
-            if(array_jk2_rele.size() == 6)
-            {
-                line_rele_start_jk2_status = std::stoul(array_jk2_rele[0],nullptr,0);
-                line_rele_inib_jk2_status = std::stoul(array_jk2_rele[1],nullptr,0);
-            }
-
-
-
-            //**************************************************************//
             //*************************** SP *******************************//
             //**************************************************************//
 
             std::vector<std::string> array_sp_rele = split(response_string_SPRINKLER,',');
-            printf("%s\r\n",response_string_SPRINKLER.c_str());
+            //printf("%s\r\n",response_string_SPRINKLER.c_str());
 
             if(array_sp_rele.size() == 6)
             {
@@ -2279,25 +2107,17 @@ int main(int argc, char* argv[])
 
             //************************************************************************************//
 
-            printf("\r\n ELETTRO_POMPA1 %s %s\r\n "
-                   "ELETTRO_POMPA2 %s %s\r\n "
-                   "MOTOPOMPA1 %s %s\r\n "
-                   "MOTOPOMPA2 %s %s\r\n "
-                   "JOKEY1 %s\r\n  "
-                   "JOKEY2 %s\r\n "
-                   "SPRINKLER %s\r\n",
+            printf("\r\nELETTRO_POMPA1 [%s] [%s]\r\n"
+                   "MOTO_POMPA1 [%s] [%s]\r\n"
+                   "POMPA_JOKEY1 [%s]\r\n"
+                   "SPRINKLER [%s]\r\n",
                    response_string_modbus_EP1.c_str(),
                    response_string_rele_EP1.c_str(),
-                   response_string_modbus_EP2.c_str(),
-                   response_string_rele_EP2.c_str(),
 
                    response_string_modbus_MP1.c_str(),
                    response_string_rele_MP1.c_str(),
-                   response_string_modbus_MP2.c_str(),
-                   response_string_rele_MP2.c_str(),
 
                    response_string_JOKEY1.c_str(),
-                   response_string_JOKEY2.c_str(),
 
                    response_string_SPRINKLER.c_str()
 
@@ -2338,7 +2158,7 @@ int main(int argc, char* argv[])
             //*********************************************************************************************//
 
 
-            printf("\r\n ANALOG CHANNEL SP[%d]SL[%d]\r\n",sensore_pressione,sensore_livello);
+            printf("\r\nANALOG CHANNEL SP[%d]SL[%d]\r\n",sensore_pressione,sensore_livello);
 
             //        std::ostringstream ss;
             //        ss << "\t" << "MOTO_POMPA MODBUS" << response_string_modbus_MP;
@@ -2445,86 +2265,6 @@ int main(int argc, char* argv[])
             {{"m", "_1_14_2"}, {"v", motopompa1_reg14_2}},
 
 
-            //************** MOTOPOMPA2 ***************//
-
-
-            {{"m", "_2_1_0"}, {"v", motopompa2_reg1[0]}},
-            {{"m", "_2_1_1"}, {"v", motopompa2_reg1[1]}},
-            {{"m", "_2_1_2"}, {"v", motopompa2_reg1[2]}},
-            {{"m", "_2_1_3"}, {"v", motopompa2_reg1[3]}},
-            {{"m", "_2_1_4"}, {"v", motopompa2_reg1[4]}},
-            {{"m", "_2_1_5"}, {"v", motopompa2_reg1[5]}},
-            {{"m", "_2_1_6"}, {"v", motopompa2_reg1[6]}},
-            {{"m", "_2_1_7"}, {"v", motopompa2_reg1[7]}},
-            {{"m", "_2_1_8"}, {"v", motopompa2_reg1[8]}},
-            {{"m", "_2_1_9"}, {"v", motopompa2_reg1[9]}},
-            {{"m", "_2_1_10"}, {"v", motopompa2_reg1[10]}},
-            {{"m", "_2_1_11"}, {"v", motopompa2_reg1[11]}},
-            {{"m", "_2_1_12"}, {"v", motopompa2_reg1[12]}},
-            {{"m", "_2_1_13"}, {"v", motopompa2_reg1[13]}},
-            {{"m", "_2_1_14"}, {"v", motopompa2_reg1[14]}},
-            {{"m", "_2_1_15"}, {"v", motopompa2_reg1[15]}},
-
-            {{"m", "_2_2_0"}, {"v", motopompa2_reg2[0]}},
-            {{"m", "_2_2_1"}, {"v", motopompa2_reg2[1]}},
-            {{"m", "_2_2_2"}, {"v", motopompa2_reg2[2]}},
-            {{"m", "_2_2_3"}, {"v", motopompa2_reg2[3]}},
-            {{"m", "_2_2_4"}, {"v", motopompa2_reg2[4]}},
-            {{"m", "_2_2_5"}, {"v", motopompa2_reg2[5]}},
-            {{"m", "_2_2_6"}, {"v", motopompa2_reg2[6]}},
-            {{"m", "_2_2_7"}, {"v", motopompa2_reg2[7]}},
-            {{"m", "_2_2_8"}, {"v", motopompa2_reg2[8]}},
-            {{"m", "_2_2_9"}, {"v", motopompa2_reg2[9]}},
-            {{"m", "_2_2_10"}, {"v", motopompa2_reg2[10]}},
-            {{"m", "_2_2_11"}, {"v", motopompa2_reg2[11]}},
-            {{"m", "_2_2_12"}, {"v", motopompa2_reg2[12]}},
-            {{"m", "_2_2_13"}, {"v", motopompa2_reg2[13]}},
-            {{"m", "_2_2_14"}, {"v", motopompa2_reg2[14]}},
-            {{"m", "_2_2_15"}, {"v", motopompa2_reg2[15]}},
-
-            {{"m", "_2_3_0"}, {"v", motopompa2_reg3[0]}},
-            {{"m", "_2_3_1"}, {"v", motopompa2_reg3[1]}},
-            {{"m", "_2_3_2"}, {"v", motopompa2_reg3[2]}},
-            {{"m", "_2_3_3"}, {"v", motopompa2_reg3[3]}},
-            {{"m", "_2_3_4"}, {"v", motopompa2_reg3[4]}},
-            {{"m", "_2_3_5"}, {"v", motopompa2_reg3[5]}},
-            {{"m", "_2_3_6"}, {"v", motopompa2_reg3[6]}},
-            {{"m", "_2_3_7"}, {"v", motopompa2_reg3[7]}},
-            {{"m", "_2_3_8"}, {"v", motopompa2_reg3[8]}},
-            {{"m", "_2_3_9"}, {"v", motopompa2_reg3[9]}},
-
-            {{"m", "_2_3_10"}, {"v", motopompa2_reg3[10]}},
-            {{"m", "_2_3_11"}, {"v", motopompa2_reg3[11]}},
-            {{"m", "_2_3_12"}, {"v", motopompa2_reg3[12]}},
-            {{"m", "_2_3_13"}, {"v", motopompa2_reg3[13]}},
-            {{"m", "_2_3_14"}, {"v", motopompa2_reg3[14]}},
-            {{"m", "_2_3_15"}, {"v", motopompa2_reg3[15]}},
-
-            {{"m", "_2_4"}, {"v", motopompa2_reg4}},
-
-            {{"m", "_2_5"}, {"v", motopompa2_reg5}},
-
-            {{"m", "_2_6"}, {"v", motopompa2_reg6}},
-
-            {{"m", "_2_7"}, {"v", motopompa2_reg7}},
-
-            {{"m", "_2_8"}, {"v", motopompa2_reg8}},
-
-            {{"m", "_2_9"}, {"v", motopompa2_reg9}},
-
-            {{"m", "_2_10"}, {"v", motopompa2_reg10}},
-
-            {{"m", "_2_11"}, {"v", motopompa2_reg11}},
-
-            {{"m", "_2_12"}, {"v", motopompa2_reg12}},
-
-            {{"m", "_2_13"}, {"v", motopompa2_reg13}},
-
-            {{"m", "_2_14_1"}, {"v", motopompa2_reg14_1}},
-
-            {{"m", "_2_14_2"}, {"v", motopompa2_reg14_2}},
-
-
             //************** ELETTROPOMPA1 ***************//
 
             {{"m", "_3_0_0"}, {"v", elettropompa1_reg0[0]}},
@@ -2571,57 +2311,10 @@ int main(int argc, char* argv[])
 
             {{"m", "_3_5_2"}, {"v", elettropompa1_reg5_2}},
 
-            //************** ELETTROPOMPA2 ***************//
-
-            {{"m", "_4_0_0"}, {"v", elettropompa2_reg0[0]}},
-            {{"m", "_4_0_1"}, {"v", elettropompa2_reg0[1]}},
-            {{"m", "_4_0_2"}, {"v", elettropompa2_reg0[2]}},
-            {{"m", "_4_0_3"}, {"v", elettropompa2_reg0[3]}},
-            {{"m", "_4_0_4"}, {"v", elettropompa2_reg0[4]}},
-            {{"m", "_4_0_5"}, {"v", elettropompa2_reg0[5]}},
-            {{"m", "_4_0_6"}, {"v", elettropompa2_reg0[6]}},
-            {{"m", "_4_0_7"}, {"v", elettropompa2_reg0[7]}},
-            {{"m", "_4_0_8"}, {"v", elettropompa2_reg0[8]}},
-            {{"m", "_4_0_9"}, {"v", elettropompa2_reg0[9]}},
-            {{"m", "_4_0_10"}, {"v", elettropompa2_reg0[10]}},
-            {{"m", "_4_0_11"}, {"v", elettropompa2_reg0[11]}},
-            {{"m", "_4_0_12"}, {"v", elettropompa2_reg0[12]}},
-            {{"m", "_4_0_13"}, {"v", elettropompa2_reg0[13]}},
-            {{"m", "_4_0_14"}, {"v", elettropompa2_reg0[14]}},
-            {{"m", "_4_0_15"}, {"v", elettropompa2_reg0[15]}},
-
-            {{"m", "_4_1_0"}, {"v", elettropompa2_reg1[0]}},
-            {{"m", "_4_1_1"}, {"v", elettropompa2_reg1[1]}},
-            {{"m", "_4_1_2"}, {"v", elettropompa2_reg1[2]}},
-            {{"m", "_4_1_3"}, {"v", elettropompa2_reg1[3]}},
-            {{"m", "_4_1_4"}, {"v", elettropompa2_reg1[4]}},
-            {{"m", "_4_1_5"}, {"v", elettropompa2_reg1[5]}},
-            {{"m", "_4_1_6"}, {"v", elettropompa2_reg1[6]}},
-            {{"m", "_4_1_7"}, {"v", elettropompa2_reg1[7]}},
-            {{"m", "_4_1_8"}, {"v", elettropompa2_reg1[8]}},
-            {{"m", "_4_1_9"}, {"v", elettropompa2_reg1[9]}},
-            {{"m", "_4_1_10"}, {"v", elettropompa2_reg1[10]}},
-            {{"m", "_4_1_11"}, {"v", elettropompa2_reg1[11]}},
-            {{"m", "_4_1_12"}, {"v", elettropompa2_reg1[12]}},
-            {{"m", "_4_1_13"}, {"v", elettropompa2_reg1[13]}},
-            {{"m", "_4_1_14"}, {"v", elettropompa2_reg1[14]}},
-            {{"m", "_4_1_15"}, {"v", elettropompa2_reg1[15]}},
-
-            {{"m", "_4_2"}, {"v", elettropompa2_reg2}},
-
-            {{"m", "_4_3"}, {"v", elettropompa2_reg3}},
-
-            {{"m", "_4_4"}, {"v", elettropompa2_reg4}},
-
-            {{"m", "_4_5_1"}, {"v", elettropompa2_reg5_1}},
-
-            {{"m", "_4_5_2"}, {"v", elettropompa2_reg5_2}},
-
             //************************* STATO RELE ********************//
 
             {{"m", RELE_CAMERA_STATO}, {"v", line_rele_camera_status}},
             {{"m", RELE_LUCI_STATO}, {"v", line_rele_luci_status}},
-
 
 
             {{"m", RELE_START_EP1_STATO}, {"v", line_rele_start_ep1_status}},
@@ -2632,15 +2325,6 @@ int main(int argc, char* argv[])
             {{"m", STATUS_EP1_STATO}, {"v", line_ep1_status}},
 
 
-            {{"m", RELE_START_EP2_STATO}, {"v", line_rele_start_ep2_status}},
-            {{"m", RELE_INIB_EP2_STATO}, {"v", line_rele_inib_ep2_status}},
-            {{"m", RELE_STOP_EP2_STATO}, {"v", line_rele_stop_ep2_status}},
-            {{"m", RELE_RESET_EP2_STATO}, {"v", line_rele_reset_ep2_status}},
-            {{"m", RELE_EVAUX_EP2_STATO}, {"v", line_rele_evaux_ep2_status}},
-            {{"m", STATUS_EP2_STATO}, {"v", line_ep2_status}},
-
-
-
             {{"m", RELE_START_MP1_STATO}, {"v", line_rele_start_mp1_status}},
             {{"m", RELE_INIB_MP1_STATO}, {"v", line_rele_inib_mp1_status}},
             {{"m", RELE_STOP_MP1_STATO}, {"v", line_rele_stop_mp1_status}},
@@ -2649,24 +2333,9 @@ int main(int argc, char* argv[])
             {{"m", STATUS_MP1_STATO}, {"v", line_mp1_status}},
 
 
-            {{"m", RELE_START_MP2_STATO}, {"v", line_rele_start_mp2_status}},
-            {{"m", RELE_INIB_MP2_STATO}, {"v", line_rele_inib_mp2_status}},
-            {{"m", RELE_STOP_MP2_STATO}, {"v", line_rele_stop_mp2_status}},
-            {{"m", RELE_RESET_MP2_STATO}, {"v", line_rele_reset_mp2_status}},
-            {{"m", RELE_EVAUX_MP2_STATO}, {"v", line_rele_evaux_mp2_status}},
-            {{"m", STATUS_MP2_STATO}, {"v", line_mp2_status}},
-
-
-
-
             {{"m", RELE_START_JK1_STATO}, {"v", line_rele_start_jk1_status}},
             {{"m", RELE_INIB_JK1_STATO}, {"v", line_rele_inib_jk1_status}},
             {{"m", STATUS_JK1_STATO}, {"v", line_jk1_status}},
-
-
-            {{"m", RELE_START_JK2_STATO}, {"v", line_rele_start_jk2_status}},
-            {{"m", RELE_INIB_JK2_STATO}, {"v", line_rele_inib_jk2_status}},
-            {{"m", STATUS_JK2_STATO}, {"v", line_jk2_status}},
 
 
 
