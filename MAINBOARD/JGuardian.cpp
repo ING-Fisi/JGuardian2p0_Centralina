@@ -1982,7 +1982,7 @@ int main(int argc, char* argv[])
 
 
 
-            if(array_ep1_rele.size() == 6)
+            if(array_ep1_rele.size() == 8)
             {
                 line_rele_start_ep1_status = std::stoul(array_ep1_rele[0],nullptr,0);
                 line_rele_inib_ep1_status = std::stoul(array_ep1_rele[1],nullptr,0);
@@ -2063,7 +2063,7 @@ int main(int argc, char* argv[])
             //printf("%s\r\n",response_string_rele_MP1.c_str());
 
 
-            if(array_mp1_rele.size() == 6)
+            if(array_mp1_rele.size() == 8)
             {
                 line_rele_start_mp1_status = std::stoul(array_mp1_rele[0],nullptr,0);
                 line_rele_inib_mp1_status = std::stoul(array_mp1_rele[1],nullptr,0);
@@ -2081,10 +2081,13 @@ int main(int argc, char* argv[])
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
              //printf("%s\r\n",response_string_JOKEY1.c_str());
 
-            if(array_jk1_rele.size() == 6)
+            if(array_jk1_rele.size() == 8)
             {
                 line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
                 line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
+
+                //printf("JOKEY [%d][%d]\r\n",line_rele_start_jk1_status,line_rele_inib_jk1_status);
+
             }
 
 
@@ -2095,7 +2098,7 @@ int main(int argc, char* argv[])
             std::vector<std::string> array_sp_rele = split(response_string_SPRINKLER,',');
             //printf("%s\r\n",response_string_SPRINKLER.c_str());
 
-            if(array_sp_rele.size() == 6)
+            if(array_sp_rele.size() == 8)
             {
                 line_rele_start_sp1_status = std::stoul(array_sp_rele[0],nullptr,0);
                 line_rele_start_sp2_status = std::stoul(array_sp_rele[1],nullptr,0);
