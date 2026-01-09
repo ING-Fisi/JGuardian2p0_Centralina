@@ -60,159 +60,159 @@
 
 //***********************************************************************************************//
 
-#define DEVICE "obipesaro_1"
+#define DEVICE "obilonato_1"
 
 #define ADDRESS_RT  "mqtt://mqtt.geiantincendio.it:1883"
-#define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-obipesaro_1"
-#define TOPIC_RT    "/application/jguardian/devices/Device-obipesaro_1/events"
-#define TOPIC_SUB   "/application/jguardian/devices/Device-obipesaro_1/commands/#"
+#define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-obilonato_1"
+#define TOPIC_RT    "/application/jguardian/devices/Device-obilonato_1/events"
+#define TOPIC_SUB   "/application/jguardian/devices/Device-obilonato_1/commands/#"
 #define QOS         1
 #define TIMEOUT    200000L
 
 #define REMOTE_START "{\"c\":\"start\"}"
 #define REMOTE_STOP "{\"c\":\"stop\"}"
 
-#define REMOTE_RELE_CAMERA_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_rele_camera\",\"v\":\"1\"}"
-#define REMOTE_RELE_CAMERA_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_rele_camera\",\"v\":\"0\"}"
-#define REMOTE_RELE_LUCI_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_rele_luci\",\"v\":\"1\"}"
-#define REMOTE_RELE_LUCI_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_rele_luci\",\"v\":\"0\"}"
+#define REMOTE_RELE_CAMERA_ON "{\"c\":\"2\",\"m\":\"obilonato_1_rele_camera\",\"v\":\"1\"}"
+#define REMOTE_RELE_CAMERA_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_rele_camera\",\"v\":\"0\"}"
+#define REMOTE_RELE_LUCI_ON "{\"c\":\"2\",\"m\":\"obilonato_1_rele_luci\",\"v\":\"1\"}"
+#define REMOTE_RELE_LUCI_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_rele_luci\",\"v\":\"0\"}"
 
-#define REMOTE_RELE_LUCE_ROSSA_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_led_rosso\",\"v\":\"1\"}"
-#define REMOTE_RELE_LUCE_ROSSA_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_led_rosso\",\"v\":\"0\"}"
+#define REMOTE_RELE_LUCE_ROSSA_ON "{\"c\":\"2\",\"m\":\"obilonato_1_led_rosso\",\"v\":\"1\"}"
+#define REMOTE_RELE_LUCE_ROSSA_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_led_rosso\",\"v\":\"0\"}"
 
-#define REMOTE_RELE_LUCE_VERDE_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_led_verde\",\"v\":\"1\"}"
-#define REMOTE_RELE_LUCE_VERDE_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_led_verde\",\"v\":\"0\"}"
+#define REMOTE_RELE_LUCE_VERDE_ON "{\"c\":\"2\",\"m\":\"obilonato_1_led_verde\",\"v\":\"1\"}"
+#define REMOTE_RELE_LUCE_VERDE_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_led_verde\",\"v\":\"0\"}"
 
-#define REMOTE_START_EP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_ep1\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP1_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_ep1\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP1_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_ep1\",\"v\":\"0\"}"
-#define REMOTE_STOP_EP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_stop_ep1\",\"v\":\"1\"}"
-#define REMOTE_RESET_EP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_reset_ep1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP1_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_ep1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP1_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_ep1\",\"v\":\"0\"}"
+#define REMOTE_START_EP1 "{\"c\":\"2\",\"m\":\"obilonato_1_start_ep1\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP1_ON "{\"c\":\"2\",\"m\":\"obilonato_1_inib_ep1\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP1_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_inib_ep1\",\"v\":\"0\"}"
+#define REMOTE_STOP_EP1 "{\"c\":\"2\",\"m\":\"obilonato_1_stop_ep1\",\"v\":\"1\"}"
+#define REMOTE_RESET_EP1 "{\"c\":\"2\",\"m\":\"obilonato_1_reset_ep1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP1_ON "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_ep1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP1_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_ep1\",\"v\":\"0\"}"
 
-#define REMOTE_START_EP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_ep2\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP2_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_ep2\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP2_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_ep2\",\"v\":\"0\"}"
-#define REMOTE_STOP_EP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_stop_ep2\",\"v\":\"1\"}"
-#define REMOTE_RESET_EP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_reset_ep2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP2_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_ep2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP2_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_ep2\",\"v\":\"0\"}"
-
-
-#define REMOTE_START_MP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_mp1\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP1_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_mp1\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP1_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_mp1\",\"v\":\"0\"}"
-#define REMOTE_STOP_MP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_stop_mp1\",\"v\":\"1\"}"
-#define REMOTE_RESET_MP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_reset_mp1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP1_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_mp1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP1_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_mp1\",\"v\":\"0\"}"
-
-#define REMOTE_START_MP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_mp2\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP2_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_mp2\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP2_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_mp2\",\"v\":\"0\"}"
-#define REMOTE_STOP_MP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_stop_mp2\",\"v\":\"1\"}"
-#define REMOTE_RESET_MP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_reset_mp2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP2_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_mp2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP2_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_evaux_mp2\",\"v\":\"0\"}"
+#define REMOTE_START_EP2 "{\"c\":\"2\",\"m\":\"obilonato_1_start_ep2\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP2_ON "{\"c\":\"2\",\"m\":\"obilonato_1_inib_ep2\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP2_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_inib_ep2\",\"v\":\"0\"}"
+#define REMOTE_STOP_EP2 "{\"c\":\"2\",\"m\":\"obilonato_1_stop_ep2\",\"v\":\"1\"}"
+#define REMOTE_RESET_EP2 "{\"c\":\"2\",\"m\":\"obilonato_1_reset_ep2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP2_ON "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_ep2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP2_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_ep2\",\"v\":\"0\"}"
 
 
-#define REMOTE_START_JK1 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_jk1\",\"v\":\"1\"}"
-#define REMOTE_STOP_JK1 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_jk1\",\"v\":\"0\"}"
-#define REMOTE_INIB_JK1_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_jk1\",\"v\":\"1\"}"
-#define REMOTE_INIB_JK1_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_jk1\",\"v\":\"0\"}"
+#define REMOTE_START_MP1 "{\"c\":\"2\",\"m\":\"obilonato_1_start_mp1\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP1_ON "{\"c\":\"2\",\"m\":\"obilonato_1_inib_mp1\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP1_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_inib_mp1\",\"v\":\"0\"}"
+#define REMOTE_STOP_MP1 "{\"c\":\"2\",\"m\":\"obilonato_1_stop_mp1\",\"v\":\"1\"}"
+#define REMOTE_RESET_MP1 "{\"c\":\"2\",\"m\":\"obilonato_1_reset_mp1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP1_ON "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_mp1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP1_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_mp1\",\"v\":\"0\"}"
+
+#define REMOTE_START_MP2 "{\"c\":\"2\",\"m\":\"obilonato_1_start_mp2\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP2_ON "{\"c\":\"2\",\"m\":\"obilonato_1_inib_mp2\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP2_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_inib_mp2\",\"v\":\"0\"}"
+#define REMOTE_STOP_MP2 "{\"c\":\"2\",\"m\":\"obilonato_1_stop_mp2\",\"v\":\"1\"}"
+#define REMOTE_RESET_MP2 "{\"c\":\"2\",\"m\":\"obilonato_1_reset_mp2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP2_ON "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_mp2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP2_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_evaux_mp2\",\"v\":\"0\"}"
 
 
-#define REMOTE_START_JK2 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_jk2\",\"v\":\"1\"}"
-#define REMOTE_STOP_JK2 "{\"c\":\"2\",\"m\":\"obipesaro_1_start_jk2\",\"v\":\"0\"}"
-#define REMOTE_INIB_JK2_ON "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_jk2\",\"v\":\"1\"}"
-#define REMOTE_INIB_JK2_OFF "{\"c\":\"2\",\"m\":\"obipesaro_1_inib_jk2\",\"v\":\"0\"}"
+#define REMOTE_START_JK1 "{\"c\":\"2\",\"m\":\"obilonato_1_start_jk1\",\"v\":\"1\"}"
+#define REMOTE_STOP_JK1 "{\"c\":\"2\",\"m\":\"obilonato_1_start_jk1\",\"v\":\"0\"}"
+#define REMOTE_INIB_JK1_ON "{\"c\":\"2\",\"m\":\"obilonato_1_inib_jk1\",\"v\":\"1\"}"
+#define REMOTE_INIB_JK1_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_inib_jk1\",\"v\":\"0\"}"
 
 
-#define REMOTE_START_SP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk1\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP1 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk1\",\"v\":\"0\"}"
+#define REMOTE_START_JK2 "{\"c\":\"2\",\"m\":\"obilonato_1_start_jk2\",\"v\":\"1\"}"
+#define REMOTE_STOP_JK2 "{\"c\":\"2\",\"m\":\"obilonato_1_start_jk2\",\"v\":\"0\"}"
+#define REMOTE_INIB_JK2_ON "{\"c\":\"2\",\"m\":\"obilonato_1_inib_jk2\",\"v\":\"1\"}"
+#define REMOTE_INIB_JK2_OFF "{\"c\":\"2\",\"m\":\"obilonato_1_inib_jk2\",\"v\":\"0\"}"
 
-#define REMOTE_START_SP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk2\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP2 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk2\",\"v\":\"0\"}"
 
-#define REMOTE_START_SP3 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk3\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP3 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk3\",\"v\":\"0\"}"
+#define REMOTE_START_SP1 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk1\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP1 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk1\",\"v\":\"0\"}"
 
-#define REMOTE_START_SP4 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk4\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP4 "{\"c\":\"2\",\"m\":\"obipesaro_1_ev_spk4\",\"v\":\"0\"}"
+#define REMOTE_START_SP2 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk2\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP2 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk2\",\"v\":\"0\"}"
 
-#define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obipesaro_1_vpn\",\"v\":\"1\"}"
-#define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obipesaro_1_vpn\",\"v\":\"0\"}"
+#define REMOTE_START_SP3 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk3\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP3 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk3\",\"v\":\"0\"}"
+
+#define REMOTE_START_SP4 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk4\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP4 "{\"c\":\"2\",\"m\":\"obilonato_1_ev_spk4\",\"v\":\"0\"}"
+
+#define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obilonato_1_vpn\",\"v\":\"1\"}"
+#define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obilonato_1_vpn\",\"v\":\"0\"}"
 
 //********************************STATI RELE*******************************************//
 
-#define RELE_CAMERA_STATO "obipesaro_1_rele_camera"
-#define RELE_LUCI_STATO "obipesaro_1_rele_luci"
+#define RELE_CAMERA_STATO "obilonato_1_rele_camera"
+#define RELE_LUCI_STATO "obilonato_1_rele_luci"
 
-#define RELE_START_EP1_STATO "obipesaro_1_start_ep1"
-#define RELE_STOP_EP1_STATO "obipesaro_1_stop_ep1"
-#define RELE_INIB_EP1_STATO "obipesaro_1_inib_ep1"
-#define RELE_RESET_EP1_STATO "obipesaro_1_reset_ep1"
-#define RELE_EVAUX_EP1_STATO "obipesaro_1_evaux_ep1"
-#define STATUS_EP1_STATO "obipesaro_1_status_ep1"
+#define RELE_START_EP1_STATO "obilonato_1_start_ep1"
+#define RELE_STOP_EP1_STATO "obilonato_1_stop_ep1"
+#define RELE_INIB_EP1_STATO "obilonato_1_inib_ep1"
+#define RELE_RESET_EP1_STATO "obilonato_1_reset_ep1"
+#define RELE_EVAUX_EP1_STATO "obilonato_1_evaux_ep1"
+#define STATUS_EP1_STATO "obilonato_1_status_ep1"
 
-#define RELE_START_EP2_STATO "obipesaro_1_start_ep2"
-#define RELE_STOP_EP2_STATO "obipesaro_1_stop_ep2"
-#define RELE_INIB_EP2_STATO "obipesaro_1_inib_ep2"
-#define RELE_RESET_EP2_STATO "obipesaro_1_reset_ep2"
-#define RELE_EVAUX_EP2_STATO "obipesaro_1_evaux_ep2"
-#define STATUS_EP2_STATO "obipesaro_1_status_ep2"
-
-
-#define RELE_START_MP1_STATO "obipesaro_1_start_mp1"
-#define RELE_STOP_MP1_STATO "obipesaro_1_stop_mp1"
-#define RELE_INIB_MP1_STATO "obipesaro_1_inib_mp1"
-#define RELE_RESET_MP1_STATO "obipesaro_1_reset_mp1"
-#define RELE_EVAUX_MP1_STATO "obipesaro_1_evaux_mp1"
-#define STATUS_MP1_STATO "obipesaro_1_status_mp1"
+#define RELE_START_EP2_STATO "obilonato_1_start_ep2"
+#define RELE_STOP_EP2_STATO "obilonato_1_stop_ep2"
+#define RELE_INIB_EP2_STATO "obilonato_1_inib_ep2"
+#define RELE_RESET_EP2_STATO "obilonato_1_reset_ep2"
+#define RELE_EVAUX_EP2_STATO "obilonato_1_evaux_ep2"
+#define STATUS_EP2_STATO "obilonato_1_status_ep2"
 
 
-
-#define RELE_START_MP2_STATO "obipesaro_1_start_mp2"
-#define RELE_STOP_MP2_STATO "obipesaro_1_stop_mp2"
-#define RELE_INIB_MP2_STATO "obipesaro_1_inib_mp2"
-#define RELE_RESET_MP2_STATO "obipesaro_1_reset_mp2"
-#define RELE_EVAUX_MP2_STATO "obipesaro_1_evaux_mp2"
-#define STATUS_MP2_STATO "obipesaro_1_status_mp2"
+#define RELE_START_MP1_STATO "obilonato_1_start_mp1"
+#define RELE_STOP_MP1_STATO "obilonato_1_stop_mp1"
+#define RELE_INIB_MP1_STATO "obilonato_1_inib_mp1"
+#define RELE_RESET_MP1_STATO "obilonato_1_reset_mp1"
+#define RELE_EVAUX_MP1_STATO "obilonato_1_evaux_mp1"
+#define STATUS_MP1_STATO "obilonato_1_status_mp1"
 
 
 
-#define RELE_START_JK1_STATO "obipesaro_1_start_jk1"
-#define RELE_INIB_JK1_STATO "obipesaro_1_inib_jk1"
-#define STATUS_JK1_STATO "obipesaro_1_status_jk1"
-
-
-#define RELE_START_JK2_STATO "obipesaro_1_start_jk2"
-#define RELE_INIB_JK2_STATO "obipesaro_1_inib_jk2"
-#define STATUS_JK2_STATO "obipesaro_1_status_jk2"
-
-
-#define RELE_START_SP1_STATO "obipesaro_1_ev_spk1"
-#define RELE_START_SP2_STATO "obipesaro_1_ev_spk2"
-#define RELE_START_SP3_STATO "obipesaro_1_ev_spk3"
-#define RELE_START_SP4_STATO "obipesaro_1_ev_spk4"
-#define STATUS_SP_STATO "obipesaro_1_status_sp"
-
-
-#define LAST_COMMAND_RECEIVED "obipesaro_1_last_command_recv"
+#define RELE_START_MP2_STATO "obilonato_1_start_mp2"
+#define RELE_STOP_MP2_STATO "obilonato_1_stop_mp2"
+#define RELE_INIB_MP2_STATO "obilonato_1_inib_mp2"
+#define RELE_RESET_MP2_STATO "obilonato_1_reset_mp2"
+#define RELE_EVAUX_MP2_STATO "obilonato_1_evaux_mp2"
+#define STATUS_MP2_STATO "obilonato_1_status_mp2"
 
 
 
+#define RELE_START_JK1_STATO "obilonato_1_start_jk1"
+#define RELE_INIB_JK1_STATO "obilonato_1_inib_jk1"
+#define STATUS_JK1_STATO "obilonato_1_status_jk1"
 
-#define LIVELLO_PRESSIONE "obipesaro_1_pressione"
-#define LIVELLO_LIVELLO "obipesaro_1_livello"
 
-#define VPN_STATE "obipesaro_1_vpn"
-#define VPN_IP "obipesaro_1_vpn_ip"
+#define RELE_START_JK2_STATO "obilonato_1_start_jk2"
+#define RELE_INIB_JK2_STATO "obilonato_1_inib_jk2"
+#define STATUS_JK2_STATO "obilonato_1_status_jk2"
 
-#define RELE_LED_ROSSO "obipesaro_1_led_rosso"
-#define RELE_LED_VERDE "obipesaro_1_led_verde"
-#define BUTTON_VALIDATE_STATE "obipesaro_1_btn_validate"
+
+#define RELE_START_SP1_STATO "obilonato_1_ev_spk1"
+#define RELE_START_SP2_STATO "obilonato_1_ev_spk2"
+#define RELE_START_SP3_STATO "obilonato_1_ev_spk3"
+#define RELE_START_SP4_STATO "obilonato_1_ev_spk4"
+#define STATUS_SP_STATO "obilonato_1_status_sp"
+
+
+#define LAST_COMMAND_RECEIVED "obilonato_1_last_command_recv"
+
+
+
+
+#define LIVELLO_PRESSIONE "obilonato_1_pressione"
+#define LIVELLO_LIVELLO "obilonato_1_livello"
+
+#define VPN_STATE "obilonato_1_vpn"
+#define VPN_IP "obilonato_1_vpn_ip"
+
+#define RELE_LED_ROSSO "obilonato_1_led_rosso"
+#define RELE_LED_VERDE "obilonato_1_led_verde"
+#define BUTTON_VALIDATE_STATE "obilonato_1_btn_validate"
 
 
 

@@ -274,7 +274,7 @@ bool line_rele_luce_verde = false;
 
 bool button_validate_state = false;
 
-
+std::string get_teltonika_status(void);
 
 bool send_curl_request(machine_type mt,CURL* curl_req)
 {
@@ -314,7 +314,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
                 ss << endl;
                 ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
                 pLogger->error(ss);
-                line_ep2_status = false;
+                line_ep1_status = false;
 
             }
             return true;
@@ -1249,61 +1249,9 @@ class usertimer : public CppTimer {
 };
 
 
-//************************** MAIN ********************************//
 
-int main(int argc, char* argv[])
+void init_curl_interface()
 {
-
-
-    printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
-
-    pLogger = Logger::getInstance();
-
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
-    gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
-    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
-
-    gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-    gpio_write(USER_LED, USER_LED_OFFSET, 0);
-
-    mqtt_connection();
-
-    gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-    gpio_write(USER_LED, USER_LED_OFFSET, 1);
-
-    usleep(50000);
-
-    gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-    gpio_write(USER_LED, USER_LED_OFFSET, 0);
-
-    usleep(50000);
-
-    gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-    gpio_write(USER_LED, USER_LED_OFFSET, 1);
-
-    usleep(50000);
-
-    gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-    gpio_write(USER_LED, USER_LED_OFFSET, 0);
-
-    usleep(50000);
-
-
-    usertimer usertimer_button;
-    usertimer_button.startms(500);
-
-
-    //********************************************************************************//
-
-
-    std::ostringstream ss;
-    ss << endl;
-    ss << "\t" << "Start JGuardian 2p0 " << FW_VERSION;
-    pLogger->info(ss);
-
-
-
     curl_global_init(CURL_GLOBAL_DEFAULT);
 
     //******************************ELETTROPOMPA1************************//
@@ -1507,10 +1455,7 @@ int main(int argc, char* argv[])
     }
 
 
-
-
     //******************************MOTOPOMPA1************************//
-
 
     std::string header_string_modbus_MP1;
 
@@ -1894,6 +1839,81 @@ int main(int argc, char* argv[])
         curl_easy_setopt(curl_SPRINKLER4_SET_START_OFF, CURLOPT_URL, CURL_SETURI_SP1);
         curl_easy_setopt(curl_SPRINKLER4_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE4_OFF);
     }
+}
+
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+
+int main(int argc, char* argv[])
+{
+
+
+    printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
+
+    pLogger = Logger::getInstance();
+
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
+    gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+
+    gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+    gpio_write(USER_LED, USER_LED_OFFSET, 0);
+
+    mqtt_connection();
+
+    gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+    gpio_write(USER_LED, USER_LED_OFFSET, 1);
+
+    usleep(50000);
+
+    gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+    gpio_write(USER_LED, USER_LED_OFFSET, 0);
+
+    usleep(50000);
+
+    gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+    gpio_write(USER_LED, USER_LED_OFFSET, 1);
+
+    usleep(50000);
+
+    gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+    gpio_write(USER_LED, USER_LED_OFFSET, 0);
+
+    usleep(50000);
+
+
+    usertimer usertimer_button;
+    usertimer_button.startms(500);
+
+
+    //********************************************************************************//
+
+
+    std::ostringstream ss;
+    ss << endl;
+    ss << "\t" << "Start JGuardian 2p0 " << FW_VERSION;
+    pLogger->info(ss);
+
+
+
+
+
+    init_curl_interface();
+
+
+    get_teltonika_status();
 
 
     //********************** RESET RELE ***************************//
@@ -1912,6 +1932,8 @@ int main(int argc, char* argv[])
 
     //	//****************************************************************//
 
+
+
     std::cout << "START CONTROL LOOP" << std::endl;
 
     while(1)
@@ -1919,22 +1941,13 @@ int main(int argc, char* argv[])
 
         try {
 
-            //if(pid_vpn > 0)
-            //{
             grab_network_interface();
-            //}
-
-
             send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
             send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
-
             send_curl_request(MOTOPOMPA1_MB,curl_MP1_GET_MODBUS);
             send_curl_request(MOTOPOMPA1_RELE,curl_MP1_GET_RELE_STATUS);
-
             send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
-
             send_curl_request(SPRINKLER,curl_SPRINKLER_GET_RELE_STATUS);
-
 
             //*********************************************************//
 
@@ -2079,7 +2092,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
-             //printf("%s\r\n",response_string_JOKEY1.c_str());
+            //printf("%s\r\n",response_string_JOKEY1.c_str());
 
             if(array_jk1_rele.size() == 8)
             {
@@ -2472,7 +2485,121 @@ return false;
 
 
 
+//***********************************************************************************************************************//
+static size_t OnWriteData(void* buffer, size_t size, size_t nmemb, void* lpVoid)
+{
+    std::string* str = dynamic_cast<std::string*>((std::string *)lpVoid);
+    if( NULL == str || NULL == buffer )
+    {
+        return -1;
+    }
+    char* pData = (char*)buffer;
+    str->append(pData, size * nmemb);
+    return nmemb;
+}
 
+std::string get_teltonika_status(void)
+{
+
+    std::string strUrlLogin = "http://10.100.0.1/api/login";
+    std::string strResponseData = "";
+    std::string strResponseDataStatus = "";
+    CURL *pCurlHandleLogin = curl_easy_init();
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_CUSTOMREQUEST, "POST");
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_URL, strUrlLogin.c_str());
+
+    struct curl_slist *hs=NULL;
+    hs = curl_slist_append(hs, "Content-Type: application/json");
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_HTTPHEADER, hs);
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_POSTFIELDS, "{\"username\":\"admin\",\"password\":\"Fisitron319086!\"}");
+
+    // Set the user name and password
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_USERPWD, "admin:Fisitron319086!");
+    // Set the authentication method to the digest authentication
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+    // Set the callback function
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_WRITEFUNCTION, OnWriteData);
+    // Set the parameters of the callback function to get the returned information
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_WRITEDATA, &strResponseData);
+    // Timeout settings for receiving the data. If receiving data is not completed within 5 seconds, the application will exit directly
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_TIMEOUT, 5);
+    // Set the redirection times to avoid too many redirections
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_MAXREDIRS, 1);
+    // Connection timeout duration. If the duration is too short, the client application will be disconnected before the data request sent by the application reaches the device
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_CONNECTTIMEOUT, 5);
+
+
+    CURLcode nRet = curl_easy_perform(pCurlHandleLogin);
+    if (0 == nRet)
+    {
+        std::string json_str = strResponseData;
+        json payload = json::parse(json_str);
+        json j1 =  payload["data"];
+        json j2 =  j1["token"];
+
+        std::string token = j2.dump();
+
+        cout << "-----------------------------------------------------" <<  token << std::endl;
+
+        if(token.size()>2)
+        {
+            token.erase(0, 1);
+            token.pop_back();
+        }
+
+
+
+        sleep(1);
+
+        //std::string strUrlStatus = "http://10.100.0.1/api/system/device/status";
+        std::string strUrlStatus = "http://10.100.0.1/api/wireless/interfaces/status";
+
+
+        CURL *pCurlHandleStatus  = curl_easy_init();
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_CUSTOMREQUEST, "GET");
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_URL, strUrlStatus.c_str());
+
+        char auth[100] = {0};
+        sprintf(auth,"Authorization: Bearer %s",token.c_str());
+
+        cout << "-----------------------------------------------------" <<  auth << std::endl;
+
+
+        struct curl_slist *hs=NULL;
+        hs = curl_slist_append(hs, "Content-Type: application/json");
+        hs = curl_slist_append(hs, auth);
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_HTTPHEADER, hs);
+
+        // Set the user name and password
+        //curl_easy_setopt(pCurlHandleStatus, CURLOPT_USERPWD, "admin:Fisitron319086!");
+        // Set the authentication method to the digest authentication
+        //curl_easy_setopt(pCurlHandleStatus, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+        // Set the callback function
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_WRITEFUNCTION, OnWriteData);
+        // Set the parameters of the callback function to get the returned information
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_WRITEDATA, &strResponseDataStatus);
+        // Timeout settings for receiving the data. If receiving data is not completed within 5 seconds, the application will exit directly
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_TIMEOUT, 5);
+        // Set the redirection times to avoid too many redirections
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_MAXREDIRS, 1);
+        // Connection timeout duration. If the duration is too short, the client application will be disconnected before the data request sent by the application reaches the device
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_CONNECTTIMEOUT, 5);
+
+
+        nRet = curl_easy_perform(pCurlHandleStatus);
+        if (0 == nRet)
+        {
+            cout << strResponseDataStatus;
+            //json status = json::parse(strResponseDataStatus);
+
+
+        }
+    }
+
+    return strResponseDataStatus;
+}
+
+//*****************************************************************************************************************************//
 
 
 int start_vpn(void)
