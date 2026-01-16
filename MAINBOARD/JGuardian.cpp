@@ -526,40 +526,6 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
     return false;
 }
 
-//***************************RELE *******************************//
-
-struct gpiod_chip *chip;
-struct gpiod_line *line_rele0;
-struct gpiod_line *line_rele1;
-
-bool line_rele_camera_status = false;
-bool line_rele_luci_status = false;
-
-bool line_rele_start_ep1_status = false;
-bool line_rele_inib_ep1_status = false;
-bool line_rele_stop_ep1_status = false;
-bool line_rele_reset_ep1_status = false;
-bool line_rele_evaux_ep1_status = false;
-
-bool line_rele_start_mp1_status = false;
-bool line_rele_inib_mp1_status = false;
-bool line_rele_stop_mp1_status = false;
-bool line_rele_reset_mp1_status = false;
-bool line_rele_evaux_mp1_status = false;
-
-bool line_rele_start_jk_status = false;
-bool line_rele_inib_jk_status = false;
-
-bool line_rele_start_sp1_status = false;
-bool line_rele_start_sp2_status = false;
-bool line_rele_start_sp3_status = false;
-bool line_rele_start_sp4_status = false;
-
-bool line_rele_luce_rossa = false;
-bool line_rele_luce_verde = false;
-
-bool button_validate_state = false;
-
 //RELE 1 -> LUCE ESTERNA
 //RELE 2 -> ALIM NVR
 //RELE 3 -> LED ROSSO
@@ -1877,8 +1843,8 @@ int main(int argc, char* argv[])
                 {
                     if(!var.empty())
                     {
-                        tab_reg_ep1_16[index_reg] = std::stoul(var,nullptr,0);
-                        index_reg++;
+                        tab_reg_ep1_16[index_reg1] = std::stoul(var,nullptr,0);
+                        index_reg1++;
                     }
                 }
 
