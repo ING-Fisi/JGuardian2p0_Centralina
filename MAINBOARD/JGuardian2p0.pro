@@ -7,7 +7,6 @@ DEFINES += LINUX
 CONFIG += c++17
 
 
-
 SOURCES += \
     Analog.cpp \
     JGuardian.cpp \
