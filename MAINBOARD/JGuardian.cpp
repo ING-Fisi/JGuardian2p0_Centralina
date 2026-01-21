@@ -274,7 +274,7 @@ bool line_rele_luce_verde = false;
 
 bool button_validate_state = false;
 
-
+std::string get_teltonika_status(void);
 
 bool send_curl_request(machine_type mt,CURL* curl_req)
 {
@@ -314,7 +314,7 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
                 ss << endl;
                 ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
                 pLogger->error(ss);
-                line_ep2_status = false;
+                line_ep1_status = false;
 
             }
             return true;
@@ -575,6 +575,25 @@ int sensore_livello = 0;
 //***********************************************************************//
 
 
+void reset_settimanale(void)
+{
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+    start_remote_test = false;
+    line_rele_luci_status = false;
+
+    //********************** RESET RELE ***************************//
+    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
+    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+    send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
+    //************************************************************//
+
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+
+    line_rele_camera_status = false;
+}
+
+
 int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_message *message) {
     printf("Message arrived\n");
     //printf("Topic: %s\n", topicName);
@@ -604,21 +623,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
     if(strcmp(messagePayload,REMOTE_STOP) == 0 )
     {
-        gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
-        start_remote_test = false;
-        line_rele_luci_status = false;
-
-        //********************** RESET RELE ***************************//
-        send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-        send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-        send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
-        //************************************************************//
-
-        gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-
-        line_rele_camera_status = false;
-
+        reset_settimanale();
     }
 
 
@@ -1087,6 +1092,11 @@ void connlost(void *context, char *cause)
     ss << "\t" << "Connection lost";
     pLogger->error(ss);
 
+    if(start_remote_test == true)
+    {
+        reset_settimanale();
+    }
+
     sleep(5);
 
     mqtt_connection();
@@ -1100,7 +1110,7 @@ void onSend(void* context, MQTTAsync_successData* response)
 {
     printf("CLIENT Message with token value %d delivery confirmed\n", response->token);
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-    gpio_write(USER_LED, USER_LED_OFFSET, 0);
+    //gpio_write(USER_LED, USER_LED_OFFSET, 0);
 
 }
 void onConnectFailure(void* context, MQTTAsync_failureData* response)
@@ -1167,12 +1177,9 @@ bool mqtt_connection(void)
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
 
-
     printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
 
-
     printf("JWT [%s]\r\n",token_jwt.c_str());
-
 
     //***********************************************************************************//
 
@@ -1250,6 +1257,18 @@ class usertimer : public CppTimer {
 
 
 //************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
 
 int main(int argc, char* argv[])
 {
@@ -1302,6 +1321,13 @@ int main(int argc, char* argv[])
     ss << "\t" << "Start JGuardian 2p0 " << FW_VERSION;
     pLogger->info(ss);
 
+
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
 
 
     curl_global_init(CURL_GLOBAL_DEFAULT);
@@ -1507,10 +1533,7 @@ int main(int argc, char* argv[])
     }
 
 
-
-
     //******************************MOTOPOMPA1************************//
-
 
     std::string header_string_modbus_MP1;
 
@@ -1896,8 +1919,13 @@ int main(int argc, char* argv[])
     }
 
 
-    //********************** RESET RELE ***************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
 
+    //********************** RESET RELE ***************************//
 
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
@@ -1912,6 +1940,8 @@ int main(int argc, char* argv[])
 
     //	//****************************************************************//
 
+
+
     std::cout << "START CONTROL LOOP" << std::endl;
 
     while(1)
@@ -1919,22 +1949,14 @@ int main(int argc, char* argv[])
 
         try {
 
-            //if(pid_vpn > 0)
-            //{
+            //get_teltonika_status();
             grab_network_interface();
-            //}
-
-
             send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
             send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
-
             send_curl_request(MOTOPOMPA1_MB,curl_MP1_GET_MODBUS);
             send_curl_request(MOTOPOMPA1_RELE,curl_MP1_GET_RELE_STATUS);
-
             send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
-
             send_curl_request(SPRINKLER,curl_SPRINKLER_GET_RELE_STATUS);
-
 
             //*********************************************************//
 
@@ -1980,8 +2002,6 @@ int main(int argc, char* argv[])
             std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
             //printf("%s\r\n",response_string_rele_EP1.c_str());
 
-
-
             if(array_ep1_rele.size() == 8)
             {
                 line_rele_start_ep1_status = std::stoul(array_ep1_rele[0],nullptr,0);
@@ -1991,7 +2011,6 @@ int main(int argc, char* argv[])
                 line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
 
             }
-
 
             //**************************************************************//
             //*************************** MP1 *******************************//
@@ -2058,7 +2077,6 @@ int main(int argc, char* argv[])
 
             }
 
-
             std::vector<std::string> array_mp1_rele = split(response_string_rele_MP1,',');
             //printf("%s\r\n",response_string_rele_MP1.c_str());
 
@@ -2073,13 +2091,12 @@ int main(int argc, char* argv[])
 
             }
 
-
             //**************************************************************//
             //*************************** JK1 *******************************//
             //**************************************************************//
 
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
-             //printf("%s\r\n",response_string_JOKEY1.c_str());
+            //printf("%s\r\n",response_string_JOKEY1.c_str());
 
             if(array_jk1_rele.size() == 8)
             {
@@ -2089,7 +2106,6 @@ int main(int argc, char* argv[])
                 //printf("JOKEY [%d][%d]\r\n",line_rele_start_jk1_status,line_rele_inib_jk1_status);
 
             }
-
 
             //**************************************************************//
             //*************************** SP *******************************//
@@ -2107,7 +2123,6 @@ int main(int argc, char* argv[])
 
             }
 
-
             //************************************************************************************//
 
             printf("\r\nELETTRO_POMPA1 [%s] [%s]\r\n"
@@ -2116,67 +2131,32 @@ int main(int argc, char* argv[])
                    "SPRINKLER [%s]\r\n",
                    response_string_modbus_EP1.c_str(),
                    response_string_rele_EP1.c_str(),
-
                    response_string_modbus_MP1.c_str(),
                    response_string_rele_MP1.c_str(),
-
                    response_string_JOKEY1.c_str(),
-
                    response_string_SPRINKLER.c_str()
-
                    );
 
+            float sensore_pressione_volt_in = 0;
+            float sensore_livello_volt_in = 0;
+            float sensore_pressione_volt = 0;
+            float sensore_livello_volt = 0;
+            float sensore_pressione_current = 0;
+            float sensore_livello_current = 0;
 
-            //            //int ad_value6_ch0=0;
-            //            //int ad_value13_ch0=0;
-            //            int ad_value2_ch1=0;
-            //            int ad_value6_ch1=0;
+            sensore_pressione_volt_in = read_ADvalue_ch1((char*)"in_voltage2");
+            sensore_livello_volt_in = read_ADvalue_ch1((char*)"in_voltage6");
 
-            //            //read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
-            //            //read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
-            //            read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
-            //            read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
+            sensore_pressione_volt = sensore_pressione_volt_in * ((RP1 + RP2)/RP2);
+            sensore_livello_volt = sensore_livello_volt_in * ((RP1 + RP2)/RP2);
 
+            sensore_pressione_current = sensore_pressione_volt / RSHUNT;
+            sensore_livello_current = sensore_livello_volt / RSHUNT;
 
-
-            //            sensore_livello = ad_value2_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
-
-            //            sensore_pressione = ad_value6_ch1; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
-
-            int ad_value_ch1=0;
-            int ad_value_ch2=0;
-            int ad_value_ch3=0;
-            int ad_value_ch4=0;
-
-            read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value_ch4);
-            read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value_ch3);
-            read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value_ch2);
-            read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value_ch1);
-
-
-            sensore_livello = ad_value_ch1;//( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
-            sensore_pressione = ad_value_ch2; //(1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
-
-
-            //*********************************************************************************************//
-
-
-            printf("\r\nANALOG CHANNEL SP[%d]SL[%d]\r\n",sensore_pressione,sensore_livello);
-
-            //        std::ostringstream ss;
-            //        ss << "\t" << "MOTO_POMPA MODBUS" << response_string_modbus_MP;
-            //        ss << "\t" << "MOTO_POMPA RELE" << response_string_rele_MP << endl;
-
-            //        ss << "\t" << "ELETTRO_POMPA MODBUS" << response_string_modbus_EP;
-            //        ss << "\t" << "ELETTRO_POMPA RELE" << response_string_rele_EP << endl;
-
-            //        ss << "\t" << "JOKEY RELE" << response_string_JOKEY << endl;
-
-            //        ss << "\t" << "SPRINKLER1 RELE" << response_string_SPRINKLER1 << endl;
-
-            //        pLogger->info(ss);
-
-            //****************************************************************************************************//
+            printf("ANALOG CHANNEL SPV[%f]SLV[%f] SPC[%f]SLC[%f] SP[%f]SL[%f]\r\n",
+                   sensore_pressione_volt,sensore_livello_volt,
+                   sensore_pressione_current,sensore_livello_current,
+                   sensore_pressione,sensore_livello);
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
@@ -2188,7 +2168,6 @@ int main(int argc, char* argv[])
             payload_msg["ts"] = JGuardian_param_istance.tp.tv_sec;
             payload_msg["t"] = 30;
             payload_msg["m"] = {
-
 
                     //************** MOTOPOMPA1 ***************//
             {{"m", "_1_1_0"}, {"v", motopompa1_reg1[0]}},
@@ -2319,14 +2298,12 @@ int main(int argc, char* argv[])
             {{"m", RELE_CAMERA_STATO}, {"v", line_rele_camera_status}},
             {{"m", RELE_LUCI_STATO}, {"v", line_rele_luci_status}},
 
-
             {{"m", RELE_START_EP1_STATO}, {"v", line_rele_start_ep1_status}},
             {{"m", RELE_INIB_EP1_STATO}, {"v", line_rele_inib_ep1_status}},
             {{"m", RELE_STOP_EP1_STATO}, {"v", line_rele_stop_ep1_status}},
             {{"m", RELE_RESET_EP1_STATO}, {"v", line_rele_reset_ep1_status}},
             {{"m", RELE_EVAUX_EP1_STATO}, {"v", line_rele_evaux_ep1_status}},
             {{"m", STATUS_EP1_STATO}, {"v", line_ep1_status}},
-
 
             {{"m", RELE_START_MP1_STATO}, {"v", line_rele_start_mp1_status}},
             {{"m", RELE_INIB_MP1_STATO}, {"v", line_rele_inib_mp1_status}},
@@ -2335,12 +2312,9 @@ int main(int argc, char* argv[])
             {{"m", RELE_EVAUX_MP1_STATO}, {"v", line_rele_evaux_mp1_status}},
             {{"m", STATUS_MP1_STATO}, {"v", line_mp1_status}},
 
-
             {{"m", RELE_START_JK1_STATO}, {"v", line_rele_start_jk1_status}},
             {{"m", RELE_INIB_JK1_STATO}, {"v", line_rele_inib_jk1_status}},
             {{"m", STATUS_JK1_STATO}, {"v", line_jk1_status}},
-
-
 
             {{"m", RELE_START_SP1_STATO}, {"v", line_rele_start_sp1_status}},
             {{"m", RELE_START_SP2_STATO}, {"v", line_rele_start_sp2_status}},
@@ -2348,23 +2322,17 @@ int main(int argc, char* argv[])
             {{"m", RELE_START_SP4_STATO}, {"v", line_rele_start_sp4_status}},
             {{"m", STATUS_SP_STATO}, {"v", line_sp_status}},
 
-
             {{"m", LAST_COMMAND_RECEIVED}, {"v", last_command_recv}},
-
-
 
             {{"m", LIVELLO_PRESSIONE}, {"v", sensore_pressione}},
             {{"m", LIVELLO_LIVELLO}, {"v", sensore_livello}},
-
 
             {{"m", VPN_STATE}, {"v", vpn_state}},
 
             {{"m", VPN_IP}, {"v", vpn_ip_tunnel}},
 
-
             {{"m", RELE_LED_ROSSO}, {"v", line_rele_luce_rossa}},
             {{"m", RELE_LED_VERDE}, {"v", line_rele_luce_verde}},
-
 
             {{"m", BUTTON_VALIDATE_STATE}, {"v", button_validate_state}}
 
@@ -2407,6 +2375,8 @@ int main(int argc, char* argv[])
         }
         else if((MQTTAsync_isConnected(client) == 1)&&(start_remote_test == false))
         {
+            gpio_write(USER_LED, USER_LED_OFFSET, 1);
+
             gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
             sleep(1);
             gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
@@ -2430,6 +2400,8 @@ int main(int argc, char* argv[])
         }
         else if(MQTTAsync_isConnected(client) == 0)
         {
+            gpio_write(USER_LED, USER_LED_OFFSET, 0);
+
             gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
             usleep(100);
             gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
@@ -2452,7 +2424,6 @@ int main(int argc, char* argv[])
             usleep(100);
         }
 
-
     }
 
     catch (const std::exception& e) // caught by reference to base
@@ -2460,7 +2431,6 @@ int main(int argc, char* argv[])
         std::cout << " a standard exception was caught, with message: '"
                   << e.what() << "'\n";
     }
-
 
 }
 
@@ -2472,7 +2442,111 @@ return false;
 
 
 
+//***********************************************************************************************************************//
+static size_t OnWriteData(void* buffer, size_t size, size_t nmemb, void* lpVoid)
+{
+    std::string* str = dynamic_cast<std::string*>((std::string *)lpVoid);
+    if( NULL == str || NULL == buffer )
+    {
+        return -1;
+    }
+    char* pData = (char*)buffer;
+    str->append(pData, size * nmemb);
+    return nmemb;
+}
 
+std::string get_teltonika_status(void)
+{
+
+    std::string strUrlLogin = "http://10.100.0.1/api/login";
+    std::string strResponseData = "";
+    std::string strResponseDataStatus = "";
+    CURL *pCurlHandleLogin = curl_easy_init();
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_CUSTOMREQUEST, "POST");
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_URL, strUrlLogin.c_str());
+
+    struct curl_slist *hs=NULL;
+    hs = curl_slist_append(hs, "Content-Type: application/json");
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_HTTPHEADER, hs);
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_POSTFIELDS, "{\"username\":\"admin\",\"password\":\"Fisitron319086!\"}");
+
+    // Set the user name and password
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_USERPWD, "admin:Fisitron319086!");
+    // Set the authentication method to the digest authentication
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+    // Set the callback function
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_WRITEFUNCTION, OnWriteData);
+    // Set the parameters of the callback function to get the returned information
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_WRITEDATA, &strResponseData);
+    // Timeout settings for receiving the data. If receiving data is not completed within 5 seconds, the application will exit directly
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_TIMEOUT, 5);
+    // Set the redirection times to avoid too many redirections
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_MAXREDIRS, 1);
+    // Connection timeout duration. If the duration is too short, the client application will be disconnected before the data request sent by the application reaches the device
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_CONNECTTIMEOUT, 5);
+
+
+    CURLcode nRet = curl_easy_perform(pCurlHandleLogin);
+    if (0 == nRet)
+    {
+        std::string json_str = strResponseData;
+        json payload = json::parse(json_str);
+        json j1 =  payload["data"];
+        json j2 =  j1["token"];
+
+        std::string token = j2.dump();
+
+        if(token.size()>2)
+        {
+            token.erase(0, 1);
+            token.pop_back();
+        }
+
+        sleep(1);
+
+        std::string strUrlStatus = "http://10.100.0.1/api/system/device/status";
+        //std::string strUrlStatus = "http://10.100.0.1/api/wireless/interfaces/status";
+
+        CURL *pCurlHandleStatus  = curl_easy_init();
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_CUSTOMREQUEST, "GET");
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_URL, strUrlStatus.c_str());
+
+        char auth[100] = {0};
+        sprintf(auth,"Authorization: Bearer %s",token.c_str());
+
+        struct curl_slist *hs=NULL;
+        hs = curl_slist_append(hs, "Content-Type: application/json");
+        hs = curl_slist_append(hs, auth);
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_HTTPHEADER, hs);
+
+        // Set the user name and password
+        //curl_easy_setopt(pCurlHandleStatus, CURLOPT_USERPWD, "admin:Fisitron319086!");
+        // Set the authentication method to the digest authentication
+        //curl_easy_setopt(pCurlHandleStatus, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+        // Set the callback function
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_WRITEFUNCTION, OnWriteData);
+        // Set the parameters of the callback function to get the returned information
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_WRITEDATA, &strResponseDataStatus);
+        // Timeout settings for receiving the data. If receiving data is not completed within 5 seconds, the application will exit directly
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_TIMEOUT, 5);
+        // Set the redirection times to avoid too many redirections
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_MAXREDIRS, 1);
+        // Connection timeout duration. If the duration is too short, the client application will be disconnected before the data request sent by the application reaches the device
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_CONNECTTIMEOUT, 5);
+
+
+        nRet = curl_easy_perform(pCurlHandleStatus);
+        if (0 == nRet)
+        {
+            cout << strResponseDataStatus;
+            //json status = json::parse(strResponseDataStatus);
+        }
+    }
+
+    return strResponseDataStatus;
+}
+
+//*****************************************************************************************************************************//
 
 
 int start_vpn(void)
@@ -2480,15 +2554,12 @@ int start_vpn(void)
     char* command = "openvpn";
     char* argument_list[] = {"openvpn", "fisitron.ovpn", NULL};
 
-
     printf("START VPN\r\n");//vpn_show_ip = true;
-
     printf("Creating another process using fork()...\n");
 
     pid_vpn = fork();
 
     if (pid_vpn == 0) {
-
         // Newly spawned child Process. This will be taken over by "ls -l"
         int status_code = execvp(command, argument_list);
 
@@ -2498,8 +2569,6 @@ int start_vpn(void)
             printf("Terminated Incorrectly\n");
             return 1;
         }
-
-
     }
     else {
         // Old Parent process. The C program will come here
@@ -2585,7 +2654,7 @@ int grab_network_interface(void)
                     netmask_human_readable_form = std::string(buffer);
                 }
 
-                std::cout << interface_name << ": IP address = " << ipaddress_human_readable_form << ", netmask = " << netmask_human_readable_form << std::endl;
+                //std::cout << interface_name << ": IP address = " << ipaddress_human_readable_form << ", netmask = " << netmask_human_readable_form << std::endl;
 
                 if (interface_name.find("tun") != std::string::npos) {
                     vpn_state = true;
