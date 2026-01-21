@@ -83,9 +83,6 @@
 #define REMOTE_RELE_LUCE_VERDE_ON "{\"c\":\"2\",\"m\":\"obichieti_1_led_verde\",\"v\":\"1\"}"
 #define REMOTE_RELE_LUCE_VERDE_OFF "{\"c\":\"2\",\"m\":\"obichieti_1_led_verde\",\"v\":\"0\"}"
 
-
-
-
 #define REMOTE_START_EP1 "{\"c\":\"2\",\"m\":\"obichieti_1_start_ep1\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP1_ON "{\"c\":\"2\",\"m\":\"obichieti_1_inib_ep1\",\"v\":\"1\"}"
 #define REMOTE_INIB_EP1_OFF "{\"c\":\"2\",\"m\":\"obichieti_1_inib_ep1\",\"v\":\"0\"}"
@@ -130,8 +127,6 @@
 #define REMOTE_STOP_JK2 "{\"c\":\"2\",\"m\":\"obichieti_1_start_jk2\",\"v\":\"0\"}"
 #define REMOTE_INIB_JK2_ON "{\"c\":\"2\",\"m\":\"obichieti_1_inib_jk2\",\"v\":\"1\"}"
 #define REMOTE_INIB_JK2_OFF "{\"c\":\"2\",\"m\":\"obichieti_1_inib_jk2\",\"v\":\"0\"}"
-
-
 
 
 #define REMOTE_START_SP1 "{\"c\":\"2\",\"m\":\"obichieti_1_ev_spk1\",\"v\":\"1\"}"
