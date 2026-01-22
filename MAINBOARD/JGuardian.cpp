@@ -1,4 +1,6 @@
 //******************************************************************************************************************//
+#include <stdexcept>
+#include <iostream>
 #include "JGuardian.h"
 #include "command.h"
 #include "CppTimer.h"
@@ -53,6 +55,9 @@ bool vpn_state = false;
 
 std::string vpn_ip_tunnel;
 int grab_network_interface(void);
+
+std::string last_command_recv;
+
 //********************************************************************************//
 std::vector<std::string> split(const std::string& s, char seperator)
 {
@@ -83,19 +88,33 @@ typedef enum machine_type
     ELETTROPOMPA2_MB,
     ELETTROPOMPA2_RELE,
 
-    JOKEY,
+    MOTOPOMPA1_MB,
+    MOTOPOMPA1_RELE,
+
+    MOTOPOMPA2_MB,
+    MOTOPOMPA2_RELE,
+
+    JOKEY1,
+    JOKEY2,
+
+    SPRINKLER,
 }machine_type;
 
 
 std::string response_string_modbus_EP1;
 std::string response_string_rele_EP1;
-
 std::string response_string_modbus_EP2;
 std::string response_string_rele_EP2;
 
-std::string response_string_JOKEY;
+std::string response_string_modbus_MP1;
+std::string response_string_rele_MP1;
+std::string response_string_modbus_MP2;
+std::string response_string_rele_MP2;
 
+std::string response_string_JOKEY1;
+std::string response_string_JOKEY2;
 
+std::string response_string_SPRINKLER;
 
 
 CURL* curl_EP1_GET_MODBUS;
@@ -127,110 +146,63 @@ CURL* curl_EP2_SET_EVAUX_ON;
 CURL* curl_EP2_SET_EVAUX_OFF;
 
 
-CURL* curl_JOKEY_GET_RELE_STATUS;
-CURL* curl_JOKEY_RESET_GPIO;
-CURL* curl_JOKEY_SET_START_ON;
-CURL* curl_JOKEY_SET_START_OFF;
-CURL* curl_JOKEY_SET_INIBIZIONE_ON;
-CURL* curl_JOKEY_SET_INIBIZIONE_OFF;
+CURL* curl_MP1_GET_MODBUS;
+CURL* curl_MP1_GET_RELE_STATUS;
+CURL* curl_MP1_RESET_GPIO;
+CURL* curl_MP1_SET_START_ON;
+CURL* curl_MP1_SET_START_OFF;
+CURL* curl_MP1_SET_INIBIZIONE_ON;
+CURL* curl_MP1_SET_INIBIZIONE_OFF;
+CURL* curl_MP1_SET_STOP_ON;
+CURL* curl_MP1_SET_STOP_OFF;
+CURL* curl_MP1_SET_RESET_ON;
+CURL* curl_MP1_SET_RESET_OFF;
+CURL* curl_MP1_SET_EVAUX_ON;
+CURL* curl_MP1_SET_EVAUX_OFF;
+
+CURL* curl_MP2_GET_MODBUS;
+CURL* curl_MP2_GET_RELE_STATUS;
+CURL* curl_MP2_RESET_GPIO;
+CURL* curl_MP2_SET_START_ON;
+CURL* curl_MP2_SET_START_OFF;
+CURL* curl_MP2_SET_INIBIZIONE_ON;
+CURL* curl_MP2_SET_INIBIZIONE_OFF;
+CURL* curl_MP2_SET_STOP_ON;
+CURL* curl_MP2_SET_STOP_OFF;
+CURL* curl_MP2_SET_RESET_ON;
+CURL* curl_MP2_SET_RESET_OFF;
+CURL* curl_MP2_SET_EVAUX_ON;
+CURL* curl_MP2_SET_EVAUX_OFF;
 
 
-bool send_curl_request(machine_type mt,CURL* curl_req)
-{
-    switch(mt)
-    {
+CURL* curl_JOKEY1_GET_RELE_STATUS;
+CURL* curl_JOKEY1_RESET_GPIO;
+CURL* curl_JOKEY1_SET_START_ON;
+CURL* curl_JOKEY1_SET_START_OFF;
+CURL* curl_JOKEY1_SET_INIBIZIONE_ON;
+CURL* curl_JOKEY1_SET_INIBIZIONE_OFF;
 
-    case ELETTROPOMPA1_MB:
-        if (curl_req) {
-            response_string_modbus_EP1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
+CURL* curl_JOKEY2_GET_RELE_STATUS;
+CURL* curl_JOKEY2_RESET_GPIO;
+CURL* curl_JOKEY2_SET_START_ON;
+CURL* curl_JOKEY2_SET_START_OFF;
+CURL* curl_JOKEY2_SET_INIBIZIONE_ON;
+CURL* curl_JOKEY2_SET_INIBIZIONE_OFF;
 
 
-    case ELETTROPOMPA1_RELE:
-        if (curl_req) {
-            response_string_rele_EP1.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-
-    case ELETTROPOMPA2_MB:
-        if (curl_req) {
-            response_string_modbus_EP2.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
 
 
-    case ELETTROPOMPA2_RELE:
-        if (curl_req) {
-            response_string_rele_EP2.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
 
-    case JOKEY:
-
-        if (curl_req) {
-            response_string_JOKEY.clear();
-            CURLcode res = curl_easy_perform(curl_req);
-            /* Check for errors */
-            if(res != CURLE_OK)
-            {
-                printf("curl_easy_perform() JOKEY failed: %s\r\n",curl_easy_strerror(res));
-                std::ostringstream ss;
-                ss << endl;
-                ss << "\t" << "curl_easy_perform() JOKEY failed " << curl_easy_strerror(res)<< endl;
-                pLogger->error(ss);
-            }
-            return true;
-        }
-        break;
-    }
-
-    return false;
-}
+CURL* curl_SPRINKLER_GET_RELE_STATUS;
+CURL* curl_SPRINKLER_RESET_GPIO;
+CURL* curl_SPRINKLER1_SET_START_ON;
+CURL* curl_SPRINKLER1_SET_START_OFF;
+CURL* curl_SPRINKLER2_SET_START_ON;
+CURL* curl_SPRINKLER2_SET_START_OFF;
+CURL* curl_SPRINKLER3_SET_START_ON;
+CURL* curl_SPRINKLER3_SET_START_OFF;
+CURL* curl_SPRINKLER4_SET_START_ON;
+CURL* curl_SPRINKLER4_SET_START_OFF;
 
 //***************************RELE *******************************//
 
@@ -241,49 +213,337 @@ struct gpiod_line *line_rele1;
 bool line_rele_camera_status = false;
 bool line_rele_luci_status = false;
 
+
+
 bool line_rele_start_ep1_status = false;
 bool line_rele_inib_ep1_status = false;
 bool line_rele_stop_ep1_status = false;
 bool line_rele_reset_ep1_status = false;
 bool line_rele_evaux_ep1_status = false;
+bool line_ep1_status = false;
 
 bool line_rele_start_ep2_status = false;
 bool line_rele_inib_ep2_status = false;
 bool line_rele_stop_ep2_status = false;
 bool line_rele_reset_ep2_status = false;
 bool line_rele_evaux_ep2_status = false;
-
-bool line_rele_start_jk_status = false;
-bool line_rele_inib_jk_status = false;
-
-
-//RELE 1 -> LUCE ROSSA
-//RELE 2 -> LUCE VERDE
-//RELE 3 -> LAMPEGGIANTE
-//RELE 4 -> ALIM NVR
+bool line_ep2_status = false;
 
 
 
+bool line_rele_start_mp1_status = false;
+bool line_rele_inib_mp1_status = false;
+bool line_rele_stop_mp1_status = false;
+bool line_rele_reset_mp1_status = false;
+bool line_rele_evaux_mp1_status = false;
+bool line_mp1_status = false;
 
-//#define PORT_RELE_NVR "/dev/gpiochip5"
-//#define OFFSET_RELE_NVR 5
 
-//#define PORT_RELE3 "/dev/gpiochip2"
-//#define OFFSET_RELE3 7
+bool line_rele_start_mp2_status = false;
+bool line_rele_inib_mp2_status = false;
+bool line_rele_stop_mp2_status = false;
+bool line_rele_reset_mp2_status = false;
+bool line_rele_evaux_mp2_status = false;
+bool line_mp2_status = false;
 
 
 
-#define RELE1_LUCE_ROSSA "/dev/gpiochip5"
-#define RELE1_LUCE_ROSSA_OFFSET 5
 
-#define RELE2_LUCE_VERDE "/dev/gpiochip8"
-#define RELE2_LUCE_VERDE_OFFSET 7
 
-#define RELE3_LUCI_LAMPEGGIANTE "/dev/gpiochip2"
-#define RELE3_LUCI_LAMPEGGIANTE_OFFSET 7
+bool line_rele_start_jk1_status = false;
+bool line_rele_inib_jk1_status = false;
+bool line_jk1_status = false;
 
-#define RELE4_ALIM_NVR "/dev/gpiochip7"
-#define RELE4_ALIM_NVR_OFFSET 11
+
+bool line_rele_start_jk2_status = false;
+bool line_rele_inib_jk2_status = false;
+bool line_jk2_status = false;
+
+
+
+
+bool line_rele_start_sp1_status = false;
+bool line_rele_start_sp2_status = false;
+bool line_rele_start_sp3_status = false;
+bool line_rele_start_sp4_status = false;
+bool line_sp_status = false;
+
+
+bool line_rele_luce_rossa = false;
+bool line_rele_luce_verde = false;
+
+bool button_validate_state = false;
+
+std::string get_teltonika_status(void);
+
+bool send_curl_request(machine_type mt,CURL* curl_req)
+{
+
+    switch(mt)
+    {
+
+    case ELETTROPOMPA1_MB:
+        if (curl_req) {
+            response_string_modbus_EP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep1_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep1_status = false;
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA1_RELE:
+        if (curl_req) {
+            response_string_rele_EP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep1_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA2_MB:
+        if (curl_req) {
+            response_string_modbus_EP2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_ep2_status = true;
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case ELETTROPOMPA2_RELE:
+        if (curl_req) {
+            response_string_rele_EP2.clear();
+            line_ep2_status = true;
+
+            CURLcode res = curl_easy_perform(curl_req);
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() ELETTROPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() ELETTROPOMPA2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_ep2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case MOTOPOMPA1_MB:
+        if (curl_req) {
+            response_string_modbus_MP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_mp1_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() MOTOPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() MOTOPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_mp1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+
+    case MOTOPOMPA1_RELE:
+        if (curl_req) {
+            response_string_rele_MP1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_mp1_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() MOTOPOMPA1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() MOTOPOMPA1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_mp1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case MOTOPOMPA2_MB:
+        if (curl_req) {
+            response_string_modbus_MP2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_mp2_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() MOTOPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() MOTOPOMPA2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_mp2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+
+    case MOTOPOMPA2_RELE:
+        if (curl_req) {
+            response_string_rele_MP2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_mp2_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() MOTOPOMPA2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() MOTOPOMPA2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_mp2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+
+
+
+    case JOKEY1:
+
+        if (curl_req){
+            response_string_JOKEY1.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_jk1_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() JOKEY1 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() JOKEY1 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_jk1_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    case JOKEY2:
+
+        if (curl_req){
+            response_string_JOKEY2.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_jk2_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() JOKEY2 failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() JOKEY2 failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_jk2_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+
+    case SPRINKLER:
+
+        if (curl_req) {
+            response_string_SPRINKLER.clear();
+            CURLcode res = curl_easy_perform(curl_req);
+            line_sp_status = true;
+
+            /* Check for errors */
+            if(res != CURLE_OK)
+            {
+                printf("curl_easy_perform() SPRINKLER failed: %s\r\n",curl_easy_strerror(res));
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "curl_easy_perform() SPRINKLER failed " << curl_easy_strerror(res)<< endl;
+                pLogger->error(ss);
+                line_sp_status = false;
+
+            }
+            return true;
+        }
+        break;
+
+    }
+
+    return false;
+}
+
+
+
+//RELE 1 -> LUCE ESTERNA
+//RELE 2 -> ALIM NVR
+//RELE 3 -> LED ROSSO
+//RELE 4 -> LED VERDE
+
+
+#define RELE1_LUCI_LAMPEGGIANTE "/dev/gpiochip5"
+#define RELE1_LUCI_LAMPEGGIANTE_OFFSET 5
+
+#define RELE2_ALIM_NVR "/dev/gpiochip8"
+#define RELE2_ALIM_NVR_OFFSET 7
+
+#define RELE3_LUCE_VERDE  "/dev/gpiochip2"
+#define RELE3_LUCE_VERDE_OFFSET 7
+
+#define RELE4_LUCE_ROSSO "/dev/gpiochip7"
+#define RELE4_LUCE_ROSSO_OFFSET 11
+
+
 
 #define LED_EXT "/dev/gpiochip5"
 #define LED_EXT_OFFSET 0
@@ -291,8 +551,11 @@ bool line_rele_inib_jk_status = false;
 #define USER_LED "/dev/gpiochip7"
 #define USER_LED_OFFSET 7
 
-#define USER_PUSH_BUTTON "/dev/gpiochip0"
-#define OFFSET_USER_PUSH_BUTTON 8
+#define USER_PUSH_BUTTON_CH1 "/dev/gpiochip0"
+#define OFFSET_USER_PUSH_BUTTON_CH1 8
+
+#define USER_PUSH_BUTTON_CH2 "/dev/gpiochip3"
+#define OFFSET_USER_PUSH_BUTTON_CH2 7
 
 
 //*************************** ADC *********************************//
@@ -307,9 +570,27 @@ bool line_rele_inib_jk_status = false;
 #define SENSORE_PRESSIONE_B_16BAR 59478
 
 
-int sensore_pressione_a = 0;
-int sensore_pressione_b = 0;
+int sensore_pressione = 0;
+int sensore_livello = 0;
 //***********************************************************************//
+
+
+void reset_settimanale(void)
+{
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+    start_remote_test = false;
+    line_rele_luci_status = false;
+
+    //********************** RESET RELE ***************************//
+    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+    send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
+    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+    //**************************************************************//
+
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+
+    line_rele_camera_status = false;
+}
 
 
 int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_message *message) {
@@ -324,11 +605,14 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
     messagePayload[message->payloadlen] = '\0';
 
+    last_command_recv.clear();
+    last_command_recv.append(messagePayload);
+
 
     //  START SETTIMANNALE ////
     if(strcmp(messagePayload,REMOTE_START) == 0 )
     {
-        gpio_write(RELE3_LUCI_LAMPEGGIANTE, RELE3_LUCI_LAMPEGGIANTE_OFFSET, 1);
+        gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 1);
         start_remote_test = true;
         line_rele_luci_status = true;
 
@@ -338,22 +622,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
     if(strcmp(messagePayload,REMOTE_STOP) == 0 )
     {
-        gpio_write(RELE3_LUCI_LAMPEGGIANTE, RELE3_LUCI_LAMPEGGIANTE_OFFSET, 0);
-        start_remote_test = false;
-        line_rele_luci_status = false;
-
-        //********************** RESET RELE ***************************//
-        send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
-
-
-        send_curl_request(JOKEY,curl_JOKEY_RESET_GPIO);
-        //**************************************************************//
-
-        gpio_write(RELE4_ALIM_NVR, RELE4_ALIM_NVR_OFFSET, 0);
-
-        line_rele_camera_status = false;
-
+        reset_settimanale();
     }
 
 
@@ -374,7 +643,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO ATTIVAZIONE RELE CAMERA\r\n");
 
-        gpio_write(RELE4_ALIM_NVR, RELE4_ALIM_NVR_OFFSET, 1);
+        gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 1);
 
         line_rele_camera_status = true;
 
@@ -384,7 +653,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO DISATTIVAZIONE RELE CAMERA\r\n");
 
-        gpio_write(RELE4_ALIM_NVR, RELE4_ALIM_NVR_OFFSET, 0);
+        gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
 
         line_rele_camera_status = false;
     }
@@ -394,7 +663,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO ATTIVAZIONE RELE LUCI\r\n");
 
-        gpio_write(RELE3_LUCI_LAMPEGGIANTE, RELE3_LUCI_LAMPEGGIANTE_OFFSET, 1);
+        gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 1);
 
         line_rele_luci_status = true;
     }
@@ -403,10 +672,55 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         printf("COMANDO DISATTIVAZIONE RELE LUCI\r\n");
 
-        gpio_write(RELE3_LUCI_LAMPEGGIANTE, RELE3_LUCI_LAMPEGGIANTE_OFFSET, 0);
+        gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
 
         line_rele_luci_status = false;
     }
+
+    //********************** LUCE ROSSA **********************************//
+
+    if(strcmp(messagePayload,REMOTE_RELE_LUCE_ROSSA_ON) == 0 )
+    {
+        printf("COMANDO ATTIVAZIONE LUCE ROSSA\r\n");
+
+        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 1);
+
+        line_rele_luce_rossa = true;
+    }
+
+    else if(strcmp(messagePayload,REMOTE_RELE_LUCE_ROSSA_OFF) == 0 )
+    {
+        printf("COMANDO DISATTIVAZIONE LUCE ROSSA\r\n");
+
+        gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
+
+        line_rele_luce_rossa = false;
+    }
+
+
+    //********************** LUCE VERDE **********************************//
+
+    if(strcmp(messagePayload,REMOTE_RELE_LUCE_VERDE_ON) == 0 )
+    {
+        printf("COMANDO ATTIVAZIONE LUCE VERDE\r\n");
+
+        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 1);
+
+        line_rele_luce_verde = true;
+    }
+
+    else if(strcmp(messagePayload,REMOTE_RELE_LUCE_VERDE_OFF) == 0 )
+    {
+        printf("COMANDO DISATTIVAZIONE LUCE VERDE\r\n");
+
+        gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
+
+        line_rele_luce_verde = false;
+    }
+
+
+
+
 
     //*********************************ELETTROPOMPA 1***************************************************//
     if(strcmp(messagePayload,REMOTE_START_EP1) == 0 )
@@ -465,10 +779,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
         printf("COMANDO curl_EP1_SET_EVAUX_OFF\r\n");
         send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_SET_EVAUX_OFF);
     }
-
     //*******************************************************************************************//
-
-
 
     //*********************************ELETTROPOMPA 2***************************************************//
     if(strcmp(messagePayload,REMOTE_START_EP2) == 0 )
@@ -527,41 +838,239 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
         printf("COMANDO curl_EP2_SET_EVAUX_OFF\r\n");
         send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_SET_EVAUX_OFF);
     }
+    //*******************************************************************************************//
+
+    //*********************************MOTOPOMPA 1***************************************************//
+    if(strcmp(messagePayload,REMOTE_START_MP1) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_START_ON\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_START_ON);
+
+        sleep(TIMER_CMD);
+
+        printf("COMANDO curl_MP1_SET_START_OFF\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_START_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_INIB_MP1_ON) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_INIBIZIONE_ON\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_INIBIZIONE_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_INIB_MP1_OFF) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_INIBIZIONE_OFF\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_INIBIZIONE_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_STOP_MP1) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_STOP_ON\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_STOP_ON);
+
+        sleep(8);
+
+        printf("COMANDO curl_MP1_SET_STOP_OFF\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_STOP_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_RESET_MP1) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_RESET_ON\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_RESET_ON);
+
+        sleep(TIMER_CMD);
+
+        printf("COMANDO curl_MP1_SET_RESET_OFF\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_RESET_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_EVAUX_MP1_ON) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_EVAUX_ON\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_EVAUX_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_EVAUX_MP1_OFF) == 0 )
+    {
+        printf("COMANDO curl_MP1_SET_EVAUX_OFF\r\n");
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_EVAUX_OFF);
+    }
+
+    //*******************************************************************************************//
+
+    //*********************************MOTOPOMPA 2***************************************************//
+    if(strcmp(messagePayload,REMOTE_START_MP2) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_START_ON\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_START_ON);
+
+        sleep(TIMER_CMD);
+
+        printf("COMANDO curl_MP2_SET_START_OFF\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_START_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_INIB_MP2_ON) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_INIBIZIONE_ON\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_INIBIZIONE_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_INIB_MP2_OFF) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_INIBIZIONE_OFF\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_INIBIZIONE_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_STOP_MP2) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_STOP_ON\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_STOP_ON);
+
+        sleep(8);
+
+        printf("COMANDO curl_MP2_SET_STOP_OFF\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_STOP_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_RESET_MP2) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_RESET_ON\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_RESET_ON);
+
+        sleep(TIMER_CMD);
+
+        printf("COMANDO curl_MP2_SET_RESET_OFF\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_RESET_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_EVAUX_MP2_ON) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_EVAUX_ON\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_EVAUX_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_EVAUX_MP2_OFF) == 0 )
+    {
+        printf("COMANDO curl_MP2_SET_EVAUX_OFF\r\n");
+        send_curl_request(MOTOPOMPA2_RELE,curl_MP2_SET_EVAUX_OFF);
+    }
 
     //*******************************************************************************************//
 
 
     //************************************************************************************************//
 
-    if(strcmp(messagePayload,REMOTE_START_JK) == 0 )
+    if(strcmp(messagePayload,REMOTE_START_JK1) == 0 )
     {
-        printf("COMANDO curl_JOKEY_SET_START_ON\r\n");
-        send_curl_request(JOKEY,curl_JOKEY_SET_START_ON);
-        //line_rele_start_jk_status = true;
+        printf("COMANDO curl_JOKEY1_SET_START_ON\r\n");
+        send_curl_request(JOKEY1,curl_JOKEY1_SET_START_ON);
     }
 
-    else if(strcmp(messagePayload,REMOTE_STOP_JK) == 0 )
+    else if(strcmp(messagePayload,REMOTE_STOP_JK1) == 0 )
     {
-        printf("COMANDO curl_JOKEY_SET_START_OFF\r\n");
-        send_curl_request(JOKEY,curl_JOKEY_SET_START_OFF);
-        //line_rele_start_jk_status = false;
-
+        printf("COMANDO curl_JOKEY1_SET_START_OFF\r\n");
+        send_curl_request(JOKEY1,curl_JOKEY1_SET_START_OFF);
     }
 
-    if(strcmp(messagePayload,REMOTE_INIB_JK_ON) == 0 )
+    if(strcmp(messagePayload,REMOTE_INIB_JK1_ON) == 0 )
     {
-        printf("COMANDO curl_JOKEY_SET_INIBIZIONE_ON\r\n");
-        send_curl_request(JOKEY,curl_JOKEY_SET_INIBIZIONE_ON);
+        printf("COMANDO curl_JOKEY1_SET_INIBIZIONE_ON\r\n");
+        send_curl_request(JOKEY1,curl_JOKEY1_SET_INIBIZIONE_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_INIB_JK1_OFF) == 0 )
+    {
+        printf("COMANDO curl_JOKEY1_SET_INIBIZIONE_OFF\r\n");
+        send_curl_request(JOKEY1,curl_JOKEY1_SET_INIBIZIONE_OFF);
+    }
+
+
+    if(strcmp(messagePayload,REMOTE_START_JK2) == 0 )
+    {
+        printf("COMANDO curl_JOKEY2_SET_START_ON\r\n");
+        send_curl_request(JOKEY2,curl_JOKEY2_SET_START_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_STOP_JK2) == 0 )
+    {
+        printf("COMANDO curl_JOKEY2_SET_START_OFF\r\n");
+        send_curl_request(JOKEY2,curl_JOKEY2_SET_START_OFF);
+    }
+
+    if(strcmp(messagePayload,REMOTE_INIB_JK2_ON) == 0 )
+    {
+        printf("COMANDO curl_JOKEY2_SET_INIBIZIONE_ON\r\n");
+        send_curl_request(JOKEY2,curl_JOKEY2_SET_INIBIZIONE_ON);
+    }
+
+    else if(strcmp(messagePayload,REMOTE_INIB_JK2_OFF) == 0 )
+    {
+        printf("COMANDO curl_JOKEY1_SET_INIBIZIONE_OFF\r\n");
+        send_curl_request(JOKEY2,curl_JOKEY2_SET_INIBIZIONE_OFF);
+    }
+
+
+    //*******************************SPRINKLER*********************************************//
+
+    if(strcmp(messagePayload,REMOTE_START_SP1) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER1_SET_START_ON\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER1_SET_START_ON);
         //line_rele_inib_jk_status = true;
     }
 
-    else if(strcmp(messagePayload,REMOTE_INIB_JK_OFF) == 0 )
+    else if(strcmp(messagePayload,REMOTE_STOP_SP1) == 0 )
     {
-        printf("COMANDO curl_JOKEY_SET_INIBIZIONE_OFF\r\n");
-        send_curl_request(JOKEY,curl_JOKEY_SET_INIBIZIONE_OFF);
+        printf("COMANDO curl_SPRINKLER1_SET_START_OFF\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER1_SET_START_OFF);
         //line_rele_inib_jk_status = false;
     }
-    //************************************************************************************************//
+
+    if(strcmp(messagePayload,REMOTE_START_SP2) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER2_SET_START_ON\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER2_SET_START_ON);
+        //line_rele_inib_jk_status = true;
+    }
+
+    else if(strcmp(messagePayload,REMOTE_STOP_SP2) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER2_SET_START_OFF\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER2_SET_START_OFF);
+        //line_rele_inib_jk_status = false;
+    }
+
+    if(strcmp(messagePayload,REMOTE_START_SP3) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER3_SET_START_ON\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER3_SET_START_ON);
+        //line_rele_inib_jk_status = true;
+    }
+
+    else if(strcmp(messagePayload,REMOTE_STOP_SP3) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER3_SET_START_OFF\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER3_SET_START_OFF);
+        //line_rele_inib_jk_status = false;
+    }
+
+    if(strcmp(messagePayload,REMOTE_START_SP4) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER4_SET_START_ON\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER4_SET_START_ON);
+        //line_rele_inib_jk_status = true;
+    }
+
+    else if(strcmp(messagePayload,REMOTE_STOP_SP4) == 0 )
+    {
+        printf("COMANDO curl_SPRINKLER4_SET_START_OFF\r\n");
+        send_curl_request(SPRINKLER,curl_SPRINKLER4_SET_START_OFF);
+        //line_rele_inib_jk_status = false;
+    }
+
 
 
     MQTTAsync_freeMessage(&message);
@@ -582,6 +1091,11 @@ void connlost(void *context, char *cause)
     ss << "\t" << "Connection lost";
     pLogger->error(ss);
 
+    if(start_remote_test == true)
+    {
+        reset_settimanale();
+    }
+
     sleep(5);
 
     mqtt_connection();
@@ -595,7 +1109,7 @@ void onSend(void* context, MQTTAsync_successData* response)
 {
     printf("CLIENT Message with token value %d delivery confirmed\n", response->token);
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-    gpio_write(USER_LED, USER_LED_OFFSET, 0);
+    //gpio_write(USER_LED, USER_LED_OFFSET, 0);
 
 }
 void onConnectFailure(void* context, MQTTAsync_failureData* response)
@@ -612,7 +1126,6 @@ void onConnectFailure(void* context, MQTTAsync_failureData* response)
     mqtt_connection();
 
 }
-
 
 void onConnect(void* context, MQTTAsync_successData* response)
 {
@@ -656,11 +1169,16 @@ bool mqtt_connection(void)
     struct timeval tp;
     gettimeofday(&tp, NULL);
 
+
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
     json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600}};
 
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
+
+    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
+
+    printf("JWT [%s]\r\n",token_jwt.c_str());
 
     //***********************************************************************************//
 
@@ -671,7 +1189,15 @@ bool mqtt_connection(void)
 
     int rc;
     rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to create connect, return code %d\r\n", rc);
+    }
     rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to setcallback connect, return code %d\r\n", rc);
+    }
 
     conn_opts.keepAliveInterval = 20;
     conn_opts.cleansession = 1;
@@ -686,8 +1212,6 @@ bool mqtt_connection(void)
     if ((rc = MQTTAsync_connect(client, &conn_opts)) != MQTTASYNC_SUCCESS)
     {
         printf("Failed to start connect, return code %d\r\n", rc);
-
-
         std::ostringstream ss;
         ss << endl;
         ss << "\t" << "Failed to start connect, return code %d" << rc << endl;
@@ -697,57 +1221,69 @@ bool mqtt_connection(void)
         return false;
     }
 
-
     return true ;
 
 }
 
 
 //****************************************************************************************//
-#define FW_VERSION "FW VER 1.0.0 " __DATE__ " " __TIME__
-
+#define FW_VERSION "FW VER 1.0.1 " __DATE__ " " __TIME__
 
 //************************** TIMER ********************************//
 
 class usertimer : public CppTimer {
 
     void timerEvent() {
-        int value = gpio_read(USER_PUSH_BUTTON, OFFSET_USER_PUSH_BUTTON);
+        int value = gpio_read(USER_PUSH_BUTTON_CH1, OFFSET_USER_PUSH_BUTTON_CH1);
         if(value == 1)
         {
             //printf("Button not pressed! \r\n");
+            button_validate_state = false;
         }
         else if(value == 0)
         {
             //printf("Button pressed! \r\n");
+            button_validate_state = true;
         }
         else
         {
-            //printf("Button read error! \r\n");
+            printf("Button read error! \r\n");
         }
 
-        //fflush(stdout);
+        fflush(stdout);
     }
 };
 
-//************************** MAIN ********************************//
 
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
+//************************** MAIN ********************************//
 
 int main(int argc, char* argv[])
 {
 
-    printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
 
+    printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
 
     pLogger = Logger::getInstance();
 
-    gpio_write(RELE4_ALIM_NVR, RELE4_ALIM_NVR_OFFSET, 0);
-    gpio_write(RELE1_LUCE_ROSSA, RELE1_LUCE_ROSSA_OFFSET, 0);
-    gpio_write(RELE2_LUCE_VERDE, RELE2_LUCE_VERDE_OFFSET, 0);
-    gpio_write(RELE3_LUCI_LAMPEGGIANTE, RELE3_LUCI_LAMPEGGIANTE_OFFSET, 0);
+    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
+    gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
     gpio_write(USER_LED, USER_LED_OFFSET, 0);
-
 
     mqtt_connection();
 
@@ -784,15 +1320,18 @@ int main(int argc, char* argv[])
     ss << "\t" << "Start JGuardian 2p0 " << FW_VERSION;
     pLogger->info(ss);
 
-    //******************************MOTOPOMPA************************//
 
-    std::string header_string_MP;
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+
 
     curl_global_init(CURL_GLOBAL_DEFAULT);
 
-
     //******************************ELETTROPOMPA1************************//
-
 
     std::string header_string_modbus_EP1;
 
@@ -892,9 +1431,7 @@ int main(int argc, char* argv[])
         curl_easy_setopt(curl_EP1_SET_EVAUX_OFF, CURLOPT_POSTFIELDS, SET_RELE5_OFF);
     }
 
-
     //******************************ELETTROPOMPA2************************//
-
 
     std::string header_string_modbus_EP2;
 
@@ -995,471 +1532,820 @@ int main(int argc, char* argv[])
     }
 
 
-    //******************************JOKEY************************//
+    //******************************MOTOPOMPA1************************//
 
-    std::string header_string_JOKEY;
+    std::string header_string_modbus_MP1;
 
-    curl_JOKEY_GET_RELE_STATUS = curl_easy_init();
-    if (curl_JOKEY_GET_RELE_STATUS) {
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK);
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+    curl_MP1_GET_MODBUS = curl_easy_init();
+    if (curl_MP1_GET_MODBUS) {
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_URL, CURL_GETURI_MODBUS_MP1);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
 
 
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_JOKEY);
-        curl_easy_setopt(curl_JOKEY_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_JOKEY);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_WRITEDATA, &response_string_modbus_MP1);
+        curl_easy_setopt(curl_MP1_GET_MODBUS, CURLOPT_HEADERDATA, &header_string_modbus_MP1);
     }
 
-    curl_JOKEY_RESET_GPIO = curl_easy_init();
-    if (curl_JOKEY_RESET_GPIO) {
-        curl_easy_setopt(curl_JOKEY_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK);
-        curl_easy_setopt(curl_JOKEY_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
+    std::string header_string_MP1;
+
+    curl_MP1_GET_RELE_STATUS = curl_easy_init();
+    if (curl_MP1_GET_RELE_STATUS) {
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_MP1);
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+
+
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_rele_MP1);
+        curl_easy_setopt(curl_MP1_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_MP1);
     }
 
-    curl_JOKEY_SET_START_ON = curl_easy_init();
-    if (curl_JOKEY_SET_START_ON) {
-        curl_easy_setopt(curl_JOKEY_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK);
-        curl_easy_setopt(curl_JOKEY_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
+    curl_MP1_RESET_GPIO = curl_easy_init();
+    if (curl_MP1_RESET_GPIO) {
+        curl_easy_setopt(curl_MP1_RESET_GPIO, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
     }
 
-    curl_JOKEY_SET_START_OFF = curl_easy_init();
-    if (curl_JOKEY_SET_START_OFF) {
-        curl_easy_setopt(curl_JOKEY_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK);
-        curl_easy_setopt(curl_JOKEY_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
+    curl_MP1_SET_START_ON = curl_easy_init();
+    if (curl_MP1_SET_START_ON) {
+        curl_easy_setopt(curl_MP1_SET_START_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
     }
 
-    curl_JOKEY_SET_INIBIZIONE_ON = curl_easy_init();
-    if (curl_JOKEY_SET_INIBIZIONE_ON) {
-        curl_easy_setopt(curl_JOKEY_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK);
-        curl_easy_setopt(curl_JOKEY_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
+    curl_MP1_SET_START_OFF = curl_easy_init();
+    if (curl_MP1_SET_START_OFF) {
+        curl_easy_setopt(curl_MP1_SET_START_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
     }
 
-    curl_JOKEY_SET_INIBIZIONE_OFF = curl_easy_init();
-    if (curl_JOKEY_SET_INIBIZIONE_OFF) {
-        curl_easy_setopt(curl_JOKEY_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK);
-        curl_easy_setopt(curl_JOKEY_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
+    curl_MP1_SET_INIBIZIONE_ON = curl_easy_init();
+    if (curl_MP1_SET_INIBIZIONE_ON) {
+        curl_easy_setopt(curl_MP1_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
+    }
+
+    curl_MP1_SET_INIBIZIONE_OFF = curl_easy_init();
+    if (curl_MP1_SET_INIBIZIONE_OFF) {
+        curl_easy_setopt(curl_MP1_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
+    }
+
+    curl_MP1_SET_STOP_ON = curl_easy_init();
+    if (curl_MP1_SET_STOP_ON) {
+        curl_easy_setopt(curl_MP1_SET_STOP_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_STOP_ON, CURLOPT_POSTFIELDS, SET_RELE3_ON);
+    }
+
+    curl_MP1_SET_STOP_OFF = curl_easy_init();
+    if (curl_MP1_SET_STOP_OFF) {
+        curl_easy_setopt(curl_MP1_SET_STOP_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_STOP_OFF, CURLOPT_POSTFIELDS, SET_RELE3_OFF);
+    }
+
+    curl_MP1_SET_RESET_ON = curl_easy_init();
+    if (curl_MP1_SET_RESET_ON) {
+        curl_easy_setopt(curl_MP1_SET_RESET_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_RESET_ON, CURLOPT_POSTFIELDS, SET_RELE4_ON);
+    }
+
+    curl_MP1_SET_RESET_OFF = curl_easy_init();
+    if (curl_MP1_SET_RESET_OFF) {
+        curl_easy_setopt(curl_MP1_SET_RESET_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_RESET_OFF, CURLOPT_POSTFIELDS, SET_RELE4_OFF);
+    }
+
+    curl_MP1_SET_EVAUX_ON = curl_easy_init();
+    if (curl_MP1_SET_EVAUX_ON) {
+        curl_easy_setopt(curl_MP1_SET_EVAUX_ON, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_EVAUX_ON, CURLOPT_POSTFIELDS, SET_RELE5_ON);
+    }
+
+    curl_MP1_SET_EVAUX_OFF = curl_easy_init();
+    if (curl_MP1_SET_EVAUX_OFF) {
+        curl_easy_setopt(curl_MP1_SET_EVAUX_OFF, CURLOPT_URL, CURL_SETURI_MP1);
+        curl_easy_setopt(curl_MP1_SET_EVAUX_OFF, CURLOPT_POSTFIELDS, SET_RELE5_OFF);
+    }
+
+    //******************************MOTOPOMPA2************************//
+
+
+    std::string header_string_modbus_MP2;
+
+    curl_MP2_GET_MODBUS = curl_easy_init();
+    if (curl_MP2_GET_MODBUS) {
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_URL, CURL_GETURI_MODBUS_MP2);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+
+
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_WRITEDATA, &response_string_modbus_MP2);
+        curl_easy_setopt(curl_MP2_GET_MODBUS, CURLOPT_HEADERDATA, &header_string_modbus_MP2);
+    }
+
+    std::string header_string_MP2;
+
+    curl_MP2_GET_RELE_STATUS = curl_easy_init();
+    if (curl_MP2_GET_RELE_STATUS) {
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_MP2);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+
+
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_rele_MP2);
+        curl_easy_setopt(curl_MP2_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_MP2);
+    }
+
+    curl_MP2_RESET_GPIO = curl_easy_init();
+    if (curl_MP2_RESET_GPIO) {
+        curl_easy_setopt(curl_MP2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
+    }
+
+    curl_MP2_SET_START_ON = curl_easy_init();
+    if (curl_MP2_SET_START_ON) {
+        curl_easy_setopt(curl_MP2_SET_START_ON, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
+    }
+
+    curl_MP2_SET_START_OFF = curl_easy_init();
+    if (curl_MP2_SET_START_OFF) {
+        curl_easy_setopt(curl_MP2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
+    }
+
+    curl_MP2_SET_INIBIZIONE_ON = curl_easy_init();
+    if (curl_MP2_SET_INIBIZIONE_ON) {
+        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
+    }
+
+    curl_MP2_SET_INIBIZIONE_OFF = curl_easy_init();
+    if (curl_MP2_SET_INIBIZIONE_OFF) {
+        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
+    }
+
+    curl_MP2_SET_STOP_ON = curl_easy_init();
+    if (curl_MP2_SET_STOP_ON) {
+        curl_easy_setopt(curl_MP2_SET_STOP_ON, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_STOP_ON, CURLOPT_POSTFIELDS, SET_RELE3_ON);
+    }
+
+    curl_MP2_SET_STOP_OFF = curl_easy_init();
+    if (curl_MP2_SET_STOP_OFF) {
+        curl_easy_setopt(curl_MP2_SET_STOP_OFF, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_STOP_OFF, CURLOPT_POSTFIELDS, SET_RELE3_OFF);
+    }
+
+    curl_MP2_SET_RESET_ON = curl_easy_init();
+    if (curl_MP2_SET_RESET_ON) {
+        curl_easy_setopt(curl_MP2_SET_RESET_ON, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_RESET_ON, CURLOPT_POSTFIELDS, SET_RELE4_ON);
+    }
+
+    curl_MP2_SET_RESET_OFF = curl_easy_init();
+    if (curl_MP2_SET_RESET_OFF) {
+        curl_easy_setopt(curl_MP2_SET_RESET_OFF, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_RESET_OFF, CURLOPT_POSTFIELDS, SET_RELE4_OFF);
+    }
+
+    curl_MP2_SET_EVAUX_ON = curl_easy_init();
+    if (curl_MP2_SET_EVAUX_ON) {
+        curl_easy_setopt(curl_MP2_SET_EVAUX_ON, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_EVAUX_ON, CURLOPT_POSTFIELDS, SET_RELE5_ON);
+    }
+
+    curl_MP2_SET_EVAUX_OFF = curl_easy_init();
+    if (curl_MP2_SET_EVAUX_OFF) {
+        curl_easy_setopt(curl_MP2_SET_EVAUX_OFF, CURLOPT_URL, CURL_SETURI_MP2);
+        curl_easy_setopt(curl_MP2_SET_EVAUX_OFF, CURLOPT_POSTFIELDS, SET_RELE5_OFF);
+    }
+
+    //******************************JOKEY1************************//
+
+    std::string header_string_JOKEY1;
+
+    curl_JOKEY1_GET_RELE_STATUS = curl_easy_init();
+    if (curl_JOKEY1_GET_RELE_STATUS) {
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK1);
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+
+
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_JOKEY1);
+        curl_easy_setopt(curl_JOKEY1_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_JOKEY1);
+    }
+
+    curl_JOKEY1_RESET_GPIO = curl_easy_init();
+    if (curl_JOKEY1_RESET_GPIO) {
+        curl_easy_setopt(curl_JOKEY1_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY1_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
+    }
+
+    curl_JOKEY1_SET_START_ON = curl_easy_init();
+    if (curl_JOKEY1_SET_START_ON) {
+        curl_easy_setopt(curl_JOKEY1_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY1_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
+    }
+
+    curl_JOKEY1_SET_START_OFF = curl_easy_init();
+    if (curl_JOKEY1_SET_START_OFF) {
+        curl_easy_setopt(curl_JOKEY1_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY1_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
+    }
+
+    curl_JOKEY1_SET_INIBIZIONE_ON = curl_easy_init();
+    if (curl_JOKEY1_SET_INIBIZIONE_ON) {
+        curl_easy_setopt(curl_JOKEY1_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY1_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
+    }
+
+    curl_JOKEY1_SET_INIBIZIONE_OFF = curl_easy_init();
+    if (curl_JOKEY1_SET_INIBIZIONE_OFF) {
+        curl_easy_setopt(curl_JOKEY1_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK1);
+        curl_easy_setopt(curl_JOKEY1_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
     }
 
 
+    //******************************JOKEY1************************//
+
+    std::string header_string_JOKEY2;
+
+    curl_JOKEY2_GET_RELE_STATUS = curl_easy_init();
+    if (curl_JOKEY2_GET_RELE_STATUS) {
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_JK2);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+
+
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_JOKEY2);
+        curl_easy_setopt(curl_JOKEY2_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_JOKEY2);
+    }
+
+    curl_JOKEY2_RESET_GPIO = curl_easy_init();
+    if (curl_JOKEY2_RESET_GPIO) {
+        curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_URL, CURL_SETURI_JK2);
+        curl_easy_setopt(curl_JOKEY2_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
+    }
+
+    curl_JOKEY2_SET_START_ON = curl_easy_init();
+    if (curl_JOKEY2_SET_START_ON) {
+        curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_URL, CURL_SETURI_JK2);
+        curl_easy_setopt(curl_JOKEY2_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
+    }
+
+    curl_JOKEY2_SET_START_OFF = curl_easy_init();
+    if (curl_JOKEY2_SET_START_OFF) {
+        curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_JK2);
+        curl_easy_setopt(curl_JOKEY2_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
+    }
+
+    curl_JOKEY2_SET_INIBIZIONE_ON = curl_easy_init();
+    if (curl_JOKEY2_SET_INIBIZIONE_ON) {
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_URL, CURL_SETURI_JK2);
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
+    }
+
+    curl_JOKEY2_SET_INIBIZIONE_OFF = curl_easy_init();
+    if (curl_JOKEY2_SET_INIBIZIONE_OFF) {
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_URL, CURL_SETURI_JK2);
+        curl_easy_setopt(curl_JOKEY2_SET_INIBIZIONE_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
+    }
+
+
+
+    //***********************************SPRINKLER************************************//
+
+
+    std::string header_string_SPRINKLER;
+
+    curl_SPRINKLER_GET_RELE_STATUS = curl_easy_init();
+    if (curl_SPRINKLER_GET_RELE_STATUS) {
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_URL, CURL_GETURI_RELE_SP1);
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_NOPROGRESS, 1L);
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_MAXREDIRS, 50L);
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_TCP_KEEPALIVE, 1L);
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_TIMEOUT_MS, TIMEOUT_RESPONSE_HUB);
+
+
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_WRITEFUNCTION, writeFunction);
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_WRITEDATA, &response_string_SPRINKLER);
+        curl_easy_setopt(curl_SPRINKLER_GET_RELE_STATUS, CURLOPT_HEADERDATA, &header_string_SPRINKLER);
+    }
+
+    curl_SPRINKLER_RESET_GPIO = curl_easy_init();
+    if (curl_SPRINKLER_RESET_GPIO) {
+        curl_easy_setopt(curl_SPRINKLER_RESET_GPIO, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER_RESET_GPIO, CURLOPT_POSTFIELDS, RESET_GPIO);
+    }
+
+
+
+    curl_SPRINKLER1_SET_START_ON = curl_easy_init();
+    if (curl_SPRINKLER1_SET_START_ON) {
+        curl_easy_setopt(curl_SPRINKLER1_SET_START_ON, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER1_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE1_ON);
+    }
+
+    curl_SPRINKLER1_SET_START_OFF = curl_easy_init();
+    if (curl_SPRINKLER1_SET_START_OFF) {
+        curl_easy_setopt(curl_SPRINKLER1_SET_START_OFF, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER1_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE1_OFF);
+    }
+
+
+
+
+    curl_SPRINKLER2_SET_START_ON = curl_easy_init();
+    if (curl_SPRINKLER2_SET_START_ON) {
+        curl_easy_setopt(curl_SPRINKLER2_SET_START_ON, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER2_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE2_ON);
+    }
+
+    curl_SPRINKLER2_SET_START_OFF = curl_easy_init();
+    if (curl_SPRINKLER2_SET_START_OFF) {
+        curl_easy_setopt(curl_SPRINKLER2_SET_START_OFF, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER2_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE2_OFF);
+    }
+
+
+
+
+    curl_SPRINKLER3_SET_START_ON = curl_easy_init();
+    if (curl_SPRINKLER3_SET_START_ON) {
+        curl_easy_setopt(curl_SPRINKLER3_SET_START_ON, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER3_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE3_ON);
+    }
+
+    curl_SPRINKLER3_SET_START_OFF = curl_easy_init();
+    if (curl_SPRINKLER3_SET_START_OFF) {
+        curl_easy_setopt(curl_SPRINKLER3_SET_START_OFF, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER3_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE3_OFF);
+    }
+
+
+
+
+
+    curl_SPRINKLER4_SET_START_ON = curl_easy_init();
+    if (curl_SPRINKLER4_SET_START_ON) {
+        curl_easy_setopt(curl_SPRINKLER4_SET_START_ON, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER4_SET_START_ON, CURLOPT_POSTFIELDS, SET_RELE4_ON);
+    }
+
+    curl_SPRINKLER4_SET_START_OFF = curl_easy_init();
+    if (curl_SPRINKLER4_SET_START_OFF) {
+        curl_easy_setopt(curl_SPRINKLER4_SET_START_OFF, CURLOPT_URL, CURL_SETURI_SP1);
+        curl_easy_setopt(curl_SPRINKLER4_SET_START_OFF, CURLOPT_POSTFIELDS, SET_RELE4_OFF);
+    }
+
+
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
 
     //********************** RESET RELE ***************************//
+
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
-    send_curl_request(JOKEY,curl_JOKEY_RESET_GPIO);
+    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
 
     sleep(3);
 
     //*************************************************************//
 
-    char message_to_send[4000];// = (char*)malloc(sizeof(char) * payload_size);
+    char message_to_send[10000];// = (char*)malloc(sizeof(char) * payload_size);
 
     //	//****************************************************************//
+
+
+
+    std::cout << "START CONTROL LOOP" << std::endl;
 
     while(1)
     {
 
-        //if(pid_vpn > 0)
-        //{
+        try {
+
+            //get_teltonika_status();
             grab_network_interface();
-        //}
+            send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
+            send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
+            send_curl_request(ELETTROPOMPA2_MB,curl_EP2_GET_MODBUS);
+            send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_GET_RELE_STATUS);
+            send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
 
+            //*********************************************************//
 
+            //**************************************************************//
+            //*************************** EP1 *******************************//
+            //**************************************************************//
+            int index_reg1 = 0;
+            uint16_t tab_reg_ep1_16[6] = {0};
+            int elettropompa1_reg0[16] = {0};
+            int elettropompa1_reg1[16] = {0};
+            int elettropompa1_reg2 = 0;
+            int elettropompa1_reg3 = 0;
+            int16_t elettropompa1_reg4 = 0;
+            int16_t elettropompa1_reg5_1 = 0;
+            int16_t elettropompa1_reg5_2 = 0;
 
-
-        send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
-        send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
-        send_curl_request(ELETTROPOMPA2_MB,curl_EP2_GET_MODBUS);
-        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_GET_RELE_STATUS);
-        send_curl_request(JOKEY,curl_JOKEY_GET_RELE_STATUS);
-
-        //*********************************************************//
-
-        //**************************************************************//
-        //*************************** EP1 *******************************//
-        //**************************************************************//
-        int index_reg = 0;
-        uint16_t tab_reg_ep1_16[6] = {0};
-        int elettropompa1_reg0[16] = {0};
-        int elettropompa1_reg1[16] = {0};
-        int elettropompa1_reg2 = 0;
-        int elettropompa1_reg3 = 0;
-        int16_t elettropompa1_reg4 = 0;
-        int16_t elettropompa1_reg5_1 = 0;
-        int16_t elettropompa1_reg5_2 = 0;
-
-        std::vector<std::string> array_ep1 = split(response_string_modbus_EP1,';');
-        if(array_ep1.size() > 1)
-        {
-            for(std::string var : array_ep1)
+            std::vector<std::string> array_ep1 = split(response_string_modbus_EP1,';');
+            if(array_ep1.size() > 1)
             {
-                if(!var.empty())
+                for(std::string var : array_ep1)
                 {
-                    tab_reg_ep1_16[index_reg] = std::stoul(var,nullptr,0);
-                    index_reg++;
+                    if(!var.empty())
+                    {
+                        tab_reg_ep1_16[index_reg1] = std::stoul(var,nullptr,0);
+                        index_reg1++;
+                    }
                 }
-            }
 
-            //**************** grub registri EP **********************//
-            for(int ind = 0; ind < 16; ind++)
-            {
-                elettropompa1_reg0[ind] = (int)(0x01 & (tab_reg_ep1_16[0] >> ind));
-                elettropompa1_reg1[ind] = (int)(0x01 & (tab_reg_ep1_16[1] >> ind));
-            }
-            elettropompa1_reg2 = tab_reg_ep1_16[2];
-            elettropompa1_reg3 = tab_reg_ep1_16[3];
-            elettropompa1_reg4 = tab_reg_ep1_16[4];
-            elettropompa1_reg5_1 = (int16_t)(tab_reg_ep1_16[5] >> 8);
-            elettropompa1_reg5_2 = (int16_t)tab_reg_ep1_16[5];
-
-        }
-
-        std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
-
-        if(array_ep1_rele.size() == 6)
-        {
-            line_rele_start_ep1_status = std::stoul(array_ep1_rele[0],nullptr,0);
-            line_rele_inib_ep1_status = std::stoul(array_ep1_rele[1],nullptr,0);
-            line_rele_stop_ep1_status = std::stoul(array_ep1_rele[2],nullptr,0);
-            line_rele_reset_ep1_status = std::stoul(array_ep1_rele[3],nullptr,0);
-            line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
-
-        }
-
-        //**************************************************************//
-        //*************************** EP2 *******************************//
-        //**************************************************************//
-        index_reg = 0;
-        uint16_t tab_reg_ep2_16[6] = {0};
-        int elettropompa2_reg0[16] = {0};
-        int elettropompa2_reg1[16] = {0};
-        int elettropompa2_reg2 = 0;
-        int elettropompa2_reg3 = 0;
-        int16_t elettropompa2_reg4 = 0;
-        int16_t elettropompa2_reg5_1 = 0;
-        int16_t elettropompa2_reg5_2 = 0;
-
-        std::vector<std::string> array_ep2 = split(response_string_modbus_EP2,';');
-        if(array_ep2.size() > 1)
-        {
-            for(std::string var : array_ep2)
-            {
-                if(!var.empty())
+                //**************** grub registri EP **********************//
+                for(int ind = 0; ind < 16; ind++)
                 {
-                    tab_reg_ep2_16[index_reg] = std::stoul(var,nullptr,0);
-                    index_reg++;
+                    elettropompa1_reg0[ind] = (int)(0x01 & (tab_reg_ep1_16[0] >> ind));
+                    elettropompa1_reg1[ind] = (int)(0x01 & (tab_reg_ep1_16[1] >> ind));
                 }
+                elettropompa1_reg2 = tab_reg_ep1_16[2];
+                elettropompa1_reg3 = tab_reg_ep1_16[3];
+                elettropompa1_reg4 = tab_reg_ep1_16[4];
+                elettropompa1_reg5_1 = (int16_t)(tab_reg_ep1_16[5] >> 8);
+                elettropompa1_reg5_2 = (int16_t)tab_reg_ep1_16[5];
+
             }
 
-            //**************** grub registri EP **********************//
-            for(int ind = 0; ind < 16; ind++)
+            std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
+            //printf("%s\r\n",response_string_rele_EP1.c_str());
+
+            if(array_ep1_rele.size() == 6)
             {
-                elettropompa2_reg0[ind] = (int)(0x01 & (tab_reg_ep2_16[0] >> ind));
-                elettropompa2_reg1[ind] = (int)(0x01 & (tab_reg_ep2_16[1] >> ind));
+                line_rele_start_ep1_status = std::stoul(array_ep1_rele[0],nullptr,0);
+                line_rele_inib_ep1_status = std::stoul(array_ep1_rele[1],nullptr,0);
+                line_rele_stop_ep1_status = std::stoul(array_ep1_rele[2],nullptr,0);
+                line_rele_reset_ep1_status = std::stoul(array_ep1_rele[3],nullptr,0);
+                line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
+
             }
-            elettropompa2_reg2 = tab_reg_ep2_16[2];
-            elettropompa2_reg3 = tab_reg_ep2_16[3];
-            elettropompa2_reg4 = tab_reg_ep2_16[4];
-            elettropompa2_reg5_1 = (int16_t)(tab_reg_ep2_16[5] >> 8);
-            elettropompa2_reg5_2 = (int16_t)tab_reg_ep2_16[5];
-        }
 
-        std::vector<std::string> array_ep2_rele = split(response_string_rele_EP2,',');
+            //**************************************************************//
+            //*************************** EP2 *******************************//
+            //**************************************************************//
+            int index_reg2 = 0;
+            uint16_t tab_reg_ep2_16[6] = {0};
+            int elettropompa2_reg0[16] = {0};
+            int elettropompa2_reg1[16] = {0};
+            int elettropompa2_reg2 = 0;
+            int elettropompa2_reg3 = 0;
+            int16_t elettropompa2_reg4 = 0;
+            int16_t elettropompa2_reg5_1 = 0;
+            int16_t elettropompa2_reg5_2 = 0;
 
-        if(array_ep2_rele.size() == 6)
+            std::vector<std::string> array_ep2 = split(response_string_modbus_EP2,';');
+            if(array_ep2.size() > 1)
+            {
+                for(std::string var : array_ep2)
+                {
+                    if(!var.empty())
+                    {
+                        tab_reg_ep2_16[index_reg2] = std::stoul(var,nullptr,0);
+                        index_reg2++;
+                    }
+                }
+
+                //**************** grub registri EP **********************//
+                for(int ind = 0; ind < 16; ind++)
+                {
+                    elettropompa2_reg0[ind] = (int)(0x01 & (tab_reg_ep2_16[0] >> ind));
+                    elettropompa2_reg1[ind] = (int)(0x01 & (tab_reg_ep2_16[1] >> ind));
+                }
+                elettropompa2_reg2 = tab_reg_ep2_16[2];
+                elettropompa2_reg3 = tab_reg_ep2_16[3];
+                elettropompa2_reg4 = tab_reg_ep2_16[4];
+                elettropompa2_reg5_1 = (int16_t)(tab_reg_ep2_16[5] >> 8);
+                elettropompa2_reg5_2 = (int16_t)tab_reg_ep2_16[5];
+
+            }
+
+            std::vector<std::string> array_ep2_rele = split(response_string_rele_EP2,',');
+            //printf("%s\r\n",response_string_rele_EP1.c_str());
+
+            if(array_ep2_rele.size() == 6)
+            {
+                line_rele_start_ep2_status = std::stoul(array_ep1_rele[0],nullptr,0);
+                line_rele_inib_ep2_status = std::stoul(array_ep1_rele[1],nullptr,0);
+                line_rele_stop_ep2_status = std::stoul(array_ep1_rele[2],nullptr,0);
+                line_rele_reset_ep2_status = std::stoul(array_ep1_rele[3],nullptr,0);
+                line_rele_evaux_ep2_status = std::stoul(array_ep1_rele[4],nullptr,0);
+
+            }
+
+            //**************************************************************//
+            //*************************** JK1 *******************************//
+            //**************************************************************//
+
+            std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
+            //printf("%s\r\n",response_string_JOKEY1.c_str());
+
+            if(array_jk1_rele.size() == 8)
+            {
+                line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
+                line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
+
+                //printf("JOKEY [%d][%d]\r\n",line_rele_start_jk1_status,line_rele_inib_jk1_status);
+
+            }
+
+
+            //************************************************************************************//
+
+            printf("\r\n ELETTRO_POMPA1 %s %s\r\n ELETTRO_POMPA2 %s %s\r\n JOKEY %s\r\n",
+                   response_string_modbus_EP1.c_str(),
+                   response_string_rele_EP1.c_str(),
+                   response_string_modbus_EP2.c_str(),
+                   response_string_rele_EP2.c_str(),
+                   response_string_JOKEY1.c_str()
+                   );
+
+
+            float sensore_pressione_volt_in = 0;
+            float sensore_livello_volt_in = 0;
+            float sensore_pressione_volt = 0;
+            float sensore_livello_volt = 0;
+            float sensore_pressione_current = 0;
+            float sensore_livello_current = 0;
+
+            sensore_pressione_volt_in = read_ADvalue_ch1((char*)"in_voltage2");
+            sensore_livello_volt_in = read_ADvalue_ch1((char*)"in_voltage6");
+
+            sensore_pressione_volt = sensore_pressione_volt_in * ((RP1 + RP2)/RP2);
+            sensore_livello_volt = sensore_livello_volt_in * ((RP1 + RP2)/RP2);
+
+            sensore_pressione_current = sensore_pressione_volt / RSHUNT;
+            sensore_livello_current = sensore_livello_volt / RSHUNT;
+
+            printf("ANALOG CHANNEL SPV[%f]SLV[%f] SPC[%f]SLC[%f] SP[%f]SL[%f]\r\n",
+                   sensore_pressione_volt,sensore_livello_volt,
+                   sensore_pressione_current,sensore_livello_current,
+                   sensore_pressione,sensore_livello);
+
+            MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
+
+            gettimeofday(&JGuardian_param_istance.tp, NULL);
+
+            json payload_msg;
+            payload_msg["rt"] = true;
+            payload_msg["u"] = DEVICE;
+            payload_msg["ts"] = JGuardian_param_istance.tp.tv_sec;
+            payload_msg["t"] = 30;
+            payload_msg["m"] = {
+
+
+                    //************** ELETTROPOMPA1 ***************//
+
+            {{"m", "_3_0_0"}, {"v", elettropompa1_reg0[0]}},
+            {{"m", "_3_0_1"}, {"v", elettropompa1_reg0[1]}},
+            {{"m", "_3_0_2"}, {"v", elettropompa1_reg0[2]}},
+            {{"m", "_3_0_3"}, {"v", elettropompa1_reg0[3]}},
+            {{"m", "_3_0_4"}, {"v", elettropompa1_reg0[4]}},
+            {{"m", "_3_0_5"}, {"v", elettropompa1_reg0[5]}},
+            {{"m", "_3_0_6"}, {"v", elettropompa1_reg0[6]}},
+            {{"m", "_3_0_7"}, {"v", elettropompa1_reg0[7]}},
+            {{"m", "_3_0_8"}, {"v", elettropompa1_reg0[8]}},
+            {{"m", "_3_0_9"}, {"v", elettropompa1_reg0[9]}},
+            {{"m", "_3_0_10"}, {"v", elettropompa1_reg0[10]}},
+            {{"m", "_3_0_11"}, {"v", elettropompa1_reg0[11]}},
+            {{"m", "_3_0_12"}, {"v", elettropompa1_reg0[12]}},
+            {{"m", "_3_0_13"}, {"v", elettropompa1_reg0[13]}},
+            {{"m", "_3_0_14"}, {"v", elettropompa1_reg0[14]}},
+            {{"m", "_3_0_15"}, {"v", elettropompa1_reg0[15]}},
+
+            {{"m", "_3_1_0"}, {"v", elettropompa1_reg1[0]}},
+            {{"m", "_3_1_1"}, {"v", elettropompa1_reg1[1]}},
+            {{"m", "_3_1_2"}, {"v", elettropompa1_reg1[2]}},
+            {{"m", "_3_1_3"}, {"v", elettropompa1_reg1[3]}},
+            {{"m", "_3_1_4"}, {"v", elettropompa1_reg1[4]}},
+            {{"m", "_3_1_5"}, {"v", elettropompa1_reg1[5]}},
+            {{"m", "_3_1_6"}, {"v", elettropompa1_reg1[6]}},
+            {{"m", "_3_1_7"}, {"v", elettropompa1_reg1[7]}},
+            {{"m", "_3_1_8"}, {"v", elettropompa1_reg1[8]}},
+            {{"m", "_3_1_9"}, {"v", elettropompa1_reg1[9]}},
+            {{"m", "_3_1_10"}, {"v", elettropompa1_reg1[10]}},
+            {{"m", "_3_1_11"}, {"v", elettropompa1_reg1[11]}},
+            {{"m", "_3_1_12"}, {"v", elettropompa1_reg1[12]}},
+            {{"m", "_3_1_13"}, {"v", elettropompa1_reg1[13]}},
+            {{"m", "_3_1_14"}, {"v", elettropompa1_reg1[14]}},
+            {{"m", "_3_1_15"}, {"v", elettropompa1_reg1[15]}},
+
+            {{"m", "_3_2"}, {"v", elettropompa1_reg2}},
+
+            {{"m", "_3_3"}, {"v", elettropompa1_reg3}},
+
+            {{"m", "_3_4"}, {"v", elettropompa1_reg4}},
+
+            {{"m", "_3_5_1"}, {"v", elettropompa1_reg5_1}},
+
+            {{"m", "_3_5_2"}, {"v", elettropompa1_reg5_2}},
+
+
+            //************** ELETTROPOMPA2 ***************//
+
+            {{"m", "_4_0_0"}, {"v", elettropompa2_reg0[0]}},
+            {{"m", "_4_0_1"}, {"v", elettropompa2_reg0[1]}},
+            {{"m", "_4_0_2"}, {"v", elettropompa2_reg0[2]}},
+            {{"m", "_4_0_3"}, {"v", elettropompa2_reg0[3]}},
+            {{"m", "_4_0_4"}, {"v", elettropompa2_reg0[4]}},
+            {{"m", "_4_0_5"}, {"v", elettropompa2_reg0[5]}},
+            {{"m", "_4_0_6"}, {"v", elettropompa2_reg0[6]}},
+            {{"m", "_4_0_7"}, {"v", elettropompa2_reg0[7]}},
+            {{"m", "_4_0_8"}, {"v", elettropompa2_reg0[8]}},
+            {{"m", "_4_0_9"}, {"v", elettropompa2_reg0[9]}},
+            {{"m", "_4_0_10"}, {"v", elettropompa2_reg0[10]}},
+            {{"m", "_4_0_11"}, {"v", elettropompa2_reg0[11]}},
+            {{"m", "_4_0_12"}, {"v", elettropompa2_reg0[12]}},
+            {{"m", "_4_0_13"}, {"v", elettropompa2_reg0[13]}},
+            {{"m", "_4_0_14"}, {"v", elettropompa2_reg0[14]}},
+            {{"m", "_4_0_15"}, {"v", elettropompa2_reg0[15]}},
+
+            {{"m", "_4_1_0"}, {"v", elettropompa2_reg1[0]}},
+            {{"m", "_4_1_1"}, {"v", elettropompa2_reg1[1]}},
+            {{"m", "_4_1_2"}, {"v", elettropompa2_reg1[2]}},
+            {{"m", "_4_1_3"}, {"v", elettropompa2_reg1[3]}},
+            {{"m", "_4_1_4"}, {"v", elettropompa2_reg1[4]}},
+            {{"m", "_4_1_5"}, {"v", elettropompa2_reg1[5]}},
+            {{"m", "_4_1_6"}, {"v", elettropompa2_reg1[6]}},
+            {{"m", "_4_1_7"}, {"v", elettropompa2_reg1[7]}},
+            {{"m", "_4_1_8"}, {"v", elettropompa2_reg1[8]}},
+            {{"m", "_4_1_9"}, {"v", elettropompa2_reg1[9]}},
+            {{"m", "_4_1_10"}, {"v", elettropompa2_reg1[10]}},
+            {{"m", "_4_1_11"}, {"v", elettropompa2_reg1[11]}},
+            {{"m", "_4_1_12"}, {"v", elettropompa2_reg1[12]}},
+            {{"m", "_4_1_13"}, {"v", elettropompa2_reg1[13]}},
+            {{"m", "_4_1_14"}, {"v", elettropompa2_reg1[14]}},
+            {{"m", "_4_1_15"}, {"v", elettropompa2_reg1[15]}},
+
+            {{"m", "_4_2"}, {"v", elettropompa2_reg2}},
+
+            {{"m", "_4_3"}, {"v", elettropompa2_reg3}},
+
+            {{"m", "_4_4"}, {"v", elettropompa2_reg4}},
+
+            {{"m", "_4_5_1"}, {"v", elettropompa2_reg5_1}},
+
+            {{"m", "_4_5_2"}, {"v", elettropompa2_reg5_2}},
+            //************************* STATO RELE ********************//
+
+            {{"m", RELE_CAMERA_STATO}, {"v", line_rele_camera_status}},
+            {{"m", RELE_LUCI_STATO}, {"v", line_rele_luci_status}},
+
+            {{"m", RELE_START_EP1_STATO}, {"v", line_rele_start_ep1_status}},
+            {{"m", RELE_INIB_EP1_STATO}, {"v", line_rele_inib_ep1_status}},
+            {{"m", RELE_STOP_EP1_STATO}, {"v", line_rele_stop_ep1_status}},
+            {{"m", RELE_RESET_EP1_STATO}, {"v", line_rele_reset_ep1_status}},
+            {{"m", RELE_EVAUX_EP1_STATO}, {"v", line_rele_evaux_ep1_status}},
+            {{"m", STATUS_EP1_STATO}, {"v", line_ep1_status}},
+
+            {{"m", RELE_START_EP2_STATO}, {"v", line_rele_start_ep2_status}},
+            {{"m", RELE_INIB_EP2_STATO}, {"v", line_rele_inib_ep2_status}},
+            {{"m", RELE_STOP_EP2_STATO}, {"v", line_rele_stop_ep2_status}},
+            {{"m", RELE_RESET_EP2_STATO}, {"v", line_rele_reset_ep2_status}},
+            {{"m", RELE_EVAUX_EP2_STATO}, {"v", line_rele_evaux_ep2_status}},
+            {{"m", STATUS_EP2_STATO}, {"v", line_ep2_status}},
+
+            {{"m", RELE_START_JK1_STATO}, {"v", line_rele_start_jk1_status}},
+            {{"m", RELE_INIB_JK1_STATO}, {"v", line_rele_inib_jk1_status}},
+            {{"m", STATUS_JK1_STATO}, {"v", line_jk1_status}},
+
+            {{"m", LAST_COMMAND_RECEIVED}, {"v", last_command_recv}},
+
+            {{"m", LIVELLO_PRESSIONE}, {"v", sensore_pressione}},
+            {{"m", LIVELLO_LIVELLO}, {"v", sensore_livello}},
+
+            {{"m", VPN_STATE}, {"v", vpn_state}},
+
+            {{"m", VPN_IP}, {"v", vpn_ip_tunnel}},
+
+            {{"m", RELE_LED_ROSSO}, {"v", line_rele_luce_rossa}},
+            {{"m", RELE_LED_VERDE}, {"v", line_rele_luce_verde}},
+
+            {{"m", BUTTON_VALIDATE_STATE}, {"v", button_validate_state}}
+
+        };
+
+        int payload_size = strlen(payload_msg.dump().c_str());
+        memset(message_to_send,0,4000);
+        memcpy(message_to_send,payload_msg.dump().c_str(),payload_size);
+        message_to_send[payload_size] = 0;
+
+        //printf("\r\n %s \r\n", message_to_send); // @suppress("Method cannot be resolved")
+
+        pubmsg.payload = (void*)message_to_send;//payload_char; // @suppress("Method cannot be resolved")
+        pubmsg.payloadlen = payload_size;
+        pubmsg.qos = QOS;
+        pubmsg.retained = 0;
+        deliveredtoken = 0;
+
+        if((MQTTAsync_isConnected(client) == 1)&&(start_remote_test == true))
         {
-            line_rele_start_ep2_status = std::stoul(array_ep2_rele[0],nullptr,0);
-            line_rele_inib_ep2_status = std::stoul(array_ep2_rele[1],nullptr,0);
-            line_rele_stop_ep2_status = std::stoul(array_ep2_rele[2],nullptr,0);
-            line_rele_reset_ep2_status = std::stoul(array_ep2_rele[3],nullptr,0);
-            line_rele_evaux_ep2_status = std::stoul(array_ep2_rele[4],nullptr,0);
+            int rc;
+            MQTTAsync_responseOptions opts = MQTTAsync_responseOptions_initializer;
+            opts.onSuccess = onSend;
+            opts.context = client;
 
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            gpio_write(USER_LED, USER_LED_OFFSET, 1);
+
+
+            if ((rc = MQTTAsync_sendMessage(client, TOPIC_RT, &pubmsg, &opts)) != MQTTASYNC_SUCCESS)
+            {
+                printf("Failed to start sendMessage, return code %d\n", rc);
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "Failed to start sendMessage, return code %d" << rc << endl;
+                pLogger->error(ss);
+            }
+
+            sleep(1);//0.5s
         }
-
-
-
-        //**************************************************************//
-        //*************************** JK *******************************//
-        //**************************************************************//
-
-        std::vector<std::string> array_jk_rele = split(response_string_JOKEY,',');
-
-        if(array_jk_rele.size() == 6)
+        else if((MQTTAsync_isConnected(client) == 1)&&(start_remote_test == false))
         {
-            line_rele_start_jk_status = std::stoul(array_jk_rele[0],nullptr,0);
-            line_rele_inib_jk_status = std::stoul(array_jk_rele[1],nullptr,0);
+            gpio_write(USER_LED, USER_LED_OFFSET, 1);
+
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            sleep(1);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            sleep(1);
         }
-
-
-
-
-        //************************************************************************************//
-
-        printf("\r\n ELETTRO_POMPA1 %s %s\r\n ELETTRO_POMPA2 %s %s\r\n JOKEY %s\r\n",
-               response_string_modbus_EP1.c_str(),
-               response_string_rele_EP1.c_str(),
-               response_string_modbus_EP2.c_str(),
-               response_string_rele_EP2.c_str(),
-               response_string_JOKEY.c_str()
-               );
-
-
-        int ad_value6_ch0=0;
-        int ad_value13_ch0=0;
-        int ad_value2_ch1=0;
-        int ad_value6_ch1=0;
-
-        read_ADvalue_row_ch0((char*)"in_voltage6_raw",&ad_value6_ch0);
-        read_ADvalue_row_ch0((char*)"in_voltage13_raw",&ad_value13_ch0);
-        read_ADvalue_row_ch1((char*)"in_voltage2_raw",&ad_value2_ch1);
-        read_ADvalue_row_ch1((char*)"in_voltage6_raw",&ad_value6_ch1);
-
-
-        sensore_pressione_b = (1000  * ad_value13_ch0) / SENSORE_PRESSIONE_A_2_20m;
-
-        sensore_pressione_a = ( 1000 * ad_value2_ch1 ) /SENSORE_PRESSIONE_B_16BAR;
-
-
-        printf("\r\n ANALOG CHANNEL [%d][%d][%d][%d]\r\n",ad_value13_ch0,ad_value2_ch1,sensore_pressione_a,sensore_pressione_b);
-
-        //        std::ostringstream ss;
-        //        ss << "\t" << "MOTO_POMPA MODBUS" << response_string_modbus_MP;
-        //        ss << "\t" << "MOTO_POMPA RELE" << response_string_rele_MP << endl;
-
-        //        ss << "\t" << "ELETTRO_POMPA MODBUS" << response_string_modbus_EP;
-        //        ss << "\t" << "ELETTRO_POMPA RELE" << response_string_rele_EP << endl;
-
-        //        ss << "\t" << "JOKEY RELE" << response_string_JOKEY << endl;
-
-        //        ss << "\t" << "SPRINKLER1 RELE" << response_string_SPRINKLER1 << endl;
-
-        //        pLogger->info(ss);
-
-        //****************************************************************************************************//
-
-        MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
-
-        gettimeofday(&JGuardian_param_istance.tp, NULL);
-
-        json payload_msg;
-        payload_msg["rt"] = true;
-        payload_msg["u"] = DEVICE;
-        payload_msg["ts"] = JGuardian_param_istance.tp.tv_sec;
-        payload_msg["t"] = 30;
-        payload_msg["m"] = {
-
-
-                //************** ELETTROPOMPA1 ***************//
-
-        {{"m", "_1_0_0"}, {"v", elettropompa1_reg0[0]}},
-        {{"m", "_1_0_1"}, {"v", elettropompa1_reg0[1]}},
-        {{"m", "_1_0_2"}, {"v", elettropompa1_reg0[2]}},
-        {{"m", "_1_0_3"}, {"v", elettropompa1_reg0[3]}},
-        {{"m", "_1_0_4"}, {"v", elettropompa1_reg0[4]}},
-        {{"m", "_1_0_5"}, {"v", elettropompa1_reg0[5]}},
-        {{"m", "_1_0_6"}, {"v", elettropompa1_reg0[6]}},
-        {{"m", "_1_0_7"}, {"v", elettropompa1_reg0[7]}},
-        {{"m", "_1_0_8"}, {"v", elettropompa1_reg0[8]}},
-        {{"m", "_1_0_9"}, {"v", elettropompa1_reg0[9]}},
-        {{"m", "_1_0_10"}, {"v", elettropompa1_reg0[10]}},
-        {{"m", "_1_0_11"}, {"v", elettropompa1_reg0[11]}},
-        {{"m", "_1_0_12"}, {"v", elettropompa1_reg0[12]}},
-        {{"m", "_1_0_13"}, {"v", elettropompa1_reg0[13]}},
-        {{"m", "_1_0_14"}, {"v", elettropompa1_reg0[14]}},
-        {{"m", "_1_0_15"}, {"v", elettropompa1_reg0[15]}},
-
-        {{"m", "_1_1_0"}, {"v", elettropompa1_reg1[0]}},
-        {{"m", "_1_1_1"}, {"v", elettropompa1_reg1[1]}},
-        {{"m", "_1_1_2"}, {"v", elettropompa1_reg1[2]}},
-        {{"m", "_1_1_3"}, {"v", elettropompa1_reg1[3]}},
-        {{"m", "_1_1_4"}, {"v", elettropompa1_reg1[4]}},
-        {{"m", "_1_1_5"}, {"v", elettropompa1_reg1[5]}},
-        {{"m", "_1_1_6"}, {"v", elettropompa1_reg1[6]}},
-        {{"m", "_1_1_7"}, {"v", elettropompa1_reg1[7]}},
-        {{"m", "_1_1_8"}, {"v", elettropompa1_reg1[8]}},
-        {{"m", "_1_1_9"}, {"v", elettropompa1_reg1[9]}},
-        {{"m", "_1_1_10"}, {"v", elettropompa1_reg1[10]}},
-        {{"m", "_1_1_11"}, {"v", elettropompa1_reg1[11]}},
-        {{"m", "_1_1_12"}, {"v", elettropompa1_reg1[12]}},
-        {{"m", "_1_1_13"}, {"v", elettropompa1_reg1[13]}},
-        {{"m", "_1_1_14"}, {"v", elettropompa1_reg1[14]}},
-        {{"m", "_1_1_15"}, {"v", elettropompa1_reg1[15]}},
-
-        {{"m", "_1_2"}, {"v", elettropompa1_reg2}},
-
-        {{"m", "_1_3"}, {"v", elettropompa1_reg3}},
-
-        {{"m", "_1_4"}, {"v", elettropompa1_reg4}},
-
-        {{"m", "_1_5_1"}, {"v", elettropompa1_reg5_1}},
-
-        {{"m", "_1_5_2"}, {"v", elettropompa1_reg5_2}},
-
-
-        //************** ELETTROPOMPA2 ***************//
-
-        {{"m", "_2_0_0"}, {"v", elettropompa2_reg0[0]}},
-        {{"m", "_2_0_1"}, {"v", elettropompa2_reg0[1]}},
-        {{"m", "_2_0_2"}, {"v", elettropompa2_reg0[2]}},
-        {{"m", "_2_0_3"}, {"v", elettropompa2_reg0[3]}},
-        {{"m", "_2_0_4"}, {"v", elettropompa2_reg0[4]}},
-        {{"m", "_2_0_5"}, {"v", elettropompa2_reg0[5]}},
-        {{"m", "_2_0_6"}, {"v", elettropompa2_reg0[6]}},
-        {{"m", "_2_0_7"}, {"v", elettropompa2_reg0[7]}},
-        {{"m", "_2_0_8"}, {"v", elettropompa2_reg0[8]}},
-        {{"m", "_2_0_9"}, {"v", elettropompa2_reg0[9]}},
-        {{"m", "_2_0_10"}, {"v", elettropompa2_reg0[10]}},
-        {{"m", "_2_0_11"}, {"v", elettropompa2_reg0[11]}},
-        {{"m", "_2_0_12"}, {"v", elettropompa2_reg0[12]}},
-        {{"m", "_2_0_13"}, {"v", elettropompa2_reg0[13]}},
-        {{"m", "_2_0_14"}, {"v", elettropompa2_reg0[14]}},
-        {{"m", "_2_0_15"}, {"v", elettropompa2_reg0[15]}},
-
-        {{"m", "_2_1_0"}, {"v", elettropompa2_reg1[0]}},
-        {{"m", "_2_1_1"}, {"v", elettropompa2_reg1[1]}},
-        {{"m", "_2_1_2"}, {"v", elettropompa2_reg1[2]}},
-        {{"m", "_2_1_3"}, {"v", elettropompa2_reg1[3]}},
-        {{"m", "_2_1_4"}, {"v", elettropompa2_reg1[4]}},
-        {{"m", "_2_1_5"}, {"v", elettropompa2_reg1[5]}},
-        {{"m", "_2_1_6"}, {"v", elettropompa2_reg1[6]}},
-        {{"m", "_2_1_7"}, {"v", elettropompa2_reg1[7]}},
-        {{"m", "_2_1_8"}, {"v", elettropompa2_reg1[8]}},
-        {{"m", "_2_1_9"}, {"v", elettropompa2_reg1[9]}},
-        {{"m", "_2_1_10"}, {"v", elettropompa2_reg1[10]}},
-        {{"m", "_2_1_11"}, {"v", elettropompa2_reg1[11]}},
-        {{"m", "_2_1_12"}, {"v", elettropompa2_reg1[12]}},
-        {{"m", "_2_1_13"}, {"v", elettropompa2_reg1[13]}},
-        {{"m", "_2_1_14"}, {"v", elettropompa2_reg1[14]}},
-        {{"m", "_2_1_15"}, {"v", elettropompa2_reg1[15]}},
-
-        {{"m", "_2_2"}, {"v", elettropompa2_reg2}},
-
-        {{"m", "_2_3"}, {"v", elettropompa2_reg3}},
-
-        {{"m", "_2_4"}, {"v", elettropompa2_reg4}},
-
-        {{"m", "_2_5_1"}, {"v", elettropompa2_reg5_1}},
-
-        {{"m", "_2_5_2"}, {"v", elettropompa2_reg5_2}},
-        //************************* STATO RELE ********************//
-
-        {{"m", RELE_CAMERA_STATO}, {"v", line_rele_camera_status}},
-        {{"m", RELE_LUCI_STATO}, {"v", line_rele_luci_status}},
-
-        {{"m", RELE_START_EP1_STATO}, {"v", line_rele_start_ep1_status}},
-        {{"m", RELE_INIB_EP1_STATO}, {"v", line_rele_inib_ep1_status}},
-        {{"m", RELE_STOP_EP1_STATO}, {"v", line_rele_stop_ep1_status}},
-        {{"m", RELE_RESET_EP1_STATO}, {"v", line_rele_reset_ep1_status}},
-        {{"m", RELE_EVAUX_EP1_STATO}, {"v", line_rele_evaux_ep1_status}},
-
-        {{"m", RELE_START_EP2_STATO}, {"v", line_rele_start_ep2_status}},
-        {{"m", RELE_INIB_EP2_STATO}, {"v", line_rele_inib_ep2_status}},
-        {{"m", RELE_STOP_EP2_STATO}, {"v", line_rele_stop_ep2_status}},
-        {{"m", RELE_RESET_EP2_STATO}, {"v", line_rele_reset_ep2_status}},
-        {{"m", RELE_EVAUX_EP2_STATO}, {"v", line_rele_evaux_ep2_status}},
-
-        {{"m", RELE_START_JK_STATO}, {"v", line_rele_start_jk_status}},
-        {{"m", RELE_INIB_JK_STATO}, {"v", line_rele_inib_jk_status}},
-
-
-        {{"m", LIVELLO_PRESSIONE1}, {"v", sensore_pressione_a}},
-        {{"m", LIVELLO_PRESSIONE2}, {"v", sensore_pressione_b}},
-
-
-        {{"m", VPN_STATE}, {"v", vpn_state}},
-
-        {{"m", VPN_IP}, {"v", vpn_ip_tunnel}}
-
-
-    };
-
-
-    int payload_size = strlen(payload_msg.dump().c_str());
-    memset(message_to_send,0,4000);
-    memcpy(message_to_send,payload_msg.dump().c_str(),payload_size);
-    message_to_send[payload_size] = 0;
-
-    //printf("\r\n %s \r\n", message_to_send); // @suppress("Method cannot be resolved")
-
-    pubmsg.payload = (void*)message_to_send;//payload_char; // @suppress("Method cannot be resolved")
-    pubmsg.payloadlen = payload_size;
-    pubmsg.qos = QOS;
-    pubmsg.retained = 0;
-    deliveredtoken = 0;
-
-    if((MQTTAsync_isConnected(client) == 1)&&(start_remote_test == true))
-    {
-        int rc;
-        MQTTAsync_responseOptions opts = MQTTAsync_responseOptions_initializer;
-        opts.onSuccess = onSend;
-        opts.context = client;
-
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        gpio_write(USER_LED, USER_LED_OFFSET, 1);
-
-
-        if ((rc = MQTTAsync_sendMessage(client, TOPIC_RT, &pubmsg, &opts)) != MQTTASYNC_SUCCESS)
+        else if(MQTTAsync_isConnected(client) == 0)
         {
-            printf("Failed to start sendMessage, return code %d\n", rc);
-            std::ostringstream ss;
-            ss << endl;
-            ss << "\t" << "Failed to start sendMessage, return code %d" << rc << endl;
-            pLogger->error(ss);
+            gpio_write(USER_LED, USER_LED_OFFSET, 0);
+
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
+            usleep(100);
+            gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
+            usleep(100);
         }
 
-        sleep(1);//0.5s
     }
-    else if((MQTTAsync_isConnected(client) == 1)&&(start_remote_test == false))
+
+    catch (const std::exception& e) // caught by reference to base
     {
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        sleep(1);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        sleep(1);
+        std::cout << " a standard exception was caught, with message: '"
+                  << e.what() << "'\n";
     }
-    else if(MQTTAsync_isConnected(client) == 0)
-    {
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
-        usleep(100);
-        gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
-        usleep(100);
-    }
-
-
-
 
 }
 
@@ -1471,7 +2357,111 @@ return false;
 
 
 
+//***********************************************************************************************************************//
+static size_t OnWriteData(void* buffer, size_t size, size_t nmemb, void* lpVoid)
+{
+    std::string* str = dynamic_cast<std::string*>((std::string *)lpVoid);
+    if( NULL == str || NULL == buffer )
+    {
+        return -1;
+    }
+    char* pData = (char*)buffer;
+    str->append(pData, size * nmemb);
+    return nmemb;
+}
 
+std::string get_teltonika_status(void)
+{
+
+    std::string strUrlLogin = "http://10.100.0.1/api/login";
+    std::string strResponseData = "";
+    std::string strResponseDataStatus = "";
+    CURL *pCurlHandleLogin = curl_easy_init();
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_CUSTOMREQUEST, "POST");
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_URL, strUrlLogin.c_str());
+
+    struct curl_slist *hs=NULL;
+    hs = curl_slist_append(hs, "Content-Type: application/json");
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_HTTPHEADER, hs);
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_POSTFIELDS, "{\"username\":\"admin\",\"password\":\"Fisitron319086!\"}");
+
+    // Set the user name and password
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_USERPWD, "admin:Fisitron319086!");
+    // Set the authentication method to the digest authentication
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+    // Set the callback function
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_WRITEFUNCTION, OnWriteData);
+    // Set the parameters of the callback function to get the returned information
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_WRITEDATA, &strResponseData);
+    // Timeout settings for receiving the data. If receiving data is not completed within 5 seconds, the application will exit directly
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_TIMEOUT, 5);
+    // Set the redirection times to avoid too many redirections
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_MAXREDIRS, 1);
+    // Connection timeout duration. If the duration is too short, the client application will be disconnected before the data request sent by the application reaches the device
+    curl_easy_setopt(pCurlHandleLogin, CURLOPT_CONNECTTIMEOUT, 5);
+
+
+    CURLcode nRet = curl_easy_perform(pCurlHandleLogin);
+    if (0 == nRet)
+    {
+        std::string json_str = strResponseData;
+        json payload = json::parse(json_str);
+        json j1 =  payload["data"];
+        json j2 =  j1["token"];
+
+        std::string token = j2.dump();
+
+        if(token.size()>2)
+        {
+            token.erase(0, 1);
+            token.pop_back();
+        }
+
+        sleep(1);
+
+        std::string strUrlStatus = "http://10.100.0.1/api/system/device/status";
+        //std::string strUrlStatus = "http://10.100.0.1/api/wireless/interfaces/status";
+
+        CURL *pCurlHandleStatus  = curl_easy_init();
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_CUSTOMREQUEST, "GET");
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_URL, strUrlStatus.c_str());
+
+        char auth[100] = {0};
+        sprintf(auth,"Authorization: Bearer %s",token.c_str());
+
+        struct curl_slist *hs=NULL;
+        hs = curl_slist_append(hs, "Content-Type: application/json");
+        hs = curl_slist_append(hs, auth);
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_HTTPHEADER, hs);
+
+        // Set the user name and password
+        //curl_easy_setopt(pCurlHandleStatus, CURLOPT_USERPWD, "admin:Fisitron319086!");
+        // Set the authentication method to the digest authentication
+        //curl_easy_setopt(pCurlHandleStatus, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+        // Set the callback function
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_WRITEFUNCTION, OnWriteData);
+        // Set the parameters of the callback function to get the returned information
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_WRITEDATA, &strResponseDataStatus);
+        // Timeout settings for receiving the data. If receiving data is not completed within 5 seconds, the application will exit directly
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_TIMEOUT, 5);
+        // Set the redirection times to avoid too many redirections
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_MAXREDIRS, 1);
+        // Connection timeout duration. If the duration is too short, the client application will be disconnected before the data request sent by the application reaches the device
+        curl_easy_setopt(pCurlHandleStatus, CURLOPT_CONNECTTIMEOUT, 5);
+
+
+        nRet = curl_easy_perform(pCurlHandleStatus);
+        if (0 == nRet)
+        {
+            cout << strResponseDataStatus;
+            //json status = json::parse(strResponseDataStatus);
+        }
+    }
+
+    return strResponseDataStatus;
+}
+
+//*****************************************************************************************************************************//
 
 
 int start_vpn(void)
@@ -1479,15 +2469,12 @@ int start_vpn(void)
     char* command = "openvpn";
     char* argument_list[] = {"openvpn", "fisitron.ovpn", NULL};
 
-
     printf("START VPN\r\n");//vpn_show_ip = true;
-
     printf("Creating another process using fork()...\n");
 
     pid_vpn = fork();
 
     if (pid_vpn == 0) {
-
         // Newly spawned child Process. This will be taken over by "ls -l"
         int status_code = execvp(command, argument_list);
 
@@ -1497,8 +2484,6 @@ int start_vpn(void)
             printf("Terminated Incorrectly\n");
             return 1;
         }
-
-
     }
     else {
         // Old Parent process. The C program will come here
@@ -1584,7 +2569,7 @@ int grab_network_interface(void)
                     netmask_human_readable_form = std::string(buffer);
                 }
 
-                std::cout << interface_name << ": IP address = " << ipaddress_human_readable_form << ", netmask = " << netmask_human_readable_form << std::endl;
+                //std::cout << interface_name << ": IP address = " << ipaddress_human_readable_form << ", netmask = " << netmask_human_readable_form << std::endl;
 
                 if (interface_name.find("tun") != std::string::npos) {
                     vpn_state = true;

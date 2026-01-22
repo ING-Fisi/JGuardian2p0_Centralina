@@ -6,11 +6,6 @@ DEFINES += LINUX
 
 CONFIG += c++17
 
-//**************************************
-
-
-
-///***********************************
 
 SOURCES += \
     Analog.cpp \
@@ -59,3 +54,6 @@ else:win32-g++:CONFIG(debug, debug|release): PRE_TARGETDEPS += $$PWD/../LIB/jwt-
 else:win32:!win32-g++:CONFIG(release, debug|release): PRE_TARGETDEPS += $$PWD/../LIB/jwt-cpp/build/src/release/jwt.lib
 else:win32:!win32-g++:CONFIG(debug, debug|release): PRE_TARGETDEPS += $$PWD/../LIB/jwt-cpp/build/src/debug/jwt.lib
 else:unix: PRE_TARGETDEPS += $$PWD/../LIB/jwt-cpp/build/src/libjwt.a
+
+INCLUDEPATH += $$PWD/../LIB/tomlplusplus/include/
+DEPENDPATH += $$PWD/../LIB/tomlplusplus/include/
