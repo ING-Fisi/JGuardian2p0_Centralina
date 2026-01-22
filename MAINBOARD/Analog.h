@@ -19,12 +19,12 @@
 #include <string.h>
 #include <unistd.h>
 
+float read_ADvalue_ch0(char * device_name);
+float read_ADvalue_ch1(char * device_name);
 
-int read_ADvalue_row_ch0(char * device_name, int *value);
-int read_ADvalue_row_ch1(char * device_name, int *value);
-
-int read_ADvalue_ch0(char * device_name, float *value);
-int read_ADvalue_ch1(char * device_name, float *value);
+extern float RP1;
+extern float RP2;
+extern float RSHUNT;
 
 
 #endif /* SRC_ANALOG_HPP_ */
