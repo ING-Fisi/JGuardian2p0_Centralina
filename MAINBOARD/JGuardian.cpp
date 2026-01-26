@@ -571,8 +571,8 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 #define SENSORE_PRESSIONE_B_16BAR 59478
 
 
-int sensore_pressione = 0;
-int sensore_livello = 0;
+float sensore_pressione = 0;
+float sensore_livello = 0;
 //***********************************************************************//
 
 
@@ -2024,6 +2024,9 @@ int main(int argc, char* argv[])
                    sensore_pressione_volt,sensore_livello_volt,
                    sensore_pressione_current,sensore_livello_current,
                    sensore_pressione,sensore_livello);
+
+            sensore_pressione = sensore_pressione_current;
+            sensore_livello = sensore_livello_current;
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
