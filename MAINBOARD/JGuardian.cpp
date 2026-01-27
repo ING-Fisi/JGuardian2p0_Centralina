@@ -2053,11 +2053,11 @@ int main(int argc, char* argv[])
 
             if(array_ep2_rele.size() == 6)
             {
-                line_rele_start_ep2_status = std::stoul(array_ep1_rele[0],nullptr,0);
-                line_rele_inib_ep2_status = std::stoul(array_ep1_rele[1],nullptr,0);
-                line_rele_stop_ep2_status = std::stoul(array_ep1_rele[2],nullptr,0);
-                line_rele_reset_ep2_status = std::stoul(array_ep1_rele[3],nullptr,0);
-                line_rele_evaux_ep2_status = std::stoul(array_ep1_rele[4],nullptr,0);
+                line_rele_start_ep2_status = std::stoul(array_ep2_rele[0],nullptr,0);
+                line_rele_inib_ep2_status = std::stoul(array_ep2_rele[1],nullptr,0);
+                line_rele_stop_ep2_status = std::stoul(array_ep2_rele[2],nullptr,0);
+                line_rele_reset_ep2_status = std::stoul(array_ep2_rele[3],nullptr,0);
+                line_rele_evaux_ep2_status = std::stoul(array_ep2_rele[4],nullptr,0);
 
             }
 
@@ -2068,7 +2068,7 @@ int main(int argc, char* argv[])
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
             //printf("%s\r\n",response_string_JOKEY1.c_str());
 
-            if(array_jk1_rele.size() == 8)
+            if(array_jk1_rele.size() == 6)
             {
                 line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
                 line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
@@ -2109,6 +2109,9 @@ int main(int argc, char* argv[])
                    sensore_pressione_volt,sensore_livello_volt,
                    sensore_pressione_current,sensore_livello_current,
                    sensore_pressione,sensore_livello);
+
+            sensore_pressione = sensore_pressione_current;
+            sensore_livello = sensore_livello_current;
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
