@@ -588,8 +588,12 @@ void reset_settimanale(void)
     //**************************************************************//
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    gpio_write(RELE3_LUCE_VERDE, RELE3_LUCE_VERDE_OFFSET, 0);
+    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
 
     line_rele_camera_status = false;
+    line_rele_luce_rossa = false;
+    line_rele_luce_verde = false;
 }
 
 
