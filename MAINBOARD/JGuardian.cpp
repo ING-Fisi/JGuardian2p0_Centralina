@@ -1927,9 +1927,9 @@ int main(int argc, char* argv[])
 
     //********************** RESET RELE ***************************//
 
-    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+//    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+//    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
+//    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
     send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
 
     sleep(3);
