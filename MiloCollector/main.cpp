@@ -6,10 +6,10 @@ using namespace std;
 
 #define DEVICE "obiasti_1"
 
-#define ADDRESS_RT  "mqtt://mqtt.geiantincendio.it:1883"
-#define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-obiasti_1"
-#define TOPIC_RT    "/application/jguardian/devices/Device-obiasti_1/events"
-#define TOPIC_SUB   "/application/jguardian/devices/Device-obiasti_1/commands/#"
+#define ADDRESS_RT  "mqtts://mqtt.fisitron.com:8883"
+#define CLIENTID    "apps/gei/registries/jguardian-settimanale/devices/obiasti_1"
+#define TOPIC_RT    "/apps/gei/registries/jguardian-settimanale/devices/obiasti_1/events"
+#define TOPIC_SUB   "/apps/gei/registries/jguardian-settimanale/devices/obiasti_1/commands/#"
 #define QOS         1
 #define TIMEOUT    200000L
 
