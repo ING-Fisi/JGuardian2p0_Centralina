@@ -1172,7 +1172,7 @@ bool mqtt_connection(void)
 
 
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
-    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600}};
+    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600 * 4}};
 
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
@@ -2157,6 +2157,11 @@ int main(int argc, char* argv[])
                    sensore_pressione_volt,sensore_livello_volt,
                    sensore_pressione_current,sensore_livello_current,
                    sensore_pressione,sensore_livello);
+
+
+            sensore_pressione = sensore_pressione_current;
+            sensore_livello = sensore_livello_current;
+
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
