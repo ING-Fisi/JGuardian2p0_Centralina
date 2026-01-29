@@ -583,9 +583,10 @@ void reset_settimanale(void)
     line_rele_luci_status = false;
 
     //********************** RESET RELE ***************************//
-    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+//    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+//    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
+//    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+    send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
     //**************************************************************//
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
@@ -1973,44 +1974,44 @@ int main(int argc, char* argv[])
             int16_t elettropompa1_reg5_1 = 0;
             int16_t elettropompa1_reg5_2 = 0;
 
-            //            std::vector<std::string> array_ep1 = split(response_string_modbus_EP1,';');
-            //            if(array_ep1.size() > 1)
-            //            {
-            //                for(std::string var : array_ep1)
-            //                {
-            //                    if(!var.empty())
-            //                    {
-            //                        tab_reg_ep1_16[index_reg1] = std::stoul(var,nullptr,0);
-            //                        index_reg1++;
-            //                    }
-            //                }
+            std::vector<std::string> array_ep1 = split(response_string_modbus_EP1,';');
+            if(array_ep1.size() > 1)
+            {
+                for(std::string var : array_ep1)
+                {
+                    if(!var.empty())
+                    {
+                        tab_reg_ep1_16[index_reg1] = std::stoul(var,nullptr,0);
+                        index_reg1++;
+                    }
+                }
 
-            //                //**************** grub registri EP **********************//
-            //                for(int ind = 0; ind < 16; ind++)
-            //                {
-            //                    elettropompa1_reg0[ind] = (int)(0x01 & (tab_reg_ep1_16[0] >> ind));
-            //                    elettropompa1_reg1[ind] = (int)(0x01 & (tab_reg_ep1_16[1] >> ind));
-            //                }
-            //                elettropompa1_reg2 = tab_reg_ep1_16[2];
-            //                elettropompa1_reg3 = tab_reg_ep1_16[3];
-            //                elettropompa1_reg4 = tab_reg_ep1_16[4];
-            //                elettropompa1_reg5_1 = (int16_t)(tab_reg_ep1_16[5] >> 8);
-            //                elettropompa1_reg5_2 = (int16_t)tab_reg_ep1_16[5];
+                //**************** grub registri EP **********************//
+                for(int ind = 0; ind < 16; ind++)
+                {
+                    elettropompa1_reg0[ind] = (int)(0x01 & (tab_reg_ep1_16[0] >> ind));
+                    elettropompa1_reg1[ind] = (int)(0x01 & (tab_reg_ep1_16[1] >> ind));
+                }
+                elettropompa1_reg2 = tab_reg_ep1_16[2];
+                elettropompa1_reg3 = tab_reg_ep1_16[3];
+                elettropompa1_reg4 = tab_reg_ep1_16[4];
+                elettropompa1_reg5_1 = (int16_t)(tab_reg_ep1_16[5] >> 8);
+                elettropompa1_reg5_2 = (int16_t)tab_reg_ep1_16[5];
 
-            //            }
+            }
 
-            //            std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
-            //            //printf("%s\r\n",response_string_rele_EP1.c_str());
+            std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
+            //printf("%s\r\n",response_string_rele_EP1.c_str());
 
-            //            if(array_ep1_rele.size() == 6)
-            //            {
-            //                line_rele_start_ep1_status = std::stoul(array_ep1_rele[0],nullptr,0);
-            //                line_rele_inib_ep1_status = std::stoul(array_ep1_rele[1],nullptr,0);
-            //                line_rele_stop_ep1_status = std::stoul(array_ep1_rele[2],nullptr,0);
-            //                line_rele_reset_ep1_status = std::stoul(array_ep1_rele[3],nullptr,0);
-            //                line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
+            if(array_ep1_rele.size() == 6)
+            {
+                line_rele_start_ep1_status = std::stoul(array_ep1_rele[0],nullptr,0);
+                line_rele_inib_ep1_status = std::stoul(array_ep1_rele[1],nullptr,0);
+                line_rele_stop_ep1_status = std::stoul(array_ep1_rele[2],nullptr,0);
+                line_rele_reset_ep1_status = std::stoul(array_ep1_rele[3],nullptr,0);
+                line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
 
-            //            }
+            }
 
             //**************************************************************//
             //*************************** MP1 *******************************//
@@ -2034,77 +2035,77 @@ int main(int argc, char* argv[])
             int motopompa1_reg14_1 = {0};
             int motopompa1_reg14_2 = {0};
 
-            //            std::vector<std::string> array_mp1 = split(response_string_modbus_MP1,';');
-            //            //printf("%s\r\n",response_string_modbus_MP1.c_str());
+            std::vector<std::string> array_mp1 = split(response_string_modbus_MP1,';');
+            //printf("%s\r\n",response_string_modbus_MP1.c_str());
 
 
-            //            if(array_mp1.size() > 1)
-            //            {
+            if(array_mp1.size() > 1)
+            {
 
-            //                for(std::string var : array_mp1)
-            //                {
-            //                    if(!var.empty())
-            //                    {
-            //                        tab_reg_mp1_16[index_reg] = std::stoul(var,nullptr,0);
-            //                        index_reg++;
-            //                    }
-            //                }
+                for(std::string var : array_mp1)
+                {
+                    if(!var.empty())
+                    {
+                        tab_reg_mp1_16[index_reg] = std::stoul(var,nullptr,0);
+                        index_reg++;
+                    }
+                }
 
-            //                //**************** grub registri MP **********************//
-            //                for(int ind = 0; ind < 16;ind++)
-            //                {
-            //                    motopompa1_reg1[ind] = (int)(0x01 & (tab_reg_mp1_16[1] >> ind));
-            //                    motopompa1_reg2[ind] = (int)(0x01 & (tab_reg_mp1_16[2] >> ind));
-            //                    motopompa1_reg3[ind] = (int)(0x01 & (tab_reg_mp1_16[3] >> ind));
-            //                    //motopompa1_reg13[ind] = (int)(0x01 & (tab_reg_mp_16[13] >> ind));
-            //                    //motopompa1_reg14[ind] = (int)(0x01 & (tab_reg_mp_16[14] >> ind));
-            //                }
+                //**************** grub registri MP **********************//
+                for(int ind = 0; ind < 16;ind++)
+                {
+                    motopompa1_reg1[ind] = (int)(0x01 & (tab_reg_mp1_16[1] >> ind));
+                    motopompa1_reg2[ind] = (int)(0x01 & (tab_reg_mp1_16[2] >> ind));
+                    motopompa1_reg3[ind] = (int)(0x01 & (tab_reg_mp1_16[3] >> ind));
+                    //motopompa1_reg13[ind] = (int)(0x01 & (tab_reg_mp_16[13] >> ind));
+                    //motopompa1_reg14[ind] = (int)(0x01 & (tab_reg_mp_16[14] >> ind));
+                }
 
-            //                motopompa1_reg4 = tab_reg_mp1_16[4];
-            //                motopompa1_reg5 = tab_reg_mp1_16[5];
-            //                motopompa1_reg6 = tab_reg_mp1_16[6];
-            //                motopompa1_reg7 = tab_reg_mp1_16[7];
-            //                motopompa1_reg8 = tab_reg_mp1_16[8];
-            //                motopompa1_reg9 = tab_reg_mp1_16[9];
-            //                motopompa1_reg10 = tab_reg_mp1_16[10];
-            //                motopompa1_reg11 = tab_reg_mp1_16[11];
-            //                motopompa1_reg12 = tab_reg_mp1_16[12];
+                motopompa1_reg4 = tab_reg_mp1_16[4];
+                motopompa1_reg5 = tab_reg_mp1_16[5];
+                motopompa1_reg6 = tab_reg_mp1_16[6];
+                motopompa1_reg7 = tab_reg_mp1_16[7];
+                motopompa1_reg8 = tab_reg_mp1_16[8];
+                motopompa1_reg9 = tab_reg_mp1_16[9];
+                motopompa1_reg10 = tab_reg_mp1_16[10];
+                motopompa1_reg11 = tab_reg_mp1_16[11];
+                motopompa1_reg12 = tab_reg_mp1_16[12];
 
-            //                motopompa1_reg13 = (uint8_t)(tab_reg_mp1_16[13]);
+                motopompa1_reg13 = (uint8_t)(tab_reg_mp1_16[13]);
 
-            //                motopompa1_reg14_1 = (int16_t)(tab_reg_mp1_16[14] >> 8);
-            //                motopompa1_reg14_2 = (int16_t)tab_reg_mp1_16[14];
+                motopompa1_reg14_1 = (int16_t)(tab_reg_mp1_16[14] >> 8);
+                motopompa1_reg14_2 = (int16_t)tab_reg_mp1_16[14];
 
-            //            }
+            }
 
-            //            std::vector<std::string> array_mp1_rele = split(response_string_rele_MP1,',');
-            //            //printf("%s\r\n",response_string_rele_MP1.c_str());
+            std::vector<std::string> array_mp1_rele = split(response_string_rele_MP1,',');
+            //printf("%s\r\n",response_string_rele_MP1.c_str());
 
-            //            if(array_mp1_rele.size() == 6)
-            //            {
-            //                line_rele_start_mp1_status = std::stoul(array_mp1_rele[0],nullptr,0);
-            //                line_rele_inib_mp1_status = std::stoul(array_mp1_rele[1],nullptr,0);
-            //                line_rele_stop_mp1_status = std::stoul(array_mp1_rele[2],nullptr,0);
-            //                line_rele_reset_mp1_status = std::stoul(array_mp1_rele[3],nullptr,0);
-            //                line_rele_evaux_mp1_status = std::stoul(array_mp1_rele[4],nullptr,0);
+            if(array_mp1_rele.size() == 6)
+            {
+                line_rele_start_mp1_status = std::stoul(array_mp1_rele[0],nullptr,0);
+                line_rele_inib_mp1_status = std::stoul(array_mp1_rele[1],nullptr,0);
+                line_rele_stop_mp1_status = std::stoul(array_mp1_rele[2],nullptr,0);
+                line_rele_reset_mp1_status = std::stoul(array_mp1_rele[3],nullptr,0);
+                line_rele_evaux_mp1_status = std::stoul(array_mp1_rele[4],nullptr,0);
 
-            //            }
+            }
 
             //**************************************************************//
             //*************************** JK1 *******************************//
             //**************************************************************//
 
-            //            std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
-            //            //printf("%s\r\n",response_string_JOKEY1.c_str());
+            std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
+            //printf("%s\r\n",response_string_JOKEY1.c_str());
 
-            //            if(array_jk1_rele.size() == 6)
-            //            {
-            //                line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
-            //                line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
+            if(array_jk1_rele.size() == 6)
+            {
+                line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
+                line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
 
-            //                //printf("JOKEY [%d][%d]\r\n",line_rele_start_jk1_status,line_rele_inib_jk1_status);
+                //printf("JOKEY [%d][%d]\r\n",line_rele_start_jk1_status,line_rele_inib_jk1_status);
 
-            //            }
+            }
 
             //**************************************************************//
             //*************************** SP *******************************//
@@ -2156,6 +2157,10 @@ int main(int argc, char* argv[])
                    sensore_pressione_volt,sensore_livello_volt,
                    sensore_pressione_current,sensore_livello_current,
                    sensore_pressione,sensore_livello);
+
+
+            sensore_pressione = sensore_pressione_current;
+            sensore_livello = sensore_livello_current;
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
