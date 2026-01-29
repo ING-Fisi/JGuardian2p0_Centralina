@@ -582,10 +582,9 @@ void reset_settimanale(void)
     line_rele_luci_status = false;
 
     //********************** RESET RELE ***************************//
-    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
+    send_curl_request(MOTOPOMPA2_RELE,curl_MP2_RESET_GPIO);
     send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-    send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
     //************************************************************//
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
@@ -2159,6 +2158,10 @@ int main(int argc, char* argv[])
                    sensore_pressione_volt,sensore_livello_volt,
                    sensore_pressione_current,sensore_livello_current,
                    sensore_pressione,sensore_livello);
+
+            sensore_pressione = sensore_pressione_current;
+            sensore_livello = sensore_livello_current;
+
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
