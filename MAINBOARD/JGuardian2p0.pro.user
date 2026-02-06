@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 6.0.2, 2026-01-15T12:19:44. -->
+<!-- Written by QtCreator 6.0.2, 2026-01-29T16:46:19. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -251,7 +251,7 @@
        <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
       </valuelist>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedHosts">
-       <value type="QString">10.9.9.4</value>
+       <value type="QString">10.9.9.3</value>
        <value type="QString">10.100.0.200</value>
        <value type="QString">10.100.0.200</value>
       </valuelist>
@@ -266,14 +266,14 @@
        <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedLocalTimes">
-       <value type="QDateTime">2025-11-28T09:44:58.323</value>
+       <value type="QDateTime">2025-09-16T14:53:01.521</value>
        <value type="QDateTime">2025-04-15T13:21:00.470</value>
-       <value type="QDateTime">2026-01-14T08:42:29.392</value>
+       <value type="QDateTime">2025-09-16T23:01:50.700</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedRemoteTimes">
-       <value type="QDateTime">2025-11-28T09:40:29.000</value>
+       <value type="QDateTime">2025-09-16T14:54:19.000</value>
        <value type="QDateTime">2025-04-15T13:21:11.000</value>
-       <value type="QDateTime">2026-01-14T08:42:35.000</value>
+       <value type="QDateTime">2025-09-16T23:02:03.000</value>
       </valuelist>
      </valuemap>
      <value type="int" key="ProjectExplorer.BuildStepList.StepsCount">3</value>
