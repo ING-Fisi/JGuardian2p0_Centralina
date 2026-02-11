@@ -1172,7 +1172,7 @@ bool mqtt_connection(void)
 
 
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
-    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600 * 10}};
+    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 36000}};
 
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
