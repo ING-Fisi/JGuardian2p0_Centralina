@@ -570,8 +570,8 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 #define SENSORE_PRESSIONE_B_16BAR 59478
 
 
-int sensore_pressione = 0;
-int sensore_livello = 0;
+float sensore_pressione = 0;
+float sensore_livello = 0;
 //***********************************************************************//
 
 
@@ -1171,7 +1171,7 @@ bool mqtt_connection(void)
 
 
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
-    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600}};
+    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 36000}};
 
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
