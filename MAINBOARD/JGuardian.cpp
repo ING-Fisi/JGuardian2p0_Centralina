@@ -582,9 +582,12 @@ void reset_settimanale(void)
     line_rele_luci_status = false;
 
     //********************** RESET RELE ***************************//
+    if(line_rele_luce_rossa == false)
+    {
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
     send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+}
     //************************************************************//
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
@@ -1970,13 +1973,24 @@ int main(int argc, char* argv[])
 
             //get_teltonika_status();
             grab_network_interface();
+
+            if(line_rele_luce_rossa == false)
+            {
             send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
             send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
 
-            send_curl_request(ELETTROPOMPA2_MB,curl_EP1_GET_MODBUS);
-            send_curl_request(ELETTROPOMPA2_RELE,curl_EP1_GET_RELE_STATUS);
+            send_curl_request(ELETTROPOMPA2_MB,curl_EP2_GET_MODBUS);
+            send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_GET_RELE_STATUS);
 
             send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
+
+         }
+            else
+            {
+                line_ep1_status = false;
+                line_ep2_status = false;
+                line_jk1_status = false;
+            }
 
 
             //*********************************************************//
