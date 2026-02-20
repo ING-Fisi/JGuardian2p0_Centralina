@@ -570,26 +570,36 @@ bool send_curl_request(machine_type mt,CURL* curl_req)
 #define SENSORE_PRESSIONE_B_16BAR 59478
 
 
-int sensore_pressione = 0;
-int sensore_livello = 0;
+float sensore_pressione = 0;
+float sensore_livello = 0;
 //***********************************************************************//
 
 
 void reset_settimanale(void)
 {
-    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
-    start_remote_test = false;
-    line_rele_luci_status = false;
+
+
+
 
     //********************** RESET RELE ***************************//
-    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
-    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-    send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
+    if(line_rele_luce_rossa == false)
+    {
+        send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
+        send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+        send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
+    }
     //************************************************************//
 
+
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
 
+
+    start_remote_test = false;
+    line_rele_luci_status = false;
+    line_rele_luce_rossa = false;
     line_rele_camera_status = false;
 }
 
@@ -1172,7 +1182,7 @@ bool mqtt_connection(void)
 
 
     // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
-    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 3600}};
+    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 36000}};
 
     // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
@@ -1951,12 +1961,23 @@ int main(int argc, char* argv[])
 
             //get_teltonika_status();
             grab_network_interface();
-            send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
-            send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
-            send_curl_request(MOTOPOMPA1_MB,curl_MP1_GET_MODBUS);
-            send_curl_request(MOTOPOMPA1_RELE,curl_MP1_GET_RELE_STATUS);
-            send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
-            send_curl_request(SPRINKLER,curl_SPRINKLER_GET_RELE_STATUS);
+
+            if(line_rele_luce_rossa == false)
+            {
+                send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
+                send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
+                send_curl_request(MOTOPOMPA1_MB,curl_MP1_GET_MODBUS);
+                send_curl_request(MOTOPOMPA1_RELE,curl_MP1_GET_RELE_STATUS);
+                send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
+                send_curl_request(SPRINKLER,curl_SPRINKLER_GET_RELE_STATUS);
+            }
+            else
+            {
+                line_ep1_status = false;
+                line_mp1_status = false;
+                line_jk1_status = false;
+                line_sp_status = false;
+            }
 
             //*********************************************************//
 
@@ -2156,6 +2177,9 @@ int main(int argc, char* argv[])
                    sensore_pressione_volt,sensore_livello_volt,
                    sensore_pressione_current,sensore_livello_current,
                    sensore_pressione,sensore_livello);
+
+            sensore_pressione = sensore_pressione_current;
+            sensore_livello = sensore_livello_current;
 
             MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
 
