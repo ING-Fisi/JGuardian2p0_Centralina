@@ -60,159 +60,159 @@
 
 //***********************************************************************************************//
 
-#define DEVICE "obisp_1"
+#define DEVICE "fisitrontb"
 
 #define ADDRESS_RT  "mqtt://mqtt.geiantincendio.it:1883"
-#define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-obisp_1"
-#define TOPIC_RT    "/application/jguardian/devices/Device-obisp_1/events"
-#define TOPIC_SUB   "/application/jguardian/devices/Device-obisp_1/commands/#"
+#define CLIENTID    "projects/jguardian/locations/europe-west1/registries/j-guardian-v1/devices/Device-fisitrontb"
+#define TOPIC_RT    "/application/jguardian/devices/Device-fisitrontb/events"
+#define TOPIC_SUB   "/application/jguardian/devices/Device-fisitrontb/commands/#"
 #define QOS         1
 #define TIMEOUT    200000L
 
 #define REMOTE_START "{\"c\":\"start\"}"
 #define REMOTE_STOP "{\"c\":\"stop\"}"
 
-#define REMOTE_RELE_CAMERA_ON "{\"c\":\"2\",\"m\":\"obisp_1_rele_camera\",\"v\":\"1\"}"
-#define REMOTE_RELE_CAMERA_OFF "{\"c\":\"2\",\"m\":\"obisp_1_rele_camera\",\"v\":\"0\"}"
-#define REMOTE_RELE_LUCI_ON "{\"c\":\"2\",\"m\":\"obisp_1_rele_luci\",\"v\":\"1\"}"
-#define REMOTE_RELE_LUCI_OFF "{\"c\":\"2\",\"m\":\"obisp_1_rele_luci\",\"v\":\"0\"}"
+#define REMOTE_RELE_CAMERA_ON "{\"c\":\"2\",\"m\":\"fisitrontb_rele_camera\",\"v\":\"1\"}"
+#define REMOTE_RELE_CAMERA_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_rele_camera\",\"v\":\"0\"}"
+#define REMOTE_RELE_LUCI_ON "{\"c\":\"2\",\"m\":\"fisitrontb_rele_luci\",\"v\":\"1\"}"
+#define REMOTE_RELE_LUCI_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_rele_luci\",\"v\":\"0\"}"
 
-#define REMOTE_RELE_LUCE_ROSSA_ON "{\"c\":\"2\",\"m\":\"obisp_1_led_rosso\",\"v\":\"1\"}"
-#define REMOTE_RELE_LUCE_ROSSA_OFF "{\"c\":\"2\",\"m\":\"obisp_1_led_rosso\",\"v\":\"0\"}"
+#define REMOTE_RELE_LUCE_ROSSA_ON "{\"c\":\"2\",\"m\":\"fisitrontb_led_rosso\",\"v\":\"1\"}"
+#define REMOTE_RELE_LUCE_ROSSA_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_led_rosso\",\"v\":\"0\"}"
 
-#define REMOTE_RELE_LUCE_VERDE_ON "{\"c\":\"2\",\"m\":\"obisp_1_led_verde\",\"v\":\"1\"}"
-#define REMOTE_RELE_LUCE_VERDE_OFF "{\"c\":\"2\",\"m\":\"obisp_1_led_verde\",\"v\":\"0\"}"
+#define REMOTE_RELE_LUCE_VERDE_ON "{\"c\":\"2\",\"m\":\"fisitrontb_led_verde\",\"v\":\"1\"}"
+#define REMOTE_RELE_LUCE_VERDE_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_led_verde\",\"v\":\"0\"}"
 
-#define REMOTE_START_EP1 "{\"c\":\"2\",\"m\":\"obisp_1_start_ep1\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP1_ON "{\"c\":\"2\",\"m\":\"obisp_1_inib_ep1\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP1_OFF "{\"c\":\"2\",\"m\":\"obisp_1_inib_ep1\",\"v\":\"0\"}"
-#define REMOTE_STOP_EP1 "{\"c\":\"2\",\"m\":\"obisp_1_stop_ep1\",\"v\":\"1\"}"
-#define REMOTE_RESET_EP1 "{\"c\":\"2\",\"m\":\"obisp_1_reset_ep1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP1_ON "{\"c\":\"2\",\"m\":\"obisp_1_evaux_ep1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP1_OFF "{\"c\":\"2\",\"m\":\"obisp_1_evaux_ep1\",\"v\":\"0\"}"
+#define REMOTE_START_EP1 "{\"c\":\"2\",\"m\":\"fisitrontb_start_ep1\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP1_ON "{\"c\":\"2\",\"m\":\"fisitrontb_inib_ep1\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP1_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_inib_ep1\",\"v\":\"0\"}"
+#define REMOTE_STOP_EP1 "{\"c\":\"2\",\"m\":\"fisitrontb_stop_ep1\",\"v\":\"1\"}"
+#define REMOTE_RESET_EP1 "{\"c\":\"2\",\"m\":\"fisitrontb_reset_ep1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP1_ON "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_ep1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP1_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_ep1\",\"v\":\"0\"}"
 
-#define REMOTE_START_EP2 "{\"c\":\"2\",\"m\":\"obisp_1_start_ep2\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP2_ON "{\"c\":\"2\",\"m\":\"obisp_1_inib_ep2\",\"v\":\"1\"}"
-#define REMOTE_INIB_EP2_OFF "{\"c\":\"2\",\"m\":\"obisp_1_inib_ep2\",\"v\":\"0\"}"
-#define REMOTE_STOP_EP2 "{\"c\":\"2\",\"m\":\"obisp_1_stop_ep2\",\"v\":\"1\"}"
-#define REMOTE_RESET_EP2 "{\"c\":\"2\",\"m\":\"obisp_1_reset_ep2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP2_ON "{\"c\":\"2\",\"m\":\"obisp_1_evaux_ep2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_EP2_OFF "{\"c\":\"2\",\"m\":\"obisp_1_evaux_ep2\",\"v\":\"0\"}"
-
-
-#define REMOTE_START_MP1 "{\"c\":\"2\",\"m\":\"obisp_1_start_mp1\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP1_ON "{\"c\":\"2\",\"m\":\"obisp_1_inib_mp1\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP1_OFF "{\"c\":\"2\",\"m\":\"obisp_1_inib_mp1\",\"v\":\"0\"}"
-#define REMOTE_STOP_MP1 "{\"c\":\"2\",\"m\":\"obisp_1_stop_mp1\",\"v\":\"1\"}"
-#define REMOTE_RESET_MP1 "{\"c\":\"2\",\"m\":\"obisp_1_reset_mp1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP1_ON "{\"c\":\"2\",\"m\":\"obisp_1_evaux_mp1\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP1_OFF "{\"c\":\"2\",\"m\":\"obisp_1_evaux_mp1\",\"v\":\"0\"}"
-
-#define REMOTE_START_MP2 "{\"c\":\"2\",\"m\":\"obisp_1_start_mp2\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP2_ON "{\"c\":\"2\",\"m\":\"obisp_1_inib_mp2\",\"v\":\"1\"}"
-#define REMOTE_INIB_MP2_OFF "{\"c\":\"2\",\"m\":\"obisp_1_inib_mp2\",\"v\":\"0\"}"
-#define REMOTE_STOP_MP2 "{\"c\":\"2\",\"m\":\"obisp_1_stop_mp2\",\"v\":\"1\"}"
-#define REMOTE_RESET_MP2 "{\"c\":\"2\",\"m\":\"obisp_1_reset_mp2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP2_ON "{\"c\":\"2\",\"m\":\"obisp_1_evaux_mp2\",\"v\":\"1\"}"
-#define REMOTE_EVAUX_MP2_OFF "{\"c\":\"2\",\"m\":\"obisp_1_evaux_mp2\",\"v\":\"0\"}"
+#define REMOTE_START_EP2 "{\"c\":\"2\",\"m\":\"fisitrontb_start_ep2\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP2_ON "{\"c\":\"2\",\"m\":\"fisitrontb_inib_ep2\",\"v\":\"1\"}"
+#define REMOTE_INIB_EP2_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_inib_ep2\",\"v\":\"0\"}"
+#define REMOTE_STOP_EP2 "{\"c\":\"2\",\"m\":\"fisitrontb_stop_ep2\",\"v\":\"1\"}"
+#define REMOTE_RESET_EP2 "{\"c\":\"2\",\"m\":\"fisitrontb_reset_ep2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP2_ON "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_ep2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_EP2_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_ep2\",\"v\":\"0\"}"
 
 
-#define REMOTE_START_JK1 "{\"c\":\"2\",\"m\":\"obisp_1_start_jk1\",\"v\":\"1\"}"
-#define REMOTE_STOP_JK1 "{\"c\":\"2\",\"m\":\"obisp_1_start_jk1\",\"v\":\"0\"}"
-#define REMOTE_INIB_JK1_ON "{\"c\":\"2\",\"m\":\"obisp_1_inib_jk1\",\"v\":\"1\"}"
-#define REMOTE_INIB_JK1_OFF "{\"c\":\"2\",\"m\":\"obisp_1_inib_jk1\",\"v\":\"0\"}"
+#define REMOTE_START_MP1 "{\"c\":\"2\",\"m\":\"fisitrontb_start_mp1\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP1_ON "{\"c\":\"2\",\"m\":\"fisitrontb_inib_mp1\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP1_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_inib_mp1\",\"v\":\"0\"}"
+#define REMOTE_STOP_MP1 "{\"c\":\"2\",\"m\":\"fisitrontb_stop_mp1\",\"v\":\"1\"}"
+#define REMOTE_RESET_MP1 "{\"c\":\"2\",\"m\":\"fisitrontb_reset_mp1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP1_ON "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_mp1\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP1_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_mp1\",\"v\":\"0\"}"
+
+#define REMOTE_START_MP2 "{\"c\":\"2\",\"m\":\"fisitrontb_start_mp2\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP2_ON "{\"c\":\"2\",\"m\":\"fisitrontb_inib_mp2\",\"v\":\"1\"}"
+#define REMOTE_INIB_MP2_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_inib_mp2\",\"v\":\"0\"}"
+#define REMOTE_STOP_MP2 "{\"c\":\"2\",\"m\":\"fisitrontb_stop_mp2\",\"v\":\"1\"}"
+#define REMOTE_RESET_MP2 "{\"c\":\"2\",\"m\":\"fisitrontb_reset_mp2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP2_ON "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_mp2\",\"v\":\"1\"}"
+#define REMOTE_EVAUX_MP2_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_evaux_mp2\",\"v\":\"0\"}"
 
 
-#define REMOTE_START_JK2 "{\"c\":\"2\",\"m\":\"obisp_1_start_jk2\",\"v\":\"1\"}"
-#define REMOTE_STOP_JK2 "{\"c\":\"2\",\"m\":\"obisp_1_start_jk2\",\"v\":\"0\"}"
-#define REMOTE_INIB_JK2_ON "{\"c\":\"2\",\"m\":\"obisp_1_inib_jk2\",\"v\":\"1\"}"
-#define REMOTE_INIB_JK2_OFF "{\"c\":\"2\",\"m\":\"obisp_1_inib_jk2\",\"v\":\"0\"}"
+#define REMOTE_START_JK1 "{\"c\":\"2\",\"m\":\"fisitrontb_start_jk1\",\"v\":\"1\"}"
+#define REMOTE_STOP_JK1 "{\"c\":\"2\",\"m\":\"fisitrontb_start_jk1\",\"v\":\"0\"}"
+#define REMOTE_INIB_JK1_ON "{\"c\":\"2\",\"m\":\"fisitrontb_inib_jk1\",\"v\":\"1\"}"
+#define REMOTE_INIB_JK1_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_inib_jk1\",\"v\":\"0\"}"
 
 
-#define REMOTE_START_SP1 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk1\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP1 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk1\",\"v\":\"0\"}"
+#define REMOTE_START_JK2 "{\"c\":\"2\",\"m\":\"fisitrontb_start_jk2\",\"v\":\"1\"}"
+#define REMOTE_STOP_JK2 "{\"c\":\"2\",\"m\":\"fisitrontb_start_jk2\",\"v\":\"0\"}"
+#define REMOTE_INIB_JK2_ON "{\"c\":\"2\",\"m\":\"fisitrontb_inib_jk2\",\"v\":\"1\"}"
+#define REMOTE_INIB_JK2_OFF "{\"c\":\"2\",\"m\":\"fisitrontb_inib_jk2\",\"v\":\"0\"}"
 
-#define REMOTE_START_SP2 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk2\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP2 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk2\",\"v\":\"0\"}"
 
-#define REMOTE_START_SP3 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk3\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP3 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk3\",\"v\":\"0\"}"
+#define REMOTE_START_SP1 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk1\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP1 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk1\",\"v\":\"0\"}"
 
-#define REMOTE_START_SP4 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk4\",\"v\":\"1\"}"
-#define REMOTE_STOP_SP4 "{\"c\":\"2\",\"m\":\"obisp_1_ev_spk4\",\"v\":\"0\"}"
+#define REMOTE_START_SP2 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk2\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP2 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk2\",\"v\":\"0\"}"
 
-#define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obisp_1_vpn\",\"v\":\"1\"}"
-#define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obisp_1_vpn\",\"v\":\"0\"}"
+#define REMOTE_START_SP3 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk3\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP3 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk3\",\"v\":\"0\"}"
+
+#define REMOTE_START_SP4 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk4\",\"v\":\"1\"}"
+#define REMOTE_STOP_SP4 "{\"c\":\"2\",\"m\":\"fisitrontb_ev_spk4\",\"v\":\"0\"}"
+
+#define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"fisitrontb_vpn\",\"v\":\"1\"}"
+#define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"fisitrontb_vpn\",\"v\":\"0\"}"
 
 //********************************STATI RELE*******************************************//
 
-#define RELE_CAMERA_STATO "obisp_1_rele_camera"
-#define RELE_LUCI_STATO "obisp_1_rele_luci"
+#define RELE_CAMERA_STATO "fisitrontb_rele_camera"
+#define RELE_LUCI_STATO "fisitrontb_rele_luci"
 
-#define RELE_START_EP1_STATO "obisp_1_start_ep1"
-#define RELE_STOP_EP1_STATO "obisp_1_stop_ep1"
-#define RELE_INIB_EP1_STATO "obisp_1_inib_ep1"
-#define RELE_RESET_EP1_STATO "obisp_1_reset_ep1"
-#define RELE_EVAUX_EP1_STATO "obisp_1_evaux_ep1"
-#define STATUS_EP1_STATO "obisp_1_status_ep1"
+#define RELE_START_EP1_STATO "fisitrontb_start_ep1"
+#define RELE_STOP_EP1_STATO "fisitrontb_stop_ep1"
+#define RELE_INIB_EP1_STATO "fisitrontb_inib_ep1"
+#define RELE_RESET_EP1_STATO "fisitrontb_reset_ep1"
+#define RELE_EVAUX_EP1_STATO "fisitrontb_evaux_ep1"
+#define STATUS_EP1_STATO "fisitrontb_status_ep1"
 
-#define RELE_START_EP2_STATO "obisp_1_start_ep2"
-#define RELE_STOP_EP2_STATO "obisp_1_stop_ep2"
-#define RELE_INIB_EP2_STATO "obisp_1_inib_ep2"
-#define RELE_RESET_EP2_STATO "obisp_1_reset_ep2"
-#define RELE_EVAUX_EP2_STATO "obisp_1_evaux_ep2"
-#define STATUS_EP2_STATO "obisp_1_status_ep2"
-
-
-#define RELE_START_MP1_STATO "obisp_1_start_mp1"
-#define RELE_STOP_MP1_STATO "obisp_1_stop_mp1"
-#define RELE_INIB_MP1_STATO "obisp_1_inib_mp1"
-#define RELE_RESET_MP1_STATO "obisp_1_reset_mp1"
-#define RELE_EVAUX_MP1_STATO "obisp_1_evaux_mp1"
-#define STATUS_MP1_STATO "obisp_1_status_mp1"
+#define RELE_START_EP2_STATO "fisitrontb_start_ep2"
+#define RELE_STOP_EP2_STATO "fisitrontb_stop_ep2"
+#define RELE_INIB_EP2_STATO "fisitrontb_inib_ep2"
+#define RELE_RESET_EP2_STATO "fisitrontb_reset_ep2"
+#define RELE_EVAUX_EP2_STATO "fisitrontb_evaux_ep2"
+#define STATUS_EP2_STATO "fisitrontb_status_ep2"
 
 
-
-#define RELE_START_MP2_STATO "obisp_1_start_mp2"
-#define RELE_STOP_MP2_STATO "obisp_1_stop_mp2"
-#define RELE_INIB_MP2_STATO "obisp_1_inib_mp2"
-#define RELE_RESET_MP2_STATO "obisp_1_reset_mp2"
-#define RELE_EVAUX_MP2_STATO "obisp_1_evaux_mp2"
-#define STATUS_MP2_STATO "obisp_1_status_mp2"
+#define RELE_START_MP1_STATO "fisitrontb_start_mp1"
+#define RELE_STOP_MP1_STATO "fisitrontb_stop_mp1"
+#define RELE_INIB_MP1_STATO "fisitrontb_inib_mp1"
+#define RELE_RESET_MP1_STATO "fisitrontb_reset_mp1"
+#define RELE_EVAUX_MP1_STATO "fisitrontb_evaux_mp1"
+#define STATUS_MP1_STATO "fisitrontb_status_mp1"
 
 
 
-#define RELE_START_JK1_STATO "obisp_1_start_jk1"
-#define RELE_INIB_JK1_STATO "obisp_1_inib_jk1"
-#define STATUS_JK1_STATO "obisp_1_status_jk1"
-
-
-#define RELE_START_JK2_STATO "obisp_1_start_jk2"
-#define RELE_INIB_JK2_STATO "obisp_1_inib_jk2"
-#define STATUS_JK2_STATO "obisp_1_status_jk2"
-
-
-#define RELE_START_SP1_STATO "obisp_1_ev_spk1"
-#define RELE_START_SP2_STATO "obisp_1_ev_spk2"
-#define RELE_START_SP3_STATO "obisp_1_ev_spk3"
-#define RELE_START_SP4_STATO "obisp_1_ev_spk4"
-#define STATUS_SP_STATO "obisp_1_status_sp"
-
-
-#define LAST_COMMAND_RECEIVED "obisp_1_last_command_recv"
+#define RELE_START_MP2_STATO "fisitrontb_start_mp2"
+#define RELE_STOP_MP2_STATO "fisitrontb_stop_mp2"
+#define RELE_INIB_MP2_STATO "fisitrontb_inib_mp2"
+#define RELE_RESET_MP2_STATO "fisitrontb_reset_mp2"
+#define RELE_EVAUX_MP2_STATO "fisitrontb_evaux_mp2"
+#define STATUS_MP2_STATO "fisitrontb_status_mp2"
 
 
 
+#define RELE_START_JK1_STATO "fisitrontb_start_jk1"
+#define RELE_INIB_JK1_STATO "fisitrontb_inib_jk1"
+#define STATUS_JK1_STATO "fisitrontb_status_jk1"
 
-#define LIVELLO_PRESSIONE "obisp_1_pressione"
-#define LIVELLO_LIVELLO "obisp_1_livello"
 
-#define VPN_STATE "obisp_1_vpn"
-#define VPN_IP "obisp_1_vpn_ip"
+#define RELE_START_JK2_STATO "fisitrontb_start_jk2"
+#define RELE_INIB_JK2_STATO "fisitrontb_inib_jk2"
+#define STATUS_JK2_STATO "fisitrontb_status_jk2"
 
-#define RELE_LED_ROSSO "obisp_1_led_rosso"
-#define RELE_LED_VERDE "obisp_1_led_verde"
-#define BUTTON_VALIDATE_STATE "obisp_1_btn_validate"
+
+#define RELE_START_SP1_STATO "fisitrontb_ev_spk1"
+#define RELE_START_SP2_STATO "fisitrontb_ev_spk2"
+#define RELE_START_SP3_STATO "fisitrontb_ev_spk3"
+#define RELE_START_SP4_STATO "fisitrontb_ev_spk4"
+#define STATUS_SP_STATO "fisitrontb_status_sp"
+
+
+#define LAST_COMMAND_RECEIVED "fisitrontb_last_command_recv"
+
+
+
+
+#define LIVELLO_PRESSIONE "fisitrontb_pressione"
+#define LIVELLO_LIVELLO "fisitrontb_livello"
+
+#define VPN_STATE "fisitrontb_vpn"
+#define VPN_IP "fisitrontb_vpn_ip"
+
+#define RELE_LED_ROSSO "fisitrontb_led_rosso"
+#define RELE_LED_VERDE "fisitrontb_led_verde"
+#define BUTTON_VALIDATE_STATE "fisitrontb_btn_validate"
 
 
 
