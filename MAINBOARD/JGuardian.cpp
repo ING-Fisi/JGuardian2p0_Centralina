@@ -2001,6 +2001,8 @@ int main(int argc, char* argv[])
             int16_t elettropompa1_reg5_2 = 0;
 
             std::vector<std::string> array_ep1 = split(response_string_modbus_EP1,';');
+            printf("EP1 %s\r\n",response_string_modbus_EP1.c_str());
+
             if(array_ep1.size() > 1)
             {
                 for(std::string var : array_ep1)
@@ -2027,7 +2029,7 @@ int main(int argc, char* argv[])
             }
 
             std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
-            //printf("%s\r\n",response_string_rele_EP1.c_str());
+            printf("EP1 %s\r\n",response_string_rele_EP1.c_str());
 
 
 
@@ -2055,7 +2057,10 @@ int main(int argc, char* argv[])
             int16_t elettropompa2_reg5_2 = 0;
 
             std::vector<std::string> array_ep2 = split(response_string_modbus_EP2,';');
-            if(array_ep1.size() > 1)
+            printf("EP2 %s\r\n",response_string_modbus_EP2.c_str());
+
+
+            if(array_ep2.size() > 1)
             {
                 for(std::string var : array_ep2)
                 {
@@ -2081,7 +2086,7 @@ int main(int argc, char* argv[])
             }
 
             std::vector<std::string> array_ep2_rele = split(response_string_rele_EP2,',');
-            printf("%s\r\n",response_string_rele_EP2.c_str());
+            printf("EP2 %s\r\n",response_string_rele_EP2.c_str());
 
             if(array_ep2_rele.size() == 6)
             {
@@ -2118,7 +2123,7 @@ int main(int argc, char* argv[])
             int motopompa1_reg14_2 = {0};
 
             std::vector<std::string> array_mp1 = split(response_string_modbus_MP1,';');
-            //printf("%s\r\n",response_string_modbus_MP1.c_str());
+            printf("MP1 %s\r\n",response_string_modbus_MP1.c_str());
 
 
             if(array_mp1.size() > 1)
@@ -2161,7 +2166,7 @@ int main(int argc, char* argv[])
             }
 
             std::vector<std::string> array_mp1_rele = split(response_string_rele_MP1,',');
-            //printf("%s\r\n",response_string_rele_MP1.c_str());
+            printf("MP1 %s\r\n",response_string_rele_MP1.c_str());
 
 
             if(array_mp1_rele.size() == 6)
@@ -2197,6 +2202,7 @@ int main(int argc, char* argv[])
             int motopompa2_reg14_2 = {0};
 
             std::vector<std::string> array_mp2 = split(response_string_modbus_MP2,';');
+            printf("MP2 %s\r\n",response_string_modbus_MP2.c_str());
 
 
             if(array_mp2.size() > 1)
@@ -2240,7 +2246,7 @@ int main(int argc, char* argv[])
 
 
             std::vector<std::string> array_mp2_rele = split(response_string_rele_MP2,',');
-            printf("%s\r\n",response_string_rele_MP2.c_str());
+            printf("MP2 %s\r\n",response_string_rele_MP2.c_str());
 
             if(array_mp2_rele.size() == 6)
             {
@@ -2257,7 +2263,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
-            //printf("%s\r\n",response_string_JOKEY1.c_str());
+            printf("JK1 %s\r\n",response_string_JOKEY1.c_str());
 
             if(array_jk1_rele.size() == 6)
             {
@@ -2271,7 +2277,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_jk2_rele = split(response_string_JOKEY2,',');
-            printf("%s\r\n",response_string_JOKEY2.c_str());
+            printf("JK2 %s\r\n",response_string_JOKEY2.c_str());
 
             if(array_jk2_rele.size() == 6)
             {
@@ -2286,7 +2292,7 @@ int main(int argc, char* argv[])
             //**************************************************************//
 
             std::vector<std::string> array_sp_rele = split(response_string_SPRINKLER,',');
-            //printf("%s\r\n",response_string_SPRINKLER.c_str());
+            printf("SP %s\r\n",response_string_SPRINKLER.c_str());
 
             if(array_sp_rele.size() == 6)
             {
