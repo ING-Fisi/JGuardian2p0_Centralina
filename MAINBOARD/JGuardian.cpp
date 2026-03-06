@@ -4,7 +4,9 @@
 #include "JGuardian.h"
 #include "command.h"
 #include "CppTimer.h"
-
+#include <sys/timex.h>
+#include <sys/time.h>
+#include <ctime>
 
 using namespace std;
 using namespace CPlusPlusLogging;
@@ -1176,40 +1178,34 @@ size_t writeFunction(void* ptr, size_t size, size_t nmemb, std::string* data) {
 bool mqtt_connection(void)
 {
     RS256Validator signer(rsa_publ_key,rsa_priv_key);
-
     struct timeval tp;
-    gettimeofday(&tp, NULL);
+    struct ntptimeval ntv;
+    if (ntp_gettime(&ntv) == 0) {
+        std::cout << "GET NTP TIME" << std::endl;
+        tp = ntv.time; // Copia l'ora NTP nella tua struct timeval
+    }
+    else
+    {
+        gettimeofday(&tp, NULL);
+    }
+
+    time_t raw_time = tp.tv_sec;
+    struct tm* time_info = std::localtime(&raw_time);
+    char buffer[20]; // Spazio sufficiente per "YYYY-MM-DD HH:MM:SS"
+    std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", time_info);
+    std::cout << "Log Connessione MQTT [" << buffer << "]" << std::endl;
 
 
-    // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
     json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 36000}};
-
-    // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
-
-    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
-
     printf("JWT [%s]\r\n",token_jwt.c_str());
 
     //***********************************************************************************//
 
     conn_opts = MQTTAsync_connectOptions_initializer;
-    //MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
     MQTTAsync_SSLOptions ssl_opts = MQTTAsync_SSLOptions_initializer;
 
-
     int rc;
-    rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
-    if (rc != MQTTASYNC_SUCCESS)
-    {
-        printf("Failed to create connect, return code %d\r\n", rc);
-    }
-    rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
-    if (rc != MQTTASYNC_SUCCESS)
-    {
-        printf("Failed to setcallback connect, return code %d\r\n", rc);
-    }
-
     conn_opts.keepAliveInterval = 20;
     conn_opts.cleansession = 1;
     conn_opts.onSuccess = onConnect;
@@ -1296,7 +1292,23 @@ int main(int argc, char* argv[])
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
     gpio_write(USER_LED, USER_LED_OFFSET, 0);
 
+
+    //******************************************************************//
+    int rc;
+    rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to create connect, return code %d\r\n", rc);
+    }
+    rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to setcallback connect, return code %d\r\n", rc);
+    }
+
     mqtt_connection();
+
+    //******************************************************************//
 
     gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
     gpio_write(USER_LED, USER_LED_OFFSET, 1);
