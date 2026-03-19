@@ -643,6 +643,15 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
         stop_vpn();
     }
 
+
+    if(strcmp(messagePayload,REMOTE_REBOOT) == 0 )
+    {
+        sync();
+        setuid(0);
+        reboot(RB_AUTOBOOT);
+    }
+
+
     //********************************************************************************************************//
     if(strcmp(messagePayload,REMOTE_RELE_CAMERA_ON) == 0 )
     {
