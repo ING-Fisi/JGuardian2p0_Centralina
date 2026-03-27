@@ -2232,7 +2232,7 @@ int main(int argc, char* argv[])
 
             std::vector<std::string> array_jk1_rele = split(response_string_JOKEY1,',');
 
-            if(array_jk1_rele.size() == 6)
+            if(array_jk1_rele.size() == 8)
             {
                 line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
                 line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
