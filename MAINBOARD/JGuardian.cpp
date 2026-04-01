@@ -585,7 +585,6 @@ void reset_settimanale(void)
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
     send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-    send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
     //************************************************************//
 
     gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
@@ -1930,7 +1929,6 @@ int main(int argc, char* argv[])
     send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
     send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
     send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-    send_curl_request(SPRINKLER,curl_SPRINKLER_RESET_GPIO);
 
     sleep(3);
 
@@ -1956,7 +1954,6 @@ int main(int argc, char* argv[])
             send_curl_request(MOTOPOMPA1_MB,curl_MP1_GET_MODBUS);
             send_curl_request(MOTOPOMPA1_RELE,curl_MP1_GET_RELE_STATUS);
             send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
-            send_curl_request(SPRINKLER,curl_SPRINKLER_GET_RELE_STATUS);
 
             //*********************************************************//
 
@@ -2106,35 +2103,17 @@ int main(int argc, char* argv[])
 
             }
 
-            //**************************************************************//
-            //*************************** SP *******************************//
-            //**************************************************************//
-
-            std::vector<std::string> array_sp_rele = split(response_string_SPRINKLER,',');
-            //printf("%s\r\n",response_string_SPRINKLER.c_str());
-
-            if(array_sp_rele.size() == 6)
-            {
-                line_rele_start_sp1_status = std::stoul(array_sp_rele[0],nullptr,0);
-                line_rele_start_sp2_status = std::stoul(array_sp_rele[1],nullptr,0);
-                line_rele_start_sp3_status = std::stoul(array_sp_rele[2],nullptr,0);
-                line_rele_start_sp4_status = std::stoul(array_sp_rele[3],nullptr,0);
-
-            }
 
             //************************************************************************************//
 
             printf("\r\nELETTRO_POMPA1 [%s] [%s]\r\n"
                    "MOTO_POMPA1 [%s] [%s]\r\n"
-                   "POMPA_JOKEY1 [%s]\r\n"
-                   "SPRINKLER [%s]\r\n",
+                   "POMPA_JOKEY1 [%s]\r\n",
                    response_string_modbus_EP1.c_str(),
                    response_string_rele_EP1.c_str(),
                    response_string_modbus_MP1.c_str(),
                    response_string_rele_MP1.c_str(),
-                   response_string_JOKEY1.c_str(),
-                   response_string_SPRINKLER.c_str()
-                   );
+                   response_string_JOKEY1.c_str());
 
             float sensore_pressione_volt_in = 0;
             float sensore_livello_volt_in = 0;
