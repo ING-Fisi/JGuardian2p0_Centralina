@@ -632,6 +632,8 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     if(strcmp(messagePayload,REMOTE_STOP) == 0 )
     {
         reset_settimanale();
+        gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+        line_rele_camera_status = false;
     }
 
 
