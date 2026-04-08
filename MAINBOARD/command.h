@@ -144,6 +144,9 @@
 #define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obiasti_2_vpn\",\"v\":\"1\"}"
 #define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obiasti_2_vpn\",\"v\":\"0\"}"
 
+#define REMOTE_REBOOT "{\"c\":\"2\",\"m\":\"obiasti_2_reboot\",\"v\":\"1\"}"
+
+
 //********************************STATI RELE*******************************************//
 
 #define RELE_CAMERA_STATO "obiasti_2_rele_camera"
