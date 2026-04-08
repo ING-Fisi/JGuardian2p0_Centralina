@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 6.0.2, 2026-03-20T10:35:28. -->
+<!-- Written by QtCreator 6.0.2, 2026-04-08T10:02:09. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -247,9 +247,9 @@
       <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">RemoteLinux.DirectUploadStep</value>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedFiles">
        <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
-       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
-       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
        <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0/build-JGuardian2p0-STM32MP1-Debug/JGuardian2p0</value>
+       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
+       <value type="QString">/home/cristian/PROGETTI/GEI/JGuardian2p0_Centralina/bin/JGuardian2p0</value>
       </valuelist>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedHosts">
        <value type="QString">10.100.0.200</value>
@@ -264,22 +264,22 @@
        <value type="QString">/home/fisitron/JGuardian2p0/bin</value>
       </valuelist>
       <valuelist type="QVariantList" key="ProjectExplorer.RunConfiguration.LastDeployedSysroots">
-       <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
        <value type="QString">/opt/unigate/sdk/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
+       <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
        <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
        <value type="QString">/opt/st/stm32mp1/4.2.2-snapshot/sysroots/cortexa7t2hf-neon-vfpv4-ostl-linux-gnueabi</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedLocalTimes">
-       <value type="QDateTime">2026-02-25T08:47:06.728</value>
-       <value type="QDateTime">2026-03-19T16:39:31.018</value>
-       <value type="QDateTime">2025-09-16T14:53:01.521</value>
+       <value type="QDateTime">2026-04-08T09:51:34.276</value>
        <value type="QDateTime">2025-04-15T13:21:00.470</value>
+       <value type="QDateTime">2025-09-16T14:53:01.521</value>
+       <value type="QDateTime">2026-02-25T08:47:06.728</value>
       </valuelist>
       <valuelist type="QVariantList" key="RemoteLinux.LastDeployedRemoteTimes">
-       <value type="QDateTime">2023-03-05T10:01:06.000</value>
-       <value type="QDateTime">2026-03-19T16:40:13.000</value>
-       <value type="QDateTime">2025-09-16T14:54:19.000</value>
+       <value type="QDateTime">2026-04-08T09:52:11.000</value>
        <value type="QDateTime">2025-04-15T13:21:11.000</value>
+       <value type="QDateTime">2025-09-16T14:54:19.000</value>
+       <value type="QDateTime">2023-03-05T10:01:06.000</value>
       </valuelist>
      </valuemap>
      <value type="int" key="ProjectExplorer.BuildStepList.StepsCount">3</value>
