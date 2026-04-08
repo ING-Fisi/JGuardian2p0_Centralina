@@ -15,6 +15,11 @@ Logger* pLogger = NULL; // Create the object pointer for Logger Class
 #define TIMEOUT_RESPONSE_HUB 1000
 
 
+
+bool mqtt_connection_status = false;
+#define TIMER_LOST_CONNECTION 30
+int countdown_lost_connection = TIMER_LOST_CONNECTION;
+
 //****************************************************************//
 bool toggle = true;
 typedef struct JGuardian_param
@@ -577,8 +582,9 @@ float sensore_livello = 0;
 
 void reset_settimanale(void)
 {
-
-
+    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
+    start_remote_test = false;
+    line_rele_luci_status = false;
 
 
     //********************** RESET RELE ***************************//
@@ -591,16 +597,8 @@ void reset_settimanale(void)
     }
     //************************************************************//
 
-
-    gpio_write(RELE1_LUCI_LAMPEGGIANTE, RELE1_LUCI_LAMPEGGIANTE_OFFSET, 0);
-    gpio_write(RELE4_LUCE_ROSSO, RELE4_LUCE_ROSSO_OFFSET, 0);
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-
-
-    start_remote_test = false;
-    line_rele_luci_status = false;
-    line_rele_luce_rossa = false;
-    line_rele_camera_status = false;
+    //gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    //line_rele_camera_status = false;
 }
 
 
@@ -648,6 +646,15 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     {
         stop_vpn();
     }
+
+
+    if(strcmp(messagePayload,REMOTE_REBOOT) == 0 )
+    {
+        sync();
+        setuid(0);
+        reboot(RB_AUTOBOOT);
+    }
+
 
     //********************************************************************************************************//
     if(strcmp(messagePayload,REMOTE_RELE_CAMERA_ON) == 0 )
@@ -1095,6 +1102,7 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
 void connlost(void *context, char *cause)
 {
+    mqtt_connection_status = false;
 
     printf("Connection lost\r\n");
     std::ostringstream ss;
@@ -1102,13 +1110,9 @@ void connlost(void *context, char *cause)
     ss << "\t" << "Connection lost";
     pLogger->error(ss);
 
-    if(start_remote_test == true)
-    {
-        reset_settimanale();
-    }
+    countdown_lost_connection = TIMER_LOST_CONNECTION;
 
     sleep(5);
-
     mqtt_connection();
 
 }
@@ -1163,6 +1167,8 @@ void onConnect(void* context, MQTTAsync_successData* response)
 
     }
 
+    mqtt_connection_status = true;
+
 }
 
 //*********************************************************************************************//
@@ -1173,43 +1179,103 @@ size_t writeFunction(void* ptr, size_t size, size_t nmemb, std::string* data) {
 }
 
 
+//bool mqtt_connection(void)
+//{
+//    RS256Validator signer(rsa_publ_key,rsa_priv_key);
+
+//    struct timeval tp;
+//    gettimeofday(&tp, NULL);
+
+
+//    // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
+//    json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 36000}};
+
+//    // Let's encode the token to a string
+//    auto token_jwt = JWT::Encode(signer, payload);
+
+//    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
+
+//    printf("JWT [%s]\r\n",token_jwt.c_str());
+
+//    //***********************************************************************************//
+
+//    conn_opts = MQTTAsync_connectOptions_initializer;
+//    //MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
+//    MQTTAsync_SSLOptions ssl_opts = MQTTAsync_SSLOptions_initializer;
+
+
+//    int rc;
+//    rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
+//    if (rc != MQTTASYNC_SUCCESS)
+//    {
+//        printf("Failed to create connect, return code %d\r\n", rc);
+//    }
+//    rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
+//    if (rc != MQTTASYNC_SUCCESS)
+//    {
+//        printf("Failed to setcallback connect, return code %d\r\n", rc);
+//    }
+
+//    conn_opts.keepAliveInterval = 20;
+//    conn_opts.cleansession = 1;
+//    conn_opts.onSuccess = onConnect;
+//    conn_opts.onFailure = onConnectFailure;
+//    conn_opts.context = client;
+//    conn_opts.ssl = &ssl_opts;
+//    conn_opts.username = "device";
+//    conn_opts.password = token_jwt.c_str();
+
+
+//    if ((rc = MQTTAsync_connect(client, &conn_opts)) != MQTTASYNC_SUCCESS)
+//    {
+//        printf("Failed to start connect, return code %d\r\n", rc);
+//        std::ostringstream ss;
+//        ss << endl;
+//        ss << "\t" << "Failed to start connect, return code %d" << rc << endl;
+//        pLogger->error(ss);
+//        //exit(EXIT_FAILURE);
+
+//        return false;
+//    }
+
+//    return true ;
+
+//}
+
+#include <sys/timex.h>
+#include <sys/time.h>
+#include <ctime>
 bool mqtt_connection(void)
 {
     RS256Validator signer(rsa_publ_key,rsa_priv_key);
-
     struct timeval tp;
-    gettimeofday(&tp, NULL);
+    struct ntptimeval ntv;
+    if (ntp_gettime(&ntv) == 0) {
+        std::cout << "GET NTP TIME" << std::endl;
+        tp = ntv.time; // Copia l'ora NTP nella tua struct timeval
+    }
+    else
+    {
+        gettimeofday(&tp, NULL);
+    }
+
+    time_t raw_time = tp.tv_sec;
+    struct tm* time_info = std::localtime(&raw_time);
+    char buffer[20]; // Spazio sufficiente per "YYYY-MM-DD HH:MM:SS"
+    std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", time_info);
+    std::cout << "Log Connessione MQTT [" << buffer << "]" << std::endl;
 
 
-    // Create the json payload that expires 01/01/2017 @ 12:00am (UTC)
     json payload = {{"aud", "jguardian"}, {"iat", tp.tv_sec}, {"exp", tp.tv_sec + 36000}};
-
-    // Let's encode the token to a string
     auto token_jwt = JWT::Encode(signer, payload);
-
-    printf("TIMESTAMP <%ld.%06ld>\r\n",tp.tv_sec,tp.tv_usec);
-
     printf("JWT [%s]\r\n",token_jwt.c_str());
 
     //***********************************************************************************//
 
     conn_opts = MQTTAsync_connectOptions_initializer;
-    //MQTTAsync_message pubmsg = MQTTAsync_message_initializer;
     MQTTAsync_SSLOptions ssl_opts = MQTTAsync_SSLOptions_initializer;
 
-
     int rc;
-    rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
-    if (rc != MQTTASYNC_SUCCESS)
-    {
-        printf("Failed to create connect, return code %d\r\n", rc);
-    }
-    rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
-    if (rc != MQTTASYNC_SUCCESS)
-    {
-        printf("Failed to setcallback connect, return code %d\r\n", rc);
-    }
-
     conn_opts.keepAliveInterval = 20;
     conn_opts.cleansession = 1;
     conn_opts.onSuccess = onConnect;
@@ -1242,7 +1308,7 @@ bool mqtt_connection(void)
 
 //************************** TIMER ********************************//
 
-class usertimer : public CppTimer {
+class usertimer_button : public CppTimer {
 
     void timerEvent() {
         int value = gpio_read(USER_PUSH_BUTTON_CH1, OFFSET_USER_PUSH_BUTTON_CH1);
@@ -1265,6 +1331,49 @@ class usertimer : public CppTimer {
     }
 };
 
+class usertimer : public CppTimer {
+
+    void timerEvent() {
+
+        if(mqtt_connection_status == false)
+        {
+            if(start_remote_test == true)
+            {
+                printf("CONNECTION LOST TIMEOUT BEFORE STOP TEST [%d]\r\n",countdown_lost_connection);
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "CONNECTION LOST TIMEOUT BEFORE STOP TEST [%d]" << countdown_lost_connection << endl;
+                pLogger->error(ss);
+
+
+                if(countdown_lost_connection > 0)
+                    countdown_lost_connection--;
+                else
+                {
+
+                    std::ostringstream ss;
+                    ss << endl;
+                    ss << "\t" << "STOP PUMP COMMAND SENT" << endl;
+                    pLogger->error(ss);
+
+                    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_SET_STOP_ON);
+                    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_STOP_ON);
+                    sleep(8);
+                    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_SET_STOP_OFF);
+                    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_STOP_OFF);
+                    sleep(1);
+
+                    std::ostringstream ss1;
+                    ss1 << endl;
+                    ss1 << "\t" << "STOP RESET TEST SENT" << endl;
+                    pLogger->error(ss);
+                    reset_settimanale();
+                }
+            }
+        }
+    }
+};
+
 
 //************************** MAIN ********************************//
 //************************** MAIN ********************************//
@@ -1283,7 +1392,6 @@ class usertimer : public CppTimer {
 int main(int argc, char* argv[])
 {
 
-
     printf("********************* START JGUARDIAN 2p0 [%s] ****************************\r\n",DEVICE);
 
     pLogger = Logger::getInstance();
@@ -1296,7 +1404,21 @@ int main(int argc, char* argv[])
     gpio_write(LED_EXT, LED_EXT_OFFSET, 0);
     gpio_write(USER_LED, USER_LED_OFFSET, 0);
 
+    //******************************************************************//
+    int rc;
+    rc = MQTTAsync_create(&client, ADDRESS_RT, CLIENTID, MQTTCLIENT_PERSISTENCE_NONE, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to create connect, return code %d\r\n", rc);
+    }
+    rc = MQTTAsync_setCallbacks(client, NULL, connlost, messageArrived, NULL);
+    if (rc != MQTTASYNC_SUCCESS)
+    {
+        printf("Failed to setcallback connect, return code %d\r\n", rc);
+    }
+
     mqtt_connection();
+    //******************************************************************//
 
     gpio_write(LED_EXT, LED_EXT_OFFSET, 1);
     gpio_write(USER_LED, USER_LED_OFFSET, 1);
@@ -1318,10 +1440,11 @@ int main(int argc, char* argv[])
 
     usleep(50000);
 
-
-    usertimer usertimer_button;
+    usertimer_button usertimer_button;
     usertimer_button.startms(500);
 
+    usertimer usertimer_countdown;
+    usertimer_countdown.startms(1000);
 
     //********************************************************************************//
 
@@ -1929,6 +2052,32 @@ int main(int argc, char* argv[])
     }
 
 
+
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
+    //*************************************************************************************************//
     //*************************************************************************************************//
     //*************************************************************************************************//
     //*************************************************************************************************//
@@ -1949,8 +2098,6 @@ int main(int argc, char* argv[])
     char message_to_send[10000];// = (char*)malloc(sizeof(char) * payload_size);
 
     //	//****************************************************************//
-
-
 
     std::cout << "START CONTROL LOOP" << std::endl;
 
@@ -1978,6 +2125,7 @@ int main(int argc, char* argv[])
                 line_jk1_status = false;
                 line_sp_status = false;
             }
+
 
             //*********************************************************//
 
@@ -2032,6 +2180,8 @@ int main(int argc, char* argv[])
                 line_rele_evaux_ep1_status = std::stoul(array_ep1_rele[4],nullptr,0);
 
             }
+
+
 
             //**************************************************************//
             //*************************** MP1 *******************************//
@@ -2192,6 +2342,7 @@ int main(int argc, char* argv[])
             payload_msg["t"] = 30;
             payload_msg["m"] = {
 
+
                     //************** MOTOPOMPA1 ***************//
             {{"m", "_1_1_0"}, {"v", motopompa1_reg1[0]}},
             {{"m", "_1_1_1"}, {"v", motopompa1_reg1[1]}},
@@ -2270,6 +2421,7 @@ int main(int argc, char* argv[])
             {{"m", "_1_14_2"}, {"v", motopompa1_reg14_2}},
 
 
+
             //************** ELETTROPOMPA1 ***************//
 
             {{"m", "_3_0_0"}, {"v", elettropompa1_reg0[0]}},
@@ -2315,6 +2467,8 @@ int main(int argc, char* argv[])
             {{"m", "_3_5_1"}, {"v", elettropompa1_reg5_1}},
 
             {{"m", "_3_5_2"}, {"v", elettropompa1_reg5_2}},
+
+
 
             //************************* STATO RELE ********************//
 

@@ -144,6 +144,8 @@
 #define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obisp_1_vpn\",\"v\":\"1\"}"
 #define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obisp_1_vpn\",\"v\":\"0\"}"
 
+
+#define REMOTE_REBOOT "{\"c\":\"2\",\"m\":\"obisp_1_reboot\",\"v\":\"1\"}"
 //********************************STATI RELE*******************************************//
 
 #define RELE_CAMERA_STATO "obisp_1_rele_camera"
