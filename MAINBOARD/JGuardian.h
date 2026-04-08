@@ -30,6 +30,7 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 #include <toml++/toml.hpp>
+#include <sys/reboot.h>
 
 
 std::string rsa_priv_key = R"(-----BEGIN PRIVATE KEY-----
