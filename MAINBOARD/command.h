@@ -41,9 +41,6 @@
 #define CURL_SETURI_JK2 "http://10.100.0.89/set_rele"
 
 
-
-
-
 #define CURL_GETURI_RELE_SP1 "http://10.100.0.91/get_rele_status"
 #define CURL_SETURI_SP1 "http://10.100.0.91/set_rele"
 
@@ -157,6 +154,10 @@
 
 #define REMOTE_START_VPN "{\"c\":\"2\",\"m\":\"obilatina_1_vpn\",\"v\":\"1\"}"
 #define REMOTE_STOP_VPN "{\"c\":\"2\",\"m\":\"obilatina_1_vpn\",\"v\":\"0\"}"
+
+#define REMOTE_REBOOT "{\"c\":\"2\",\"m\":\"obilatina_1_reboot\",\"v\":\"1\"}"
+
+
 
 //********************************STATI RELE*******************************************//
 
