@@ -14,6 +14,9 @@ Logger* pLogger = NULL; // Create the object pointer for Logger Class
 #define TIMER_CMD 3
 #define TIMEOUT_RESPONSE_HUB 1000
 
+
+
+bool mqtt_connection_status = false;
 #define TIMER_LOST_CONNECTION 30
 int countdown_lost_connection = TIMER_LOST_CONNECTION;
 
@@ -592,9 +595,8 @@ void reset_settimanale(void)
     }
     //************************************************************//
 
-    gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-
-    line_rele_camera_status = false;
+    //gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+    //line_rele_camera_status = false;
 }
 
 
@@ -1098,6 +1100,8 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
 
 void connlost(void *context, char *cause)
 {
+    mqtt_connection_status = false;
+
     printf("Connection lost\r\n");
     std::ostringstream ss;
     ss << endl;
@@ -1160,6 +1164,8 @@ void onConnect(void* context, MQTTAsync_successData* response)
         pLogger->error(ss);
 
     }
+
+    mqtt_connection_status = true;
 
 }
 
@@ -1327,13 +1333,40 @@ class usertimer : public CppTimer {
 
     void timerEvent() {
 
-        countdown_lost_connection--;
-
-        if(countdown_lost_connection == 0)
+        if(mqtt_connection_status == false)
         {
             if(start_remote_test == true)
             {
-                reset_settimanale();
+                printf("CONNECTION LOST TIMEOUT BEFORE STOP TEST [%d]\r\n",countdown_lost_connection);
+                std::ostringstream ss;
+                ss << endl;
+                ss << "\t" << "CONNECTION LOST TIMEOUT BEFORE STOP TEST [%d]" << countdown_lost_connection << endl;
+                pLogger->error(ss);
+
+
+                if(countdown_lost_connection > 0)
+                    countdown_lost_connection--;
+                else
+                {
+
+                    std::ostringstream ss;
+                    ss << endl;
+                    ss << "\t" << "STOP PUMP COMMAND SENT" << endl;
+                    pLogger->error(ss);
+
+                    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_SET_STOP_ON);
+                    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_STOP_ON);
+                    sleep(8);
+                    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_SET_STOP_OFF);
+                    send_curl_request(MOTOPOMPA1_RELE,curl_MP1_SET_STOP_OFF);
+                    sleep(1);
+
+                    std::ostringstream ss1;
+                    ss1 << endl;
+                    ss1 << "\t" << "STOP RESET TEST SENT" << endl;
+                    pLogger->error(ss);
+                    reset_settimanale();
+                }
             }
         }
     }
