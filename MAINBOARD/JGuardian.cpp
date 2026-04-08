@@ -660,19 +660,20 @@ void reset_settimanale(void)
     line_rele_luci_status = false;
 
         //********************** RESET RELE ***************************//
-if(line_rele_luce_rossa == false)
-    {
-        send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
-        send_curl_request(ELETTROPOMPA3_RELE,curl_EP3_RESET_GPIO);
+    if(line_rele_luce_rossa == false)
+        {
+            send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+            send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
+            send_curl_request(ELETTROPOMPA3_RELE,curl_EP3_RESET_GPIO);
 
-        send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
+            send_curl_request(MOTOPOMPA1_RELE,curl_MP1_RESET_GPIO);
 
-        send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-        send_curl_request(JOKEY2,curl_JOKEY2_RESET_GPIO);
+            send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+            send_curl_request(JOKEY2,curl_JOKEY2_RESET_GPIO);
 
-    //gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
-    //line_rele_camera_status = false;
+        //gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+        //line_rele_camera_status = false;
+    }
 }
 
 
@@ -706,6 +707,8 @@ int messageArrived(void *context, char *topicName, int topicLen, MQTTAsync_messa
     if(strcmp(messagePayload,REMOTE_STOP) == 0 )
     {
         reset_settimanale();
+        gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
+        line_rele_camera_status = false;
     }
 
 
@@ -2330,7 +2333,7 @@ if(line_rele_luce_rossa == false)
                 line_mp1_status = false;
                 line_jk1_status = false;
                 line_jk2_status = false;
-                line_sp1_status = false;
+                line_sp_status = false;
             }
 
             //*********************************************************//
