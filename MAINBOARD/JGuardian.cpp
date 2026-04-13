@@ -587,12 +587,12 @@ void reset_settimanale(void)
     line_rele_luci_status = false;
 
     //********************** RESET RELE ***************************//
-if(line_rele_luce_rossa == false)
-    {
-    send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
-    send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
-    send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
-}
+//    if(line_rele_luce_rossa == false)
+//    {
+        send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_RESET_GPIO);
+        send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_RESET_GPIO);
+        send_curl_request(JOKEY1,curl_JOKEY1_RESET_GPIO);
+//    }
     //**************************************************************//
 
     //gpio_write(RELE2_ALIM_NVR, RELE2_ALIM_NVR_OFFSET, 0);
@@ -2108,20 +2108,20 @@ int main(int argc, char* argv[])
             //get_teltonika_status();
             grab_network_interface();
 
-if(line_rele_luce_rossa == false)
-            {
-            send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
-            send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
-            send_curl_request(ELETTROPOMPA2_MB,curl_EP2_GET_MODBUS);
-            send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_GET_RELE_STATUS);
-            send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
-}
-            else
-            {
-                line_ep1_status = false;
-                line_ep2_status = false;
-                line_jk1_status = false;
-            }
+//            if(line_rele_luce_rossa == false)
+//            {
+                send_curl_request(ELETTROPOMPA1_MB,curl_EP1_GET_MODBUS);
+                send_curl_request(ELETTROPOMPA1_RELE,curl_EP1_GET_RELE_STATUS);
+                send_curl_request(ELETTROPOMPA2_MB,curl_EP2_GET_MODBUS);
+                send_curl_request(ELETTROPOMPA2_RELE,curl_EP2_GET_RELE_STATUS);
+                send_curl_request(JOKEY1,curl_JOKEY1_GET_RELE_STATUS);
+//            }
+//            else
+//            {
+//                line_ep1_status = false;
+//                line_ep2_status = false;
+//                line_jk1_status = false;
+//            }
 
 
             //*********************************************************//
@@ -2166,7 +2166,7 @@ if(line_rele_luce_rossa == false)
             }
 
             std::vector<std::string> array_ep1_rele = split(response_string_rele_EP1,',');
-            //printf("%s\r\n",response_string_rele_EP1.c_str());
+            printf("%s\r\n",response_string_rele_EP1.c_str());
 
             if(array_ep1_rele.size() == 6)
             {
@@ -2220,7 +2220,7 @@ if(line_rele_luce_rossa == false)
             }
 
             std::vector<std::string> array_ep2_rele = split(response_string_rele_EP2,',');
-            //printf("%s\r\n",response_string_rele_EP1.c_str());
+            printf("%s\r\n",response_string_rele_EP2.c_str());
 
             if(array_ep2_rele.size() == 6)
             {
@@ -2243,6 +2243,8 @@ if(line_rele_luce_rossa == false)
                 line_rele_start_jk1_status = std::stoul(array_jk1_rele[0],nullptr,0);
                 line_rele_inib_jk1_status = std::stoul(array_jk1_rele[1],nullptr,0);
             }
+            printf("%s\r\n",response_string_JOKEY1.c_str());
+
 
             //************************************************************************************//
 
